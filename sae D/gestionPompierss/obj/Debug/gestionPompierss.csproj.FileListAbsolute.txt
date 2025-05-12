@@ -1,0 +1,10 @@
+C:\Users\sarahw\Documents\cours\A21\sae D\gestionPompierss\obj\Debug\gestionPompierss.csproj.AssemblyReference.cache
+C:\Users\sarahw\Documents\cours\A21\sae D\gestionPompierss\obj\Debug\gestionPompierss.frmGestion.resources
+C:\Users\sarahw\Documents\cours\A21\sae D\gestionPompierss\obj\Debug\gestionPompierss.Properties.Resources.resources
+C:\Users\sarahw\Documents\cours\A21\sae D\gestionPompierss\obj\Debug\gestionPompierss.csproj.GenerateResource.cache
+C:\Users\sarahw\Documents\cours\A21\sae D\gestionPompierss\obj\Debug\gestionPompierss.csproj.CoreCompileInputs.cache
+C:\Users\sarahw\Documents\cours\A21\sae D\gestionPompierss\bin\Debug\gestionPompierss.exe.config
+C:\Users\sarahw\Documents\cours\A21\sae D\gestionPompierss\bin\Debug\gestionPompierss.exe
+C:\Users\sarahw\Documents\cours\A21\sae D\gestionPompierss\bin\Debug\gestionPompierss.pdb
+C:\Users\sarahw\Documents\cours\A21\sae D\gestionPompierss\obj\Debug\gestionPompierss.exe
+C:\Users\sarahw\Documents\cours\A21\sae D\gestionPompierss\obj\Debug\gestionPompierss.pdb
