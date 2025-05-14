@@ -31,17 +31,22 @@
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(frmGestion));
             this.grbProfil = new System.Windows.Forms.GroupBox();
             this.lblExit = new System.Windows.Forms.Label();
-            this.pictureBox2 = new System.Windows.Forms.PictureBox();
+            this.pbretour = new System.Windows.Forms.PictureBox();
             this.lblnewpomp = new System.Windows.Forms.Label();
-            this.pictureBox1 = new System.Windows.Forms.PictureBox();
+            this.pbajout = new System.Windows.Forms.PictureBox();
             this.cboPompier = new System.Windows.Forms.ComboBox();
             this.lblPompier = new System.Windows.Forms.Label();
             this.cboCaserne = new System.Windows.Forms.ComboBox();
             this.lblCaserne = new System.Windows.Forms.Label();
             this.pbGIF = new System.Windows.Forms.PictureBox();
             this.grbPompier = new System.Windows.Forms.GroupBox();
+            this.lblDate = new System.Windows.Forms.Label();
+            this.lblMoF = new System.Windows.Forms.Label();
             this.lblPrenom = new System.Windows.Forms.Label();
             this.grbCarrier = new System.Windows.Forms.GroupBox();
+            this.lblbipnb = new System.Windows.Forms.Label();
+            this.lblbip = new System.Windows.Forms.Label();
+            this.btnchange = new System.Windows.Forms.Button();
             this.lblnbtel = new System.Windows.Forms.Label();
             this.txtGrade = new System.Windows.Forms.TextBox();
             this.lblTelep = new System.Windows.Forms.Label();
@@ -55,29 +60,35 @@
             this.lblNom = new System.Windows.Forms.Label();
             this.lblMatricule = new System.Windows.Forms.Label();
             this.grbinfos = new System.Windows.Forms.GroupBox();
-            this.lblMoF = new System.Windows.Forms.Label();
-            this.lblDate = new System.Windows.Forms.Label();
-            this.btnchange = new System.Windows.Forms.Button();
-            this.lblbip = new System.Windows.Forms.Label();
-            this.lblbipnb = new System.Windows.Forms.Label();
-            this.btninfos = new System.Windows.Forms.Button();
+            this.lsthabil = new System.Windows.Forms.ListBox();
+            this.lblhabil = new System.Windows.Forms.Label();
+            this.cbocas = new System.Windows.Forms.ComboBox();
+            this.lblcas = new System.Windows.Forms.Label();
             this.lblinfosc = new System.Windows.Forms.Label();
+            this.btninfos = new System.Windows.Forms.Button();
+            this.lblhabilp = new System.Windows.Forms.Label();
+            this.lsthabilp = new System.Windows.Forms.ListBox();
+            this.cbconger = new System.Windows.Forms.CheckBox();
+            this.btnjour = new System.Windows.Forms.Button();
+            this.pictureBox1 = new System.Windows.Forms.PictureBox();
             this.grbProfil.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.pictureBox2)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.pictureBox1)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.pbretour)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.pbajout)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.pbGIF)).BeginInit();
             this.grbPompier.SuspendLayout();
             this.grbCarrier.SuspendLayout();
             this.grbinfos.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.pictureBox1)).BeginInit();
             this.SuspendLayout();
             // 
             // grbProfil
             // 
             this.grbProfil.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(130)))), ((int)(((byte)(26)))), ((int)(((byte)(29)))));
-            this.grbProfil.Controls.Add(this.lblExit);
-            this.grbProfil.Controls.Add(this.pictureBox2);
-            this.grbProfil.Controls.Add(this.lblnewpomp);
             this.grbProfil.Controls.Add(this.pictureBox1);
+            this.grbProfil.Controls.Add(this.lblExit);
+            this.grbProfil.Controls.Add(this.pbretour);
+            this.grbProfil.Controls.Add(this.lblnewpomp);
+            this.grbProfil.Controls.Add(this.pbajout);
             this.grbProfil.Controls.Add(this.cboPompier);
             this.grbProfil.Controls.Add(this.lblPompier);
             this.grbProfil.Controls.Add(this.cboCaserne);
@@ -86,7 +97,7 @@
             this.grbProfil.ForeColor = System.Drawing.Color.White;
             this.grbProfil.Location = new System.Drawing.Point(22, 21);
             this.grbProfil.Name = "grbProfil";
-            this.grbProfil.Size = new System.Drawing.Size(390, 762);
+            this.grbProfil.Size = new System.Drawing.Size(390, 928);
             this.grbProfil.TabIndex = 0;
             this.grbProfil.TabStop = false;
             // 
@@ -95,19 +106,19 @@
             this.lblExit.AutoSize = true;
             this.lblExit.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.lblExit.ForeColor = System.Drawing.SystemColors.Control;
-            this.lblExit.Location = new System.Drawing.Point(116, 704);
+            this.lblExit.Location = new System.Drawing.Point(135, 845);
             this.lblExit.Name = "lblExit";
             this.lblExit.Size = new System.Drawing.Size(202, 20);
             this.lblExit.TabIndex = 8;
             this.lblExit.Text = "Retour au tableau de bord";
             // 
-            // pictureBox2
+            // pbretour
             // 
-            this.pictureBox2.Location = new System.Drawing.Point(24, 693);
-            this.pictureBox2.Name = "pictureBox2";
-            this.pictureBox2.Size = new System.Drawing.Size(61, 48);
-            this.pictureBox2.TabIndex = 7;
-            this.pictureBox2.TabStop = false;
+            this.pbretour.Location = new System.Drawing.Point(38, 829);
+            this.pbretour.Name = "pbretour";
+            this.pbretour.Size = new System.Drawing.Size(73, 64);
+            this.pbretour.TabIndex = 7;
+            this.pbretour.TabStop = false;
             // 
             // lblnewpomp
             // 
@@ -120,13 +131,13 @@
             this.lblnewpomp.TabIndex = 6;
             this.lblnewpomp.Text = "Ajout d\'un nouveau pompier";
             // 
-            // pictureBox1
+            // pbajout
             // 
-            this.pictureBox1.Location = new System.Drawing.Point(38, 515);
-            this.pictureBox1.Name = "pictureBox1";
-            this.pictureBox1.Size = new System.Drawing.Size(71, 70);
-            this.pictureBox1.TabIndex = 5;
-            this.pictureBox1.TabStop = false;
+            this.pbajout.Location = new System.Drawing.Point(38, 515);
+            this.pbajout.Name = "pbajout";
+            this.pbajout.Size = new System.Drawing.Size(71, 70);
+            this.pbajout.TabIndex = 5;
+            this.pbajout.TabStop = false;
             // 
             // cboPompier
             // 
@@ -197,6 +208,28 @@
             this.grbPompier.TabIndex = 1;
             this.grbPompier.TabStop = false;
             // 
+            // lblDate
+            // 
+            this.lblDate.AutoSize = true;
+            this.lblDate.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lblDate.ForeColor = System.Drawing.SystemColors.Control;
+            this.lblDate.Location = new System.Drawing.Point(200, 238);
+            this.lblDate.Name = "lblDate";
+            this.lblDate.Size = new System.Drawing.Size(53, 20);
+            this.lblDate.TabIndex = 11;
+            this.lblDate.Text = "label1";
+            // 
+            // lblMoF
+            // 
+            this.lblMoF.AutoSize = true;
+            this.lblMoF.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lblMoF.ForeColor = System.Drawing.SystemColors.Control;
+            this.lblMoF.Location = new System.Drawing.Point(107, 142);
+            this.lblMoF.Name = "lblMoF";
+            this.lblMoF.Size = new System.Drawing.Size(53, 20);
+            this.lblMoF.TabIndex = 10;
+            this.lblMoF.Text = "label1";
+            // 
             // lblPrenom
             // 
             this.lblPrenom.AutoSize = true;
@@ -225,6 +258,34 @@
             this.grbCarrier.TabIndex = 8;
             this.grbCarrier.TabStop = false;
             this.grbCarrier.Text = "Carrière";
+            // 
+            // lblbipnb
+            // 
+            this.lblbipnb.AutoSize = true;
+            this.lblbipnb.Location = new System.Drawing.Point(604, 88);
+            this.lblbipnb.Name = "lblbipnb";
+            this.lblbipnb.Size = new System.Drawing.Size(53, 20);
+            this.lblbipnb.TabIndex = 6;
+            this.lblbipnb.Text = "label1";
+            // 
+            // lblbip
+            // 
+            this.lblbip.AutoSize = true;
+            this.lblbip.Location = new System.Drawing.Point(554, 88);
+            this.lblbip.Name = "lblbip";
+            this.lblbip.Size = new System.Drawing.Size(44, 20);
+            this.lblbip.TabIndex = 5;
+            this.lblbip.Text = "Bip :";
+            // 
+            // btnchange
+            // 
+            this.btnchange.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(130)))), ((int)(((byte)(26)))), ((int)(((byte)(29)))));
+            this.btnchange.Location = new System.Drawing.Point(535, 26);
+            this.btnchange.Name = "btnchange";
+            this.btnchange.Size = new System.Drawing.Size(105, 36);
+            this.btnchange.TabIndex = 4;
+            this.btnchange.Text = "Changer";
+            this.btnchange.UseVisualStyleBackColor = true;
             // 
             // lblnbtel
             // 
@@ -355,76 +416,58 @@
             // grbinfos
             // 
             this.grbinfos.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(130)))), ((int)(((byte)(26)))), ((int)(((byte)(29)))));
+            this.grbinfos.Controls.Add(this.btnjour);
+            this.grbinfos.Controls.Add(this.cbconger);
+            this.grbinfos.Controls.Add(this.lsthabilp);
+            this.grbinfos.Controls.Add(this.lblhabilp);
+            this.grbinfos.Controls.Add(this.lsthabil);
+            this.grbinfos.Controls.Add(this.lblhabil);
+            this.grbinfos.Controls.Add(this.cbocas);
+            this.grbinfos.Controls.Add(this.lblcas);
             this.grbinfos.Controls.Add(this.lblinfosc);
             this.grbinfos.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.grbinfos.ForeColor = System.Drawing.SystemColors.Control;
             this.grbinfos.Location = new System.Drawing.Point(442, 477);
             this.grbinfos.Name = "grbinfos";
-            this.grbinfos.Size = new System.Drawing.Size(737, 306);
+            this.grbinfos.Size = new System.Drawing.Size(737, 472);
             this.grbinfos.TabIndex = 2;
             this.grbinfos.TabStop = false;
+            this.grbinfos.Visible = false;
             // 
-            // lblMoF
+            // lsthabil
             // 
-            this.lblMoF.AutoSize = true;
-            this.lblMoF.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.lblMoF.ForeColor = System.Drawing.SystemColors.Control;
-            this.lblMoF.Location = new System.Drawing.Point(107, 142);
-            this.lblMoF.Name = "lblMoF";
-            this.lblMoF.Size = new System.Drawing.Size(53, 20);
-            this.lblMoF.TabIndex = 10;
-            this.lblMoF.Text = "label1";
+            this.lsthabil.FormattingEnabled = true;
+            this.lsthabil.ItemHeight = 20;
+            this.lsthabil.Location = new System.Drawing.Point(53, 133);
+            this.lsthabil.Name = "lsthabil";
+            this.lsthabil.Size = new System.Drawing.Size(655, 104);
+            this.lsthabil.TabIndex = 4;
             // 
-            // lblDate
+            // lblhabil
             // 
-            this.lblDate.AutoSize = true;
-            this.lblDate.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.lblDate.ForeColor = System.Drawing.SystemColors.Control;
-            this.lblDate.Location = new System.Drawing.Point(200, 238);
-            this.lblDate.Name = "lblDate";
-            this.lblDate.Size = new System.Drawing.Size(53, 20);
-            this.lblDate.TabIndex = 11;
-            this.lblDate.Text = "label1";
+            this.lblhabil.AutoSize = true;
+            this.lblhabil.Location = new System.Drawing.Point(51, 109);
+            this.lblhabil.Name = "lblhabil";
+            this.lblhabil.Size = new System.Drawing.Size(102, 20);
+            this.lblhabil.TabIndex = 3;
+            this.lblhabil.Text = "Habilitations";
             // 
-            // btnchange
+            // cbocas
             // 
-            this.btnchange.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(130)))), ((int)(((byte)(26)))), ((int)(((byte)(29)))));
-            this.btnchange.Location = new System.Drawing.Point(554, 38);
-            this.btnchange.Name = "btnchange";
-            this.btnchange.Size = new System.Drawing.Size(86, 25);
-            this.btnchange.TabIndex = 4;
-            this.btnchange.Text = "Changer";
-            this.btnchange.UseVisualStyleBackColor = true;
+            this.cbocas.FormattingEnabled = true;
+            this.cbocas.Location = new System.Drawing.Point(296, 68);
+            this.cbocas.Name = "cbocas";
+            this.cbocas.Size = new System.Drawing.Size(121, 28);
+            this.cbocas.TabIndex = 2;
             // 
-            // lblbip
+            // lblcas
             // 
-            this.lblbip.AutoSize = true;
-            this.lblbip.Location = new System.Drawing.Point(554, 88);
-            this.lblbip.Name = "lblbip";
-            this.lblbip.Size = new System.Drawing.Size(44, 20);
-            this.lblbip.TabIndex = 5;
-            this.lblbip.Text = "Bip :";
-            // 
-            // lblbipnb
-            // 
-            this.lblbipnb.AutoSize = true;
-            this.lblbipnb.Location = new System.Drawing.Point(604, 88);
-            this.lblbipnb.Name = "lblbipnb";
-            this.lblbipnb.Size = new System.Drawing.Size(53, 20);
-            this.lblbipnb.TabIndex = 6;
-            this.lblbipnb.Text = "label1";
-            // 
-            // btninfos
-            // 
-            this.btninfos.Font = new System.Drawing.Font("Microsoft Sans Serif", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.btninfos.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(130)))), ((int)(((byte)(26)))), ((int)(((byte)(29)))));
-            this.btninfos.Location = new System.Drawing.Point(1006, 444);
-            this.btninfos.Name = "btninfos";
-            this.btninfos.Size = new System.Drawing.Size(144, 27);
-            this.btninfos.TabIndex = 3;
-            this.btninfos.Text = "Plus d\'informations";
-            this.btninfos.UseVisualStyleBackColor = true;
-            this.btninfos.Click += new System.EventHandler(this.btninfos_Click);
+            this.lblcas.AutoSize = true;
+            this.lblcas.Location = new System.Drawing.Point(51, 68);
+            this.lblcas.Name = "lblcas";
+            this.lblcas.Size = new System.Drawing.Size(208, 20);
+            this.lblcas.TabIndex = 1;
+            this.lblcas.Text = "Caserne de rattachement :";
             // 
             // lblinfosc
             // 
@@ -435,11 +478,69 @@
             this.lblinfosc.TabIndex = 0;
             this.lblinfosc.Text = "Informations carrière";
             // 
+            // btninfos
+            // 
+            this.btninfos.Font = new System.Drawing.Font("Microsoft Sans Serif", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.btninfos.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(130)))), ((int)(((byte)(26)))), ((int)(((byte)(29)))));
+            this.btninfos.Location = new System.Drawing.Point(984, 444);
+            this.btninfos.Name = "btninfos";
+            this.btninfos.Size = new System.Drawing.Size(166, 27);
+            this.btninfos.TabIndex = 3;
+            this.btninfos.Text = "Plus d\'informations";
+            this.btninfos.UseVisualStyleBackColor = true;
+            this.btninfos.Click += new System.EventHandler(this.btninfos_Click);
+            // 
+            // lblhabilp
+            // 
+            this.lblhabilp.AutoSize = true;
+            this.lblhabilp.Location = new System.Drawing.Point(48, 257);
+            this.lblhabilp.Name = "lblhabilp";
+            this.lblhabilp.Size = new System.Drawing.Size(170, 20);
+            this.lblhabilp.TabIndex = 5;
+            this.lblhabilp.Text = "Habilitations passées";
+            // 
+            // lsthabilp
+            // 
+            this.lsthabilp.FormattingEnabled = true;
+            this.lsthabilp.ItemHeight = 20;
+            this.lsthabilp.Location = new System.Drawing.Point(53, 290);
+            this.lsthabilp.Name = "lsthabilp";
+            this.lsthabilp.Size = new System.Drawing.Size(657, 104);
+            this.lsthabilp.TabIndex = 6;
+            // 
+            // cbconger
+            // 
+            this.cbconger.AutoSize = true;
+            this.cbconger.Location = new System.Drawing.Point(55, 431);
+            this.cbconger.Name = "cbconger";
+            this.cbconger.Size = new System.Drawing.Size(101, 24);
+            this.cbconger.TabIndex = 7;
+            this.cbconger.Text = "En congé";
+            this.cbconger.UseVisualStyleBackColor = true;
+            // 
+            // btnjour
+            // 
+            this.btnjour.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(130)))), ((int)(((byte)(26)))), ((int)(((byte)(29)))));
+            this.btnjour.Location = new System.Drawing.Point(542, 426);
+            this.btnjour.Name = "btnjour";
+            this.btnjour.Size = new System.Drawing.Size(144, 33);
+            this.btnjour.TabIndex = 8;
+            this.btnjour.Text = "Mettre à jour";
+            this.btnjour.UseVisualStyleBackColor = true;
+            // 
+            // pictureBox1
+            // 
+            this.pictureBox1.Location = new System.Drawing.Point(97, 621);
+            this.pictureBox1.Name = "pictureBox1";
+            this.pictureBox1.Size = new System.Drawing.Size(180, 148);
+            this.pictureBox1.TabIndex = 9;
+            this.pictureBox1.TabStop = false;
+            // 
             // frmGestion
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(1215, 795);
+            this.ClientSize = new System.Drawing.Size(1215, 961);
             this.Controls.Add(this.btninfos);
             this.Controls.Add(this.grbinfos);
             this.Controls.Add(this.grbPompier);
@@ -449,8 +550,8 @@
             this.Load += new System.EventHandler(this.frmGestion_Load);
             this.grbProfil.ResumeLayout(false);
             this.grbProfil.PerformLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.pictureBox2)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.pictureBox1)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.pbretour)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.pbajout)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.pbGIF)).EndInit();
             this.grbPompier.ResumeLayout(false);
             this.grbPompier.PerformLayout();
@@ -458,6 +559,7 @@
             this.grbCarrier.PerformLayout();
             this.grbinfos.ResumeLayout(false);
             this.grbinfos.PerformLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.pictureBox1)).EndInit();
             this.ResumeLayout(false);
 
         }
@@ -473,9 +575,9 @@
         private System.Windows.Forms.Label lblCaserne;
         private System.Windows.Forms.ComboBox cboPompier;
         private System.Windows.Forms.Label lblnewpomp;
-        private System.Windows.Forms.PictureBox pictureBox1;
+        private System.Windows.Forms.PictureBox pbajout;
         private System.Windows.Forms.Label lblExit;
-        private System.Windows.Forms.PictureBox pictureBox2;
+        private System.Windows.Forms.PictureBox pbretour;
         private System.Windows.Forms.Label lblPrn;
         private System.Windows.Forms.Label lblNomm;
         private System.Windows.Forms.Label lblNom;
@@ -497,6 +599,15 @@
         private System.Windows.Forms.Button btnchange;
         private System.Windows.Forms.Button btninfos;
         private System.Windows.Forms.Label lblinfosc;
+        private System.Windows.Forms.ComboBox cbocas;
+        private System.Windows.Forms.Label lblcas;
+        private System.Windows.Forms.ListBox lsthabil;
+        private System.Windows.Forms.Label lblhabil;
+        private System.Windows.Forms.CheckBox cbconger;
+        private System.Windows.Forms.ListBox lsthabilp;
+        private System.Windows.Forms.Label lblhabilp;
+        private System.Windows.Forms.Button btnjour;
+        private System.Windows.Forms.PictureBox pictureBox1;
     }
 }
 

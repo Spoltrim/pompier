@@ -21,13 +21,20 @@ namespace gestionPompierss
         private void frmGestion_Load(object sender, EventArgs e)
         {
            // Console.WriteLine(Connexion.Connec.State.ToString());
-            pbGIF.Image = Image.FromFile("gif_pompier.gif");
+            pbGIF.Image = Image.FromFile("C:\\Users\\sarahw\\Documents\\cours\\A21\\pompiers\\sae D\\gif_pompier.gif");
             pbGIF.SizeMode = PictureBoxSizeMode.StretchImage;
+            pbretour.Image = Image.FromFile("C:\\Users\\sarahw\\Documents\\cours\\A21\\pompiers\\sae D\\btnretour.jpg");
+            pbretour.SizeMode = PictureBoxSizeMode.StretchImage;
+            pbajout.Image = Image.FromFile("C:\\Users\\sarahw\\Documents\\cours\\A21\\pompiers\\sae D\\imageajout.jpg");
+            pbajout.SizeMode = PictureBoxSizeMode.StretchImage;
         }
 
         private void btninfos_Click(object sender, EventArgs e)
         {
             btninfos.Visible = false;
+            grbinfos.Visible = true;
         }
+
+        
     }
 }

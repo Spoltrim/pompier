@@ -8,3 +8,6 @@ C:\Users\sarahw\Documents\cours\A21\sae D\gestionPompierss\bin\Debug\gestionPomp
 C:\Users\sarahw\Documents\cours\A21\sae D\gestionPompierss\bin\Debug\gestionPompierss.pdb
 C:\Users\sarahw\Documents\cours\A21\sae D\gestionPompierss\obj\Debug\gestionPompierss.exe
 C:\Users\sarahw\Documents\cours\A21\sae D\gestionPompierss\obj\Debug\gestionPompierss.pdb
+C:\Users\sarahw\Documents\cours\A21\sae D\gestionPompierss\bin\Debug\System.Data.SQLite.dll
+C:\Users\sarahw\Documents\cours\A21\sae D\gestionPompierss\bin\Debug\System.Data.SQLite.xml
+C:\Users\sarahw\Documents\cours\A21\sae D\gestionPompierss\obj\Debug\gestionP.783A7213.Up2Date
