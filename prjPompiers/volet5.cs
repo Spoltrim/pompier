@@ -32,9 +32,10 @@ namespace prjPompiers
             cbo1caserne.DataSource = dt;
             cbo1caserne.DisplayMember = "nom";
             cbo1caserne.ValueMember = "id";
+            cbo1caserne.DropDownStyle = ComboBoxStyle.DropDownList;
 
             //charger la cbo pour l'ensemble des casernes
-            
+
             Dictionary<int, string> choix = new Dictionary<int, string>
             {
                 { 1, "Nombre d'interventions par sinistre" },
@@ -185,9 +186,6 @@ namespace prjPompiers
                 }
                 else if (choix == 3)
                 {
-
-                    //création une cbo avec les habilitations et afficher 
-                    //les pompiers par hablitation
 
                     // création du label
                     Label lblHabilitations = new Label();
