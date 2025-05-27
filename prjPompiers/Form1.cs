@@ -25,7 +25,7 @@ namespace prjPompiers
 
         private void Form1_Load(object sender, EventArgs e)
         {
-            MessageBox.Show(Connexion.Connec.State.ToString());
+            //MessageBox.Show(Connexion.Connec.State.ToString());
 
             pctFond.Image = Image.FromFile("fond-gif.gif");
             pctFond.SizeMode = PictureBoxSizeMode.StretchImage;
@@ -46,7 +46,7 @@ namespace prjPompiers
                     da.Fill(MesDatas.DsGlobal, nomTable);
                     liste = liste + nomTable + "\n";
                 }
-                MessageBox.Show(liste + "\n" + ds.Tables.Count.ToString());
+                //MessageBox.Show(liste + "\n" + ds.Tables.Count.ToString());
             }
             catch (Exception err)
             {
@@ -119,7 +119,7 @@ namespace prjPompiers
 
         private void button1_Click(object sender, EventArgs e)
         {
-            volet5 formu = new volet5();
+            creationMission formu = new creationMission();
             DialogResult dr = formu.ShowDialog();
         }
     }

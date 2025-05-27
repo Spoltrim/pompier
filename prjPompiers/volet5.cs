@@ -5,7 +5,6 @@ using System.Data;
 using System.Data.SQLite;
 using System.Drawing;
 using System.Linq;
-using System.Reflection.Emit;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
@@ -22,7 +21,10 @@ namespace prjPompiers
 
         private void volet5_Load(object sender, EventArgs e)
         {
-            //charger la cbo
+            pbgif.SizeMode = PictureBoxSizeMode.StretchImage;
+            pbgif2.SizeMode = PictureBoxSizeMode.StretchImage;
+
+            //charger la cbo pour choisir la caserne
             string req = "SELECT * FROM Caserne";
             SQLiteDataAdapter da = new SQLiteDataAdapter(req, Connexion.Connec);
             DataTable dt = new DataTable();
@@ -30,6 +32,20 @@ namespace prjPompiers
             cbo1caserne.DataSource = dt;
             cbo1caserne.DisplayMember = "nom";
             cbo1caserne.ValueMember = "id";
+
+            //charger la cbo pour l'ensemble des casernes
+            
+            Dictionary<int, string> choix = new Dictionary<int, string>
+            {
+                { 1, "Nombre d'interventions par sinistre" },
+                { 2, "Habilitations les plus sollicitées" },
+                { 3, "Pompier par habilitation" }
+            };
+
+            cboPartie2.DataSource = new BindingSource(choix, null);
+            cboPartie2.DisplayMember = "Value";
+            cboPartie2.ValueMember = "Key";
+
         }
 
         private void cbo1caserne_SelectionChangeCommitted(object sender, EventArgs e)
@@ -115,6 +131,155 @@ namespace prjPompiers
             {
                 MessageBox.Show(error.Message);
             }
+        }
+
+        private void cboPartie2_SelectionChangeCommitted(object sender, EventArgs e)
+        {
+            try
+            {
+                DataSet ds = MesDatas.DsGlobal;
+                int choix = (int)((KeyValuePair<int, string>)cboPartie2.SelectedItem).Key;
+
+                AfficherDansDGV(choix);
+            }
+            catch (Exception erreur)
+            {
+                MessageBox.Show(erreur.Message);
+            }
+        }
+        private void AfficherDansDGV(int choix)
+        {
+            try
+            {
+                if (choix == 1)
+                {
+                    string reqdgv = @"SELECT s.libelle AS ""Type de sinistre"", COUNT(m.id) AS ""Nombre d'interventions""
+                                    FROM NatureSinistre s
+                                    LEFT JOIN Mission m ON m.idNatureSinistre = s.id
+                                    GROUP BY s.libelle
+                                    ORDER BY COUNT(m.id) DESC;";
+                    SQLiteCommand cmd = new SQLiteCommand(reqdgv, Connexion.Connec);
+                    SQLiteDataAdapter da = new SQLiteDataAdapter(cmd);
+
+                    DataTable dt = new DataTable();
+                    da.Fill(dt);
+                    dgvAllCaserne.DataSource = dt;
+                    dgvAllCaserne.DefaultCellStyle.ForeColor = Color.Black;
+                }
+                else if (choix == 2)
+                {
+                    string reqdgv = @"SELECT h.libelle, COUNT(m.id) AS ""nombre de sollicitations""
+                                    FROM Habilitation h
+                                    LEFT JOIN Embarquer e ON h.id = e.idHabilitation
+                                    LEFT JOIN Necessiter n ON e.codeTypeEngin = n.codeTypeEngin
+                                    LEFT JOIN Mission m ON n.idNatureSinistre = m.idNatureSinistre
+                                    GROUP BY h.id
+                                    ORDER BY COUNT(m.id) DESC;";
+                    SQLiteCommand cmd = new SQLiteCommand(reqdgv, Connexion.Connec);
+                    SQLiteDataAdapter da = new SQLiteDataAdapter(cmd);
+
+                    DataTable dt = new DataTable();
+                    da.Fill(dt);
+                    dgvAllCaserne.DataSource = dt;
+                    dgvAllCaserne.DefaultCellStyle.ForeColor = Color.Black;
+                }
+                else if (choix == 3)
+                {
+
+                    //création une cbo avec les habilitations et afficher 
+                    //les pompiers par hablitation
+
+                    // création du label
+                    Label lblHabilitations = new Label();
+                    lblHabilitations.Name = "lblHabilitations";
+                    lblHabilitations.Text = "Choisissez l'habilitation que vous voulez afficher :";
+                    lblHabilitations.Font = new Font("Microsoft Sans Serif", 10.2F);
+                    lblHabilitations.AutoSize = true; 
+                    lblHabilitations.Location = new Point(296 + cboPartie2.Width + 10, 35);
+                    grpEnsembleCaserne.Controls.Add(lblHabilitations);
+
+                    // création de la combobox
+                    ComboBox cboHabilitations = new ComboBox();
+                    cboHabilitations.Name = "cboHabilitations";
+                    cboHabilitations.DropDownStyle = ComboBoxStyle.DropDownList;
+                    cboHabilitations.Font = new Font("Microsoft Sans Serif", 10.2F);
+                    cboHabilitations.Location = new Point(lblHabilitations.Right + 10, 35);
+                    grpEnsembleCaserne.Controls.Add(cboHabilitations);
+
+
+                    //remplissage de la combobox
+                    string reqHabilitations = "SELECT * FROM Habilitation";
+                    SQLiteDataAdapter da = new SQLiteDataAdapter(reqHabilitations, Connexion.Connec);
+                    DataTable dt = new DataTable();
+                    da.Fill(dt);
+                    cboHabilitations.DataSource = dt;
+                    cboHabilitations.DisplayMember = "libelle";
+                    cboHabilitations.ValueMember = "id";
+
+                    //ajuste la taille de la combobox
+                    int maxWidth = 0;
+                    using (Graphics g = cboHabilitations.CreateGraphics())
+                    {
+                        foreach (DataRow row in dt.Rows)
+                        {
+                            string text = row["libelle"].ToString();
+                            int width = TextRenderer.MeasureText(text, cboHabilitations.Font).Width;
+                            if (width > maxWidth) maxWidth = width;
+                        }
+                    }
+                    cboHabilitations.Width = maxWidth + 30;
+
+                    cboHabilitations.SelectionChangeCommitted += cboHabilitations_SelectionChangeCommitted;
+
+
+                }
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(ex.Message);
+            }
+        }
+        private void cboHabilitations_SelectionChangeCommitted(object sender, EventArgs e)
+        {
+            // afficher dans le DataGridView
+            ComboBox cbo = (ComboBox)sender;
+            int habilitation = Convert.ToInt32(cbo.SelectedValue);
+
+            string reqdgv = @"SELECT h.libelle AS Habilitation, p.nom || ' ' || p.prenom AS Pompier
+                                    FROM Habilitation h
+                                    LEFT JOIN Passer a ON a.idHabilitation = h.id
+                                    LEFT JOIN Pompier p ON p.matricule = a.matriculePompier
+                                    WHERE h.id = " + habilitation + @" 
+                                    ORDER BY h.libelle, p.nom;";
+
+            SQLiteCommand cmd = new SQLiteCommand(reqdgv, Connexion.Connec);
+            SQLiteDataAdapter dadapt = new SQLiteDataAdapter(cmd);
+
+            DataTable dtable = new DataTable();
+            dadapt.Fill(dtable);
+
+            // Vérifie si aucun pompier
+            bool aucunPompier = true;
+            foreach (DataRow row in dtable.Rows)
+            {
+                if (!string.IsNullOrEmpty(row["Pompier"]?.ToString()))
+                {
+                    aucunPompier = false;
+                    break;
+                }
+            }
+
+            if (dtable.Rows.Count == 0 || aucunPompier)
+            {
+                MessageBox.Show("Aucun pompier trouvé pour cette habilitation.");
+            }
+
+            dgvAllCaserne.DataSource = dtable;
+            dgvAllCaserne.DefaultCellStyle.ForeColor = Color.Black;
+        }
+        private void btnfermer_Click(object sender, EventArgs e)
+        {
+            this.Close();
         }
     }
 }
