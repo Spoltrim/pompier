@@ -3,6 +3,10 @@
   "WorkspaceRootPath": "C:\\Users\\darkl\\Documents\\Cours\\pompiers\\prjPompiers\\",
   "Documents": [
     {
+      "AbsoluteMoniker": "D:0:0:{D16BFCFA-370B-4385-BE14-67CD64E06CBD}|prjPompiers.csproj|C:\\Users\\darkl\\Documents\\Cours\\pompiers\\prjPompiers\\connexion.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{D16BFCFA-370B-4385-BE14-67CD64E06CBD}|prjPompiers.csproj|solutionrelative:connexion.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
       "AbsoluteMoniker": "D:0:0:{D16BFCFA-370B-4385-BE14-67CD64E06CBD}|prjPompiers.csproj|c:\\users\\darkl\\documents\\cours\\pompiers\\prjpompiers\\form1.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{D16BFCFA-370B-4385-BE14-67CD64E06CBD}|prjPompiers.csproj|solutionrelative:form1.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
@@ -24,10 +28,6 @@
     {
       "AbsoluteMoniker": "D:0:0:{D16BFCFA-370B-4385-BE14-67CD64E06CBD}|prjPompiers.csproj|C:\\Users\\darkl\\Documents\\Cours\\pompiers\\prjPompiers\\volets3.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{D16BFCFA-370B-4385-BE14-67CD64E06CBD}|prjPompiers.csproj|solutionrelative:volets3.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{D16BFCFA-370B-4385-BE14-67CD64E06CBD}|prjPompiers.csproj|C:\\Users\\darkl\\Documents\\Cours\\pompiers\\prjPompiers\\connexion.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{D16BFCFA-370B-4385-BE14-67CD64E06CBD}|prjPompiers.csproj|solutionrelative:connexion.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     }
   ],
   "DocumentGroupContainers": [
@@ -37,23 +37,24 @@
       "DocumentGroups": [
         {
           "DockedWidth": 200,
-          "SelectedChildIndex": 2,
+          "SelectedChildIndex": 0,
           "Children": [
             {
               "$type": "Document",
-              "DocumentIndex": 6,
+              "DocumentIndex": 0,
               "Title": "Connexion.cs",
               "DocumentMoniker": "C:\\Users\\darkl\\Documents\\Cours\\pompiers\\prjPompiers\\Connexion.cs",
               "RelativeDocumentMoniker": "Connexion.cs",
               "ToolTip": "C:\\Users\\darkl\\Documents\\Cours\\pompiers\\prjPompiers\\Connexion.cs",
               "RelativeToolTip": "Connexion.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAA0AAAAnAAAAAAAAAA==",
+              "ViewState": "AgIAAA4AAAAAAAAAAAAAwA0AAAAnAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-05-14T17:48:15.359Z"
+              "WhenOpened": "2025-05-14T17:48:15.359Z",
+              "EditorCaption": ""
             },
             {
               "$type": "Document",
-              "DocumentIndex": 3,
+              "DocumentIndex": 4,
               "Title": "Volets2.cs [Design]",
               "DocumentMoniker": "C:\\Users\\darkl\\Documents\\Cours\\pompiers\\prjPompiers\\Volets2.cs",
               "RelativeDocumentMoniker": "Volets2.cs",
@@ -64,20 +65,20 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 0,
+              "DocumentIndex": 1,
               "Title": "Form1.cs",
               "DocumentMoniker": "C:\\Users\\darkl\\Documents\\Cours\\pompiers\\prjPompiers\\Form1.cs",
               "RelativeDocumentMoniker": "Form1.cs",
               "ToolTip": "C:\\Users\\darkl\\Documents\\Cours\\pompiers\\prjPompiers\\Form1.cs",
               "RelativeToolTip": "Form1.cs",
-              "ViewState": "AgIAAFkAAAAAAAAAAAAgwDEAAAANAAAAAAAAAA==",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAGwAAAAkAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2025-05-06T14:31:00.74Z",
               "EditorCaption": ""
             },
             {
               "$type": "Document",
-              "DocumentIndex": 1,
+              "DocumentIndex": 2,
               "Title": "Volets2.cs",
               "DocumentMoniker": "C:\\Users\\darkl\\Documents\\Cours\\pompiers\\prjPompiers\\Volets2.cs",
               "RelativeDocumentMoniker": "Volets2.cs",
@@ -89,7 +90,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 4,
+              "DocumentIndex": 5,
               "Title": "Form1.cs [Design]",
               "DocumentMoniker": "C:\\Users\\darkl\\Documents\\Cours\\pompiers\\prjPompiers\\Form1.cs",
               "RelativeDocumentMoniker": "Form1.cs",
@@ -100,7 +101,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 2,
+              "DocumentIndex": 3,
               "Title": "UserControl1.cs",
               "DocumentMoniker": "C:\\Users\\darkl\\Documents\\Cours\\pompiers\\UserControlMission\\UserControl1.cs",
               "RelativeDocumentMoniker": "..\\UserControlMission\\UserControl1.cs",
@@ -112,7 +113,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 5,
+              "DocumentIndex": 6,
               "Title": "Volets3.cs",
               "DocumentMoniker": "C:\\Users\\darkl\\Documents\\Cours\\pompiers\\prjPompiers\\Volets3.cs",
               "RelativeDocumentMoniker": "Volets3.cs",
