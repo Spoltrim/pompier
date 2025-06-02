@@ -29,6 +29,9 @@ namespace prjPompiers
 
         private void creationMission_Load(object sender, EventArgs e)
         {
+            //this.Size = Screen.PrimaryScreen.WorkingArea.Size;
+            this.Location = Screen.PrimaryScreen.WorkingArea.Location;
+
             txt_raison.Focus();
 
             //affichage des gifs
@@ -44,23 +47,11 @@ namespace prjPompiers
             dtMissions = new DataTable();
             adaptateurMissions.Fill(dtMissions);
 
-            DataRow newRow = dtMissions.NewRow();
-
-            newRow["dateHeureDepart"] = DateTime.Now;
-            newRow["motifAppel"] = txt_raison.Text;
-            newRow["adresse"] = txt_rue.Text;
-            newRow["cp"] = txt_cp.Text;
-            newRow["ville"] = txt_ville.Text;
-            newRow["terminee"] = 0;
-            newRow["idNatureSinistre"] = Convert.ToInt32(cbo_sinistre.SelectedValue);
-
-            dtMissions.Rows.Add(newRow);
-
-            int numeroTemp = dtMissions.Rows.Count; 
+            int numeroTemp = dtMissions.Rows.Count + 1;
             lbl_num_mission.Text = numeroTemp.ToString();
 
             //chargement de l'heure et de la date
-            lbl_date.Text = DateTime.Now.ToString("dd/MM/yyyy");
+            lbl_date.Text = DateTime.Now.ToString("yyyy-MM-dd");
             lbl_heure.Text = DateTime.Now.ToString("HH:mm");
 
             //chargement cbo pour les types de sinistres
@@ -113,7 +104,30 @@ namespace prjPompiers
 
         private void btn_creation_Click(object sender, EventArgs e)
         {
+            if (string.IsNullOrWhiteSpace(txt_raison.Text) || string.IsNullOrWhiteSpace(txt_rue.Text) || string.IsNullOrWhiteSpace(txt_cp.Text) ||
+                string.IsNullOrWhiteSpace(txt_ville.Text) || cbo_sinistre.SelectedIndex == -1 || cbo_caserne.SelectedIndex == -1)
+            {
+                MessageBox.Show("Veuillez remplir tous les champs avant de créer la mission.", "Champs manquants", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+            }
+            else
+            {
+                /*DataRow newRow = dtMissions.NewRow();
 
+                newRow["id"] = Convert.ToInt32(lbl_num_mission);
+                newRow["dateHeureDepart"] = lbl_date + " " + lbl_heure;
+                newRow["motifAppel"] = txt_raison.Text;
+                newRow["adresse"] = txt_rue.Text;
+                newRow["cp"] = txt_cp.Text;
+                newRow["ville"] = txt_ville.Text;
+                newRow["terminee"] = 0;
+                newRow["idNatureSinistre"] = Convert.ToInt32(cbo_sinistre.SelectedValue);
+                newRow["idCaserne"] = Convert.ToInt32(cbo_caserne.SelectedValue);
+
+                dtMissions.Rows.Add(newRow);*/
+
+                loading formu = new loading();
+                DialogResult dr = formu.ShowDialog();
+            }
         }
     }
 }

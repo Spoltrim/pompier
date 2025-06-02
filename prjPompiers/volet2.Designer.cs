@@ -43,7 +43,7 @@
             this.label5 = new System.Windows.Forms.Label();
             this.label4 = new System.Windows.Forms.Label();
             this.label3 = new System.Windows.Forms.Label();
-            this.label2 = new System.Windows.Forms.Label();
+            this.lbladresse = new System.Windows.Forms.Label();
             this.txt_raison = new System.Windows.Forms.TextBox();
             this.lbl_raison = new System.Windows.Forms.Label();
             this.lbl_heure = new System.Windows.Forms.Label();
@@ -55,6 +55,8 @@
             this.pbgif2 = new System.Windows.Forms.PictureBox();
             this.pbgif1 = new System.Windows.Forms.PictureBox();
             this.btnFermer = new System.Windows.Forms.Button();
+            this.grp_equipe_choisie = new System.Windows.Forms.GroupBox();
+            this.grp_all = new System.Windows.Forms.GroupBox();
             this.grp_sinistre.SuspendLayout();
             this.grp_infos_sinistre.SuspendLayout();
             this.grpEnTete.SuspendLayout();
@@ -64,6 +66,7 @@
             // 
             // grp_sinistre
             // 
+            this.grp_sinistre.AutoSize = true;
             this.grp_sinistre.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(130)))), ((int)(((byte)(26)))), ((int)(((byte)(29)))));
             this.grp_sinistre.Controls.Add(this.cbo_caserne);
             this.grp_sinistre.Controls.Add(this.cbo_sinistre);
@@ -74,10 +77,10 @@
             this.grp_sinistre.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.2F);
             this.grp_sinistre.ForeColor = System.Drawing.Color.White;
             this.grp_sinistre.Location = new System.Drawing.Point(783, 153);
-            this.grp_sinistre.Margin = new System.Windows.Forms.Padding(4);
+            this.grp_sinistre.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
             this.grp_sinistre.Name = "grp_sinistre";
-            this.grp_sinistre.Padding = new System.Windows.Forms.Padding(4);
-            this.grp_sinistre.Size = new System.Drawing.Size(605, 233);
+            this.grp_sinistre.Padding = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.grp_sinistre.Size = new System.Drawing.Size(605, 242);
             this.grp_sinistre.TabIndex = 14;
             this.grp_sinistre.TabStop = false;
             this.grp_sinistre.Text = "Informations sur le sinistre";
@@ -86,7 +89,7 @@
             // 
             this.cbo_caserne.FormattingEnabled = true;
             this.cbo_caserne.Location = new System.Drawing.Point(332, 113);
-            this.cbo_caserne.Margin = new System.Windows.Forms.Padding(4);
+            this.cbo_caserne.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
             this.cbo_caserne.Name = "cbo_caserne";
             this.cbo_caserne.Size = new System.Drawing.Size(237, 28);
             this.cbo_caserne.TabIndex = 14;
@@ -95,7 +98,7 @@
             // 
             this.cbo_sinistre.FormattingEnabled = true;
             this.cbo_sinistre.Location = new System.Drawing.Point(153, 49);
-            this.cbo_sinistre.Margin = new System.Windows.Forms.Padding(4);
+            this.cbo_sinistre.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
             this.cbo_sinistre.Name = "cbo_sinistre";
             this.cbo_sinistre.Size = new System.Drawing.Size(339, 28);
             this.cbo_sinistre.TabIndex = 13;
@@ -113,8 +116,8 @@
             // btn_reset
             // 
             this.btn_reset.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(130)))), ((int)(((byte)(26)))), ((int)(((byte)(29)))));
-            this.btn_reset.Location = new System.Drawing.Point(218, 180);
-            this.btn_reset.Margin = new System.Windows.Forms.Padding(4);
+            this.btn_reset.Location = new System.Drawing.Point(219, 180);
+            this.btn_reset.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
             this.btn_reset.Name = "btn_reset";
             this.btn_reset.Size = new System.Drawing.Size(148, 34);
             this.btn_reset.TabIndex = 11;
@@ -127,7 +130,7 @@
             this.btn_creation.BackColor = System.Drawing.Color.White;
             this.btn_creation.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(130)))), ((int)(((byte)(26)))), ((int)(((byte)(29)))));
             this.btn_creation.Location = new System.Drawing.Point(392, 180);
-            this.btn_creation.Margin = new System.Windows.Forms.Padding(4);
+            this.btn_creation.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
             this.btn_creation.Name = "btn_creation";
             this.btn_creation.Size = new System.Drawing.Size(192, 34);
             this.btn_creation.TabIndex = 10;
@@ -147,6 +150,7 @@
             // 
             // grp_infos_sinistre
             // 
+            this.grp_infos_sinistre.AutoSize = true;
             this.grp_infos_sinistre.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(130)))), ((int)(((byte)(26)))), ((int)(((byte)(29)))));
             this.grp_infos_sinistre.Controls.Add(this.txt_ville);
             this.grp_infos_sinistre.Controls.Add(this.txt_cp);
@@ -154,16 +158,16 @@
             this.grp_infos_sinistre.Controls.Add(this.label5);
             this.grp_infos_sinistre.Controls.Add(this.label4);
             this.grp_infos_sinistre.Controls.Add(this.label3);
-            this.grp_infos_sinistre.Controls.Add(this.label2);
+            this.grp_infos_sinistre.Controls.Add(this.lbladresse);
             this.grp_infos_sinistre.Controls.Add(this.txt_raison);
             this.grp_infos_sinistre.Controls.Add(this.lbl_raison);
             this.grp_infos_sinistre.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.2F);
             this.grp_infos_sinistre.ForeColor = System.Drawing.Color.White;
-            this.grp_infos_sinistre.Location = new System.Drawing.Point(14, 153);
-            this.grp_infos_sinistre.Margin = new System.Windows.Forms.Padding(4);
+            this.grp_infos_sinistre.Location = new System.Drawing.Point(13, 153);
+            this.grp_infos_sinistre.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
             this.grp_infos_sinistre.Name = "grp_infos_sinistre";
-            this.grp_infos_sinistre.Padding = new System.Windows.Forms.Padding(4);
-            this.grp_infos_sinistre.Size = new System.Drawing.Size(735, 322);
+            this.grp_infos_sinistre.Padding = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.grp_infos_sinistre.Size = new System.Drawing.Size(735, 331);
             this.grp_infos_sinistre.TabIndex = 13;
             this.grp_infos_sinistre.TabStop = false;
             this.grp_infos_sinistre.Text = "Informations sur le sinistre";
@@ -171,15 +175,15 @@
             // txt_ville
             // 
             this.txt_ville.Location = new System.Drawing.Point(153, 276);
-            this.txt_ville.Margin = new System.Windows.Forms.Padding(4);
+            this.txt_ville.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
             this.txt_ville.Name = "txt_ville";
-            this.txt_ville.Size = new System.Drawing.Size(554, 27);
+            this.txt_ville.Size = new System.Drawing.Size(553, 27);
             this.txt_ville.TabIndex = 8;
             // 
             // txt_cp
             // 
             this.txt_cp.Location = new System.Drawing.Point(153, 225);
-            this.txt_cp.Margin = new System.Windows.Forms.Padding(4);
+            this.txt_cp.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
             this.txt_cp.MaxLength = 5;
             this.txt_cp.Name = "txt_cp";
             this.txt_cp.Size = new System.Drawing.Size(132, 27);
@@ -189,9 +193,9 @@
             // txt_rue
             // 
             this.txt_rue.Location = new System.Drawing.Point(153, 183);
-            this.txt_rue.Margin = new System.Windows.Forms.Padding(4);
+            this.txt_rue.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
             this.txt_rue.Name = "txt_rue";
-            this.txt_rue.Size = new System.Drawing.Size(554, 27);
+            this.txt_rue.Size = new System.Drawing.Size(553, 27);
             this.txt_rue.TabIndex = 6;
             // 
             // label5
@@ -224,24 +228,24 @@
             this.label3.TabIndex = 3;
             this.label3.Text = "Rue : ";
             // 
-            // label2
+            // lbladresse
             // 
-            this.label2.AutoSize = true;
-            this.label2.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F);
-            this.label2.Location = new System.Drawing.Point(172, 145);
-            this.label2.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
-            this.label2.Name = "label2";
-            this.label2.Size = new System.Drawing.Size(90, 25);
-            this.label2.TabIndex = 2;
-            this.label2.Text = "Adresse ";
+            this.lbladresse.AutoSize = true;
+            this.lbladresse.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, ((System.Drawing.FontStyle)((System.Drawing.FontStyle.Bold | System.Drawing.FontStyle.Underline))), System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lbladresse.Location = new System.Drawing.Point(172, 145);
+            this.lbladresse.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
+            this.lbladresse.Name = "lbladresse";
+            this.lbladresse.Size = new System.Drawing.Size(105, 25);
+            this.lbladresse.TabIndex = 2;
+            this.lbladresse.Text = "Adresse :";
             // 
             // txt_raison
             // 
-            this.txt_raison.Location = new System.Drawing.Point(186, 49);
-            this.txt_raison.Margin = new System.Windows.Forms.Padding(4);
+            this.txt_raison.Location = new System.Drawing.Point(187, 49);
+            this.txt_raison.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
             this.txt_raison.Multiline = true;
             this.txt_raison.Name = "txt_raison";
-            this.txt_raison.Size = new System.Drawing.Size(521, 81);
+            this.txt_raison.Size = new System.Drawing.Size(521, 82);
             this.txt_raison.TabIndex = 1;
             // 
             // lbl_raison
@@ -311,6 +315,7 @@
             // 
             // grpEnTete
             // 
+            this.grpEnTete.AutoSize = true;
             this.grpEnTete.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(130)))), ((int)(((byte)(26)))), ((int)(((byte)(29)))));
             this.grpEnTete.Controls.Add(this.pbgif2);
             this.grpEnTete.Controls.Add(this.pbgif1);
@@ -321,11 +326,11 @@
             this.grpEnTete.Controls.Add(this.lbl_date);
             this.grpEnTete.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.2F);
             this.grpEnTete.ForeColor = System.Drawing.Color.White;
-            this.grpEnTete.Location = new System.Drawing.Point(14, 13);
-            this.grpEnTete.Margin = new System.Windows.Forms.Padding(4);
+            this.grpEnTete.Location = new System.Drawing.Point(13, 14);
+            this.grpEnTete.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
             this.grpEnTete.Name = "grpEnTete";
-            this.grpEnTete.Padding = new System.Windows.Forms.Padding(4);
-            this.grpEnTete.Size = new System.Drawing.Size(1374, 110);
+            this.grpEnTete.Padding = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.grpEnTete.Size = new System.Drawing.Size(1375, 129);
             this.grpEnTete.TabIndex = 15;
             this.grpEnTete.TabStop = false;
             // 
@@ -333,8 +338,9 @@
             // 
             this.pbgif2.Image = ((System.Drawing.Image)(resources.GetObject("pbgif2.Image")));
             this.pbgif2.Location = new System.Drawing.Point(1161, 17);
+            this.pbgif2.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.pbgif2.Name = "pbgif2";
-            this.pbgif2.Size = new System.Drawing.Size(206, 86);
+            this.pbgif2.Size = new System.Drawing.Size(205, 86);
             this.pbgif2.TabIndex = 14;
             this.pbgif2.TabStop = false;
             // 
@@ -342,34 +348,66 @@
             // 
             this.pbgif1.Image = ((System.Drawing.Image)(resources.GetObject("pbgif1.Image")));
             this.pbgif1.Location = new System.Drawing.Point(12, 17);
+            this.pbgif1.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.pbgif1.Name = "pbgif1";
-            this.pbgif1.Size = new System.Drawing.Size(206, 86);
+            this.pbgif1.Size = new System.Drawing.Size(205, 86);
             this.pbgif1.TabIndex = 13;
             this.pbgif1.TabStop = false;
             // 
             // btnFermer
             // 
+            this.btnFermer.AutoSize = true;
             this.btnFermer.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(130)))), ((int)(((byte)(26)))), ((int)(((byte)(29)))));
             this.btnFermer.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.2F);
             this.btnFermer.ForeColor = System.Drawing.Color.White;
-            this.btnFermer.Location = new System.Drawing.Point(829, 415);
+            this.btnFermer.Location = new System.Drawing.Point(1033, 949);
+            this.btnFermer.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.btnFermer.Name = "btnFermer";
-            this.btnFermer.Size = new System.Drawing.Size(354, 34);
+            this.btnFermer.Size = new System.Drawing.Size(355, 34);
             this.btnFermer.TabIndex = 15;
             this.btnFermer.Text = "Fermer la page sans sauvegarder";
             this.btnFermer.UseVisualStyleBackColor = false;
             this.btnFermer.Click += new System.EventHandler(this.btnFermer_Click);
             // 
+            // grp_equipe_choisie
+            // 
+            this.grp_equipe_choisie.AutoSize = true;
+            this.grp_equipe_choisie.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(130)))), ((int)(((byte)(26)))), ((int)(((byte)(29)))));
+            this.grp_equipe_choisie.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.2F);
+            this.grp_equipe_choisie.ForeColor = System.Drawing.Color.White;
+            this.grp_equipe_choisie.Location = new System.Drawing.Point(13, 511);
+            this.grp_equipe_choisie.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.grp_equipe_choisie.Name = "grp_equipe_choisie";
+            this.grp_equipe_choisie.Padding = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.grp_equipe_choisie.Size = new System.Drawing.Size(1375, 429);
+            this.grp_equipe_choisie.TabIndex = 16;
+            this.grp_equipe_choisie.TabStop = false;
+            this.grp_equipe_choisie.Text = "Mobilisation";
+            // 
+            // grp_all
+            // 
+            this.grp_all.AutoSize = true;
+            this.grp_all.Location = new System.Drawing.Point(12, 12);
+            this.grp_all.Name = "grp_all";
+            this.grp_all.Size = new System.Drawing.Size(6, 21);
+            this.grp_all.TabIndex = 17;
+            this.grp_all.TabStop = false;
+            // 
             // creationMission
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
+            this.AutoScroll = true;
             this.ClientSize = new System.Drawing.Size(1401, 994);
+            this.Controls.Add(this.grp_equipe_choisie);
             this.Controls.Add(this.btnFermer);
             this.Controls.Add(this.grpEnTete);
             this.Controls.Add(this.grp_sinistre);
             this.Controls.Add(this.grp_infos_sinistre);
+            this.Controls.Add(this.grp_all);
+            this.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.Name = "creationMission";
+            this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
             this.Text = "création d\'une nouvelle mission";
             this.Load += new System.EventHandler(this.creationMission_Load);
             this.grp_sinistre.ResumeLayout(false);
@@ -381,6 +419,7 @@
             ((System.ComponentModel.ISupportInitialize)(this.pbgif2)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.pbgif1)).EndInit();
             this.ResumeLayout(false);
+            this.PerformLayout();
 
         }
 
@@ -400,7 +439,7 @@
         private System.Windows.Forms.Label label5;
         private System.Windows.Forms.Label label4;
         private System.Windows.Forms.Label label3;
-        private System.Windows.Forms.Label label2;
+        private System.Windows.Forms.Label lbladresse;
         private System.Windows.Forms.TextBox txt_raison;
         private System.Windows.Forms.Label lbl_raison;
         private System.Windows.Forms.Label lbl_heure;
@@ -412,5 +451,7 @@
         private System.Windows.Forms.PictureBox pbgif1;
         private System.Windows.Forms.PictureBox pbgif2;
         private System.Windows.Forms.Button btnFermer;
+        private System.Windows.Forms.GroupBox grp_equipe_choisie;
+        private System.Windows.Forms.GroupBox grp_all;
     }
 }
