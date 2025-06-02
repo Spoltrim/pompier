@@ -111,22 +111,33 @@ namespace prjPompiers
             }
             else
             {
-                /*DataRow newRow = dtMissions.NewRow();
+                try
+                {
+                    SQLiteCommand cmd = new SQLiteCommand(Connexion.Connec);
+                    cmd.CommandText = @"INSERT INTO Mission 
+                        (id, dateHeureDepart, motifAppel, adresse, cp, ville, terminee, idNatureSinistre, idCaserne)
+                        VALUES (@id, @date, @motif, @adresse, @cp, @ville, @terminee, @idSinistre, @idCaserne)";
 
-                newRow["id"] = Convert.ToInt32(lbl_num_mission);
-                newRow["dateHeureDepart"] = lbl_date + " " + lbl_heure;
-                newRow["motifAppel"] = txt_raison.Text;
-                newRow["adresse"] = txt_rue.Text;
-                newRow["cp"] = txt_cp.Text;
-                newRow["ville"] = txt_ville.Text;
-                newRow["terminee"] = 0;
-                newRow["idNatureSinistre"] = Convert.ToInt32(cbo_sinistre.SelectedValue);
-                newRow["idCaserne"] = Convert.ToInt32(cbo_caserne.SelectedValue);
+                    cmd.Parameters.AddWithValue("@id", Convert.ToInt32(lbl_num_mission.Text));
+                    cmd.Parameters.AddWithValue("@date", lbl_date.Text + " " + lbl_heure.Text);
+                    cmd.Parameters.AddWithValue("@motif", txt_raison.Text);
+                    cmd.Parameters.AddWithValue("@adresse", txt_rue.Text);
+                    cmd.Parameters.AddWithValue("@cp", txt_cp.Text);
+                    cmd.Parameters.AddWithValue("@ville", txt_ville.Text);
+                    cmd.Parameters.AddWithValue("@terminee", 0);
+                    cmd.Parameters.AddWithValue("@idSinistre", Convert.ToInt32(cbo_sinistre.SelectedValue));
+                    cmd.Parameters.AddWithValue("@idCaserne", Convert.ToInt32(cbo_caserne.SelectedValue));
+                    
+                    cmd.ExecuteNonQuery(); //éxecution de la commande sql                    
 
-                dtMissions.Rows.Add(newRow);*/
-
-                loading formu = new loading();
-                DialogResult dr = formu.ShowDialog();
+                    //affiche du formulaire de chargement
+                    loading formu = new loading();
+                    DialogResult dr = formu.ShowDialog();
+                }
+                catch (Exception error)
+                {
+                    MessageBox.Show(error.Message);
+                }
             }
         }
     }
