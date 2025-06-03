@@ -37,6 +37,7 @@
             this.btn_mobilisation = new System.Windows.Forms.Button();
             this.lbl_type = new System.Windows.Forms.Label();
             this.grp_infos_sinistre = new System.Windows.Forms.GroupBox();
+            this.pbgif3 = new System.Windows.Forms.PictureBox();
             this.txt_ville = new System.Windows.Forms.TextBox();
             this.txt_cp = new System.Windows.Forms.TextBox();
             this.txt_rue = new System.Windows.Forms.TextBox();
@@ -58,13 +59,12 @@
             this.grp_equipe_choisie = new System.Windows.Forms.GroupBox();
             this.grp_all = new System.Windows.Forms.GroupBox();
             this.btn_ajout_mission = new System.Windows.Forms.Button();
-            this.pbgif3 = new System.Windows.Forms.PictureBox();
             this.grp_sinistre.SuspendLayout();
             this.grp_infos_sinistre.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.pbgif3)).BeginInit();
             this.grpEnTete.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.pbgif2)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.pbgif1)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.pbgif3)).BeginInit();
             this.SuspendLayout();
             // 
             // grp_sinistre
@@ -83,7 +83,7 @@
             this.grp_sinistre.Margin = new System.Windows.Forms.Padding(4);
             this.grp_sinistre.Name = "grp_sinistre";
             this.grp_sinistre.Padding = new System.Windows.Forms.Padding(4);
-            this.grp_sinistre.Size = new System.Drawing.Size(840, 264);
+            this.grp_sinistre.Size = new System.Drawing.Size(840, 272);
             this.grp_sinistre.TabIndex = 14;
             this.grp_sinistre.TabStop = false;
             this.grp_sinistre.Text = "Informations sur le sinistre";
@@ -119,10 +119,10 @@
             // btn_reset
             // 
             this.btn_reset.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(130)))), ((int)(((byte)(26)))), ((int)(((byte)(29)))));
-            this.btn_reset.Location = new System.Drawing.Point(257, 193);
+            this.btn_reset.Location = new System.Drawing.Point(253, 193);
             this.btn_reset.Margin = new System.Windows.Forms.Padding(4);
             this.btn_reset.Name = "btn_reset";
-            this.btn_reset.Size = new System.Drawing.Size(190, 34);
+            this.btn_reset.Size = new System.Drawing.Size(190, 42);
             this.btn_reset.TabIndex = 11;
             this.btn_reset.Text = "Réinitialiser";
             this.btn_reset.UseVisualStyleBackColor = true;
@@ -135,7 +135,7 @@
             this.btn_mobilisation.Location = new System.Drawing.Point(472, 193);
             this.btn_mobilisation.Margin = new System.Windows.Forms.Padding(4);
             this.btn_mobilisation.Name = "btn_mobilisation";
-            this.btn_mobilisation.Size = new System.Drawing.Size(360, 34);
+            this.btn_mobilisation.Size = new System.Drawing.Size(360, 42);
             this.btn_mobilisation.TabIndex = 10;
             this.btn_mobilisation.Text = "Simulation de mobilisation";
             this.btn_mobilisation.UseVisualStyleBackColor = false;
@@ -175,6 +175,15 @@
             this.grp_infos_sinistre.TabIndex = 13;
             this.grp_infos_sinistre.TabStop = false;
             this.grp_infos_sinistre.Text = "Informations sur le sinistre";
+            // 
+            // pbgif3
+            // 
+            this.pbgif3.Image = ((System.Drawing.Image)(resources.GetObject("pbgif3.Image")));
+            this.pbgif3.Location = new System.Drawing.Point(717, 149);
+            this.pbgif3.Name = "pbgif3";
+            this.pbgif3.Size = new System.Drawing.Size(394, 163);
+            this.pbgif3.TabIndex = 9;
+            this.pbgif3.TabStop = false;
             // 
             // txt_ville
             // 
@@ -364,7 +373,7 @@
             this.btnFermer.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(130)))), ((int)(((byte)(26)))), ((int)(((byte)(29)))));
             this.btnFermer.Font = new System.Drawing.Font("Microsoft Sans Serif", 15F);
             this.btnFermer.ForeColor = System.Drawing.Color.White;
-            this.btnFermer.Location = new System.Drawing.Point(1584, 447);
+            this.btnFermer.Location = new System.Drawing.Point(1571, 449);
             this.btnFermer.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.btnFermer.Name = "btnFermer";
             this.btnFermer.Size = new System.Drawing.Size(431, 39);
@@ -383,7 +392,7 @@
             this.grp_equipe_choisie.Margin = new System.Windows.Forms.Padding(4);
             this.grp_equipe_choisie.Name = "grp_equipe_choisie";
             this.grp_equipe_choisie.Padding = new System.Windows.Forms.Padding(4);
-            this.grp_equipe_choisie.Size = new System.Drawing.Size(1983, 521);
+            this.grp_equipe_choisie.Size = new System.Drawing.Size(1982, 521);
             this.grp_equipe_choisie.TabIndex = 16;
             this.grp_equipe_choisie.TabStop = false;
             this.grp_equipe_choisie.Text = "Mobilisation";
@@ -408,15 +417,7 @@
             this.btn_ajout_mission.TabIndex = 18;
             this.btn_ajout_mission.Text = "confirmation de la mission";
             this.btn_ajout_mission.UseVisualStyleBackColor = false;
-            // 
-            // pbgif3
-            // 
-            this.pbgif3.Image = ((System.Drawing.Image)(resources.GetObject("pbgif3.Image")));
-            this.pbgif3.Location = new System.Drawing.Point(717, 149);
-            this.pbgif3.Name = "pbgif3";
-            this.pbgif3.Size = new System.Drawing.Size(394, 163);
-            this.pbgif3.TabIndex = 9;
-            this.pbgif3.TabStop = false;
+            this.btn_ajout_mission.Click += new System.EventHandler(this.btn_ajout_mission_Click);
             // 
             // creationMission
             // 
@@ -440,11 +441,11 @@
             this.grp_sinistre.PerformLayout();
             this.grp_infos_sinistre.ResumeLayout(false);
             this.grp_infos_sinistre.PerformLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.pbgif3)).EndInit();
             this.grpEnTete.ResumeLayout(false);
             this.grpEnTete.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)(this.pbgif2)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.pbgif1)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.pbgif3)).EndInit();
             this.ResumeLayout(false);
             this.PerformLayout();
 

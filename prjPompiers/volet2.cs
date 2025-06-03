@@ -14,6 +14,7 @@ namespace prjPompiers
         private DataTable dtPompiers;
         private DataTable dtNecessiter;
         private DataTable dtEmbarquer;
+        private DataTable dtTypeEngin; // ✅ Ajout pour corriger l'erreur liée à TypeEngin
 
         public creationMission()
         {
@@ -38,6 +39,7 @@ namespace prjPompiers
             dtPompiers = MesDatas.DsGlobal.Tables["Pompier"];
             dtNecessiter = MesDatas.DsGlobal.Tables["Necessiter"];
             dtEmbarquer = MesDatas.DsGlobal.Tables["Embarquer"];
+            dtTypeEngin = MesDatas.DsGlobal.Tables["TypeEngin"]; // ✅ Chargement de la table TypeEngin
 
             // Combo sinistres
             cbo_sinistre.DataSource = MesDatas.DsGlobal.Tables["NatureSinistre"];
@@ -100,7 +102,7 @@ namespace prjPompiers
 
                 var disponibles = dtEngins.AsEnumerable()
                     .Where(r => Convert.ToInt32(r["idCaserne"]) == idCaserne &&
-                                r["type"].ToString() == code &&
+                                r["codeTypeEngin"].ToString() == code &&
                                 Convert.ToInt32(r["enMission"]) == 0 &&
                                 Convert.ToInt32(r["enPanne"]) == 0)
                     .Take(nb)
@@ -109,7 +111,7 @@ namespace prjPompiers
                 if (disponibles.Count < nb)
                     return false;
 
-                enginsAffectes.AddRange(disponibles.Select(r => Convert.ToInt32(r["id"])));
+                enginsAffectes.AddRange(disponibles.Select(r => Convert.ToInt32(r["codeTypeEngin"])));
             }
 
             return true;
@@ -122,7 +124,7 @@ namespace prjPompiers
 
             foreach (int id in engins)
             {
-                string code = dtEngins.AsEnumerable().First(r => Convert.ToInt32(r["id"]) == id)["type"].ToString();
+                string code = dtEngins.AsEnumerable().First(r => Convert.ToInt32(r["codeTypeEngin"]) == id)["type"].ToString();
 
                 var habilitations = dtEmbarquer.AsEnumerable()
                     .Where(r => r["codeTypeEngin"].ToString() == code)
@@ -159,7 +161,7 @@ namespace prjPompiers
 
             loading frm = new loading();
             frm.Show();
-            await Task.Delay(1500);
+            await Task.Delay(6000);
             frm.Close();
 
             int idMission = Convert.ToInt32(lbl_num_mission.Text);
@@ -169,7 +171,55 @@ namespace prjPompiers
 
             try
             {
-                /*
+                var enginsDemandes = ObtenirEnginsNecessaires(idSinistre);
+
+                if (!VerifierDisponibiliteEngins(idCaserne, enginsDemandes, out List<int> enginsAffectes))
+                {
+                    MessageBox.Show("🚫 Mission annulée : pas assez d'engins.");
+                    return;
+                }
+
+                var pompiers = TrouverPompiersPourEngins(enginsAffectes, idCaserne, out bool annulee);
+                if (annulee)
+                {
+                    MessageBox.Show("🚫 Mission annulée : pompiers insuffisants.");
+                    return;
+                }
+
+                // ✅ Récapitulatif avec nom de type d'engin depuis TypeEngin
+                string recap = $"✅ Mission {idMission} créée\n\n🚒 Engins :\n";
+                foreach (int id in enginsAffectes)
+                {
+                    DataRow r = dtEngins.AsEnumerable().FirstOrDefault(x => Convert.ToInt32(x["codeTypeEngin"]) == id);
+                    if (r != null)
+                    {
+                        string codeType = r["codeTypeEngin"].ToString();
+                        string nomType = dtTypeEngin.AsEnumerable()
+                            .FirstOrDefault(t => t["code"].ToString() == codeType)?["nom"].ToString() ?? codeType;
+
+                        recap += "- " + nomType + " (ID " + id + ")\n";
+                    }
+                }
+
+                recap += "\n👨‍🚒 Pompiers :\n";
+                foreach (int id in pompiers)
+                {
+                    DataRow p = dtPompiers.AsEnumerable().FirstOrDefault(x => Convert.ToInt32(x["id"]) == id);
+                    if (p != null)
+                        recap += "- " + p["prenom"] + " " + p["nom"] + " (ID " + id + ")\n";
+                }
+
+                MessageBox.Show(recap, "Affectation automatique", MessageBoxButtons.OK, MessageBoxIcon.Information);
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("Erreur : " + ex.Message, "Erreur", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
+        }
+
+        private void btn_ajout_mission_Click(object sender, EventArgs e)
+        {
+            /*
                 using (SQLiteConnection cnx = new SQLiteConnection(Connexion.Connec.ConnectionString))
                 {
                     cnx.Open();
@@ -193,44 +243,7 @@ namespace prjPompiers
                     }
                     cnx.Close();
                 }
-                */
-                var enginsDemandes = ObtenirEnginsNecessaires(idSinistre);
-
-                if (!VerifierDisponibiliteEngins(idCaserne, enginsDemandes, out List<int> enginsAffectes))
-                {
-                    MessageBox.Show("🚫 Mission annulée : pas assez d'engins.");
-                    return;
-                }
-
-                var pompiers = TrouverPompiersPourEngins(enginsAffectes, idCaserne, out bool annulee);
-                if (annulee)
-                {
-                    MessageBox.Show("🚫 Mission annulée : pompiers insuffisants.");
-                    return;
-                }
-
-                string recap = $"✅ Mission {idMission} créée\n\n🚒 Engins :\n";
-                foreach (int id in enginsAffectes)
-                {
-                    DataRow r = dtEngins.AsEnumerable().FirstOrDefault(x => Convert.ToInt32(x["id"]) == id);
-                    if (r != null)
-                        recap += "- " + r["type"] + " (ID " + id + ")\n";
-                }
-
-                recap += "\n👨‍🚒 Pompiers :\n";
-                foreach (int id in pompiers)
-                {
-                    DataRow p = dtPompiers.AsEnumerable().FirstOrDefault(x => Convert.ToInt32(x["id"]) == id);
-                    if (p != null)
-                        recap += "- " + p["prenom"] + " " + p["nom"] + " (ID " + id + ")\n";
-                }
-
-                MessageBox.Show(recap, "Affectation automatique", MessageBoxButtons.OK, MessageBoxIcon.Information);
-            }
-            catch (Exception ex)
-            {
-                MessageBox.Show("Erreur : " + ex.Message, "Erreur", MessageBoxButtons.OK, MessageBoxIcon.Error);
-            }
+            */
         }
     }
 }
