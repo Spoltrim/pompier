@@ -102,7 +102,7 @@ namespace prjPompiers
             txt_raison.Focus();
         }
 
-        private void btn_creation_Click(object sender, EventArgs e)
+        private void btn_creation_Click_1(object sender, EventArgs e)
         {
             if (string.IsNullOrWhiteSpace(txt_raison.Text) || string.IsNullOrWhiteSpace(txt_rue.Text) || string.IsNullOrWhiteSpace(txt_cp.Text) ||
                 string.IsNullOrWhiteSpace(txt_ville.Text) || cbo_sinistre.SelectedIndex == -1 || cbo_caserne.SelectedIndex == -1)
@@ -111,29 +111,29 @@ namespace prjPompiers
             }
             else
             {
+                // Affiche le formulaire de chargement
+                loading frm = new loading();
+                DialogResult dr = frm.ShowDialog();
                 try
                 {
-                    SQLiteCommand cmd = new SQLiteCommand(Connexion.Connec);
-                    cmd.CommandText = @"INSERT INTO Mission 
+                    SQLiteCommand ajout = new SQLiteCommand(Connexion.Connec);
+                    ajout.CommandText = @"INSERT INTO Mission 
                         (id, dateHeureDepart, motifAppel, adresse, cp, ville, terminee, idNatureSinistre, idCaserne)
                         VALUES (@id, @date, @motif, @adresse, @cp, @ville, @terminee, @idSinistre, @idCaserne)";
 
-                    cmd.Parameters.AddWithValue("@id", Convert.ToInt32(lbl_num_mission.Text));
-                    cmd.Parameters.AddWithValue("@date", lbl_date.Text + " " + lbl_heure.Text);
-                    cmd.Parameters.AddWithValue("@motif", txt_raison.Text);
-                    cmd.Parameters.AddWithValue("@adresse", txt_rue.Text);
-                    cmd.Parameters.AddWithValue("@cp", txt_cp.Text);
-                    cmd.Parameters.AddWithValue("@ville", txt_ville.Text);
-                    cmd.Parameters.AddWithValue("@terminee", 0);
-                    cmd.Parameters.AddWithValue("@idSinistre", Convert.ToInt32(cbo_sinistre.SelectedValue));
-                    cmd.Parameters.AddWithValue("@idCaserne", Convert.ToInt32(cbo_caserne.SelectedValue));
-                    
-                    cmd.ExecuteNonQuery(); //éxecution de la commande sql                    
+                    ajout.Parameters.AddWithValue("@id", Convert.ToInt32(lbl_num_mission.Text));
+                    ajout.Parameters.AddWithValue("@date", lbl_date.Text + " " + lbl_heure.Text);
+                    ajout.Parameters.AddWithValue("@motif", txt_raison.Text);
+                    ajout.Parameters.AddWithValue("@adresse", txt_rue.Text);
+                    ajout.Parameters.AddWithValue("@cp", txt_cp.Text);
+                    ajout.Parameters.AddWithValue("@ville", txt_ville.Text);
+                    ajout.Parameters.AddWithValue("@terminee", 0);
+                    ajout.Parameters.AddWithValue("@idSinistre", Convert.ToInt32(cbo_sinistre.SelectedValue));
+                    ajout.Parameters.AddWithValue("@idCaserne", Convert.ToInt32(cbo_caserne.SelectedValue));
 
-                    //affiche du formulaire de chargement
-                    loading formu = new loading();
-                    DialogResult dr = formu.ShowDialog();
-                }
+                    //execution de la commande sql
+                    ajout.ExecuteNonQuery();
+                }                     
                 catch (Exception error)
                 {
                     MessageBox.Show(error.Message);
