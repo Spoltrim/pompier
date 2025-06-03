@@ -1,11 +1,8 @@
 ﻿using System;
 using System.Collections.Generic;
-using System.ComponentModel;
 using System.Data;
 using System.Data.SQLite;
-using System.Drawing;
 using System.Linq;
-using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
 
@@ -13,20 +10,10 @@ namespace prjPompiers
 {
     public partial class creationMission : Form
     {
-        private DataTable dtMissions;
-        private SQLiteDataAdapter adaptateurMissions;
-
-        private DataTable dtSinistres;
-        private SQLiteDataAdapter adaptateurSinistre;
-
-        private DataTable dtCaserne;
-        private SQLiteDataAdapter adaptateurCaserne;
-
-        private DataTable dtNecessiter;
-        private SQLiteDataAdapter adaptateurNecessiter;
-
         private DataTable dtEngins;
-        private SQLiteDataAdapter adaptateurEngins;
+        private DataTable dtPompiers;
+        private DataTable dtNecessiter;
+        private DataTable dtEmbarquer;
 
         public creationMission()
         {
@@ -35,103 +22,40 @@ namespace prjPompiers
 
         private void creationMission_Load(object sender, EventArgs e)
         {
-            //this.Size = Screen.PrimaryScreen.WorkingArea.Size;
+            this.WindowState = FormWindowState.Maximized;
             this.Location = Screen.PrimaryScreen.WorkingArea.Location;
-
             txt_raison.Focus();
 
-            //affichage des gifs
             pbgif1.SizeMode = PictureBoxSizeMode.StretchImage;
             pbgif2.SizeMode = PictureBoxSizeMode.StretchImage;
+            pbgif3.SizeMode = PictureBoxSizeMode.StretchImage;
 
-            //empecher le fait de pouvoir écrire dans les cbo's
             cbo_caserne.DropDownStyle = ComboBoxStyle.DropDownList;
             cbo_sinistre.DropDownStyle = ComboBoxStyle.DropDownList;
 
-            //chargement numero de mission
-            adaptateurMissions = new SQLiteDataAdapter("SELECT * FROM Mission", Connexion.Connec);
-            dtMissions = new DataTable();
-            adaptateurMissions.Fill(dtMissions);
+            // Liaison locale aux tables globales
+            dtEngins = MesDatas.DsGlobal.Tables["Engin"];
+            dtPompiers = MesDatas.DsGlobal.Tables["Pompier"];
+            dtNecessiter = MesDatas.DsGlobal.Tables["Necessiter"];
+            dtEmbarquer = MesDatas.DsGlobal.Tables["Embarquer"];
 
-            int numeroTemp = dtMissions.Rows.Count + 1;
-            lbl_num_mission.Text = numeroTemp.ToString();
-
-            //chargement de l'heure et de la date
-            lbl_date.Text = DateTime.Now.ToString("yyyy-MM-dd");
-            lbl_heure.Text = DateTime.Now.ToString("HH:mm");
-
-            //chargement cbo pour les types de sinistres
-            adaptateurSinistre = new SQLiteDataAdapter("SELECT id, libelle FROM NatureSinistre", Connexion.Connec);
-            dtSinistres = new DataTable();
-            adaptateurSinistre.Fill(dtSinistres);
-
-            cbo_sinistre.DataSource = dtSinistres;
+            // Combo sinistres
+            cbo_sinistre.DataSource = MesDatas.DsGlobal.Tables["NatureSinistre"];
             cbo_sinistre.DisplayMember = "libelle";
             cbo_sinistre.ValueMember = "id";
 
-            //chargement cbo pour les casernes
-            adaptateurCaserne = new SQLiteDataAdapter("SELECT id, nom FROM Caserne", Connexion.Connec);
-            dtCaserne = new DataTable();
-            adaptateurCaserne.Fill(dtCaserne);
-
-            cbo_caserne.DataSource = dtCaserne;
+            // Combo casernes
+            cbo_caserne.DataSource = MesDatas.DsGlobal.Tables["Caserne"];
             cbo_caserne.DisplayMember = "nom";
             cbo_caserne.ValueMember = "id";
 
-            //affichage des cbo
             cbo_sinistre.SelectedIndex = -1;
             cbo_caserne.SelectedIndex = -1;
 
-            //chargement de la table Necessiter
-            adaptateurNecessiter = new SQLiteDataAdapter("SELECT * FROM Necessiter", Connexion.Connec);
-            dtNecessiter = new DataTable();
-            adaptateurNecessiter.Fill(dtNecessiter);
-
-            //charger les engins disponibles par caserne
-            adaptateurEngins = new SQLiteDataAdapter("SELECT * FROM Engin WHERE enMission = 0 AND enPanne = 0", Connexion.Connec);
-            dtEngins = new DataTable();
-            adaptateurEngins.Fill(dtEngins);
-        }
-
-        private bool VerifierDisponibiliteEngins(int idCaserne, Dictionary<string, int> enginsRequis, out List<int> enginsAffectes)
-        {
-            enginsAffectes = new List<int>();
-
-            foreach (var enginDemande in enginsRequis)
-            {
-                string codeType = enginDemande.Key;
-                int quantite = enginDemande.Value;
-
-                // Récupère tous les engins disponibles dans la caserne avec ce code
-                var enginsTrouves = dtEngins.AsEnumerable()
-                    .Where(e => Convert.ToInt32(e["idCaserne"]) == idCaserne
-                             && e["type"].ToString() == codeType)
-                    .Take(quantite)
-                    .ToList();
-
-                // Si pas assez d'engins disponibles, la mission est annulée
-                if (enginsTrouves.Count < quantite)
-                {
-                    MessageBox.Show("Mission annulée : pas assez de " + codeType + " disponibles.", "Engins manquants", MessageBoxButtons.OK, MessageBoxIcon.Error);
-                    return false;
-                }
-
-                // On enregistre les ID des engins retenus
-                foreach (var engin in enginsTrouves)
-                {
-                    enginsAffectes.Add(Convert.ToInt32(engin["id"]));
-                }
-            }
-
-            return true;
-        }
-        private Dictionary<string, int> ObtenirEnginsNecessaires(int idTypeSinistre)
-        {
-            // Renvoie : codeTypeEngin → nombre requis
-            return dtNecessiter.AsEnumerable()
-                .Where(row => Convert.ToInt32(row["idNatureSinistre"]) == idTypeSinistre)
-                .GroupBy(row => row["codeTypeEngin"].ToString())
-                .ToDictionary(g => g.Key, g => g.Sum(r => Convert.ToInt32(r["nombre"])));
+            // Numéro mission
+            lbl_num_mission.Text = (MesDatas.DsGlobal.Tables["Mission"].Rows.Count + 1).ToString();
+            lbl_date.Text = DateTime.Now.ToString("yyyy-MM-dd");
+            lbl_heure.Text = DateTime.Now.ToString("HH:mm");
         }
 
         private void btnFermer_Click(object sender, EventArgs e)
@@ -142,9 +66,7 @@ namespace prjPompiers
         private void txt_cp_KeyPress(object sender, KeyPressEventArgs e)
         {
             if (!char.IsDigit(e.KeyChar) && e.KeyChar != (char)Keys.Back)
-            {
                 e.Handled = true;
-            }
         }
 
         private void btn_reset_Click(object sender, EventArgs e)
@@ -159,70 +81,155 @@ namespace prjPompiers
             txt_raison.Focus();
         }
 
-        private void btn_creation_Click_1(object sender, EventArgs e)
+        private Dictionary<string, int> ObtenirEnginsNecessaires(int idTypeSinistre)
         {
-            if (string.IsNullOrWhiteSpace(txt_raison.Text) || string.IsNullOrWhiteSpace(txt_rue.Text) || string.IsNullOrWhiteSpace(txt_cp.Text) ||
-                string.IsNullOrWhiteSpace(txt_ville.Text) || cbo_sinistre.SelectedIndex == -1 || cbo_caserne.SelectedIndex == -1)
+            return dtNecessiter.AsEnumerable()
+                .Where(row => Convert.ToInt32(row["idNatureSinistre"]) == idTypeSinistre)
+                .GroupBy(row => row["codeTypeEngin"].ToString())
+                .ToDictionary(g => g.Key, g => g.Sum(r => Convert.ToInt32(r["nombre"])));
+        }
+
+        private bool VerifierDisponibiliteEngins(int idCaserne, Dictionary<string, int> enginsRequis, out List<int> enginsAffectes)
+        {
+            enginsAffectes = new List<int>();
+
+            foreach (var engin in enginsRequis)
             {
-                MessageBox.Show("Veuillez remplir tous les champs avant de créer la mission.", "Champs manquants", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                string code = engin.Key;
+                int nb = engin.Value;
+
+                var disponibles = dtEngins.AsEnumerable()
+                    .Where(r => Convert.ToInt32(r["idCaserne"]) == idCaserne &&
+                                r["type"].ToString() == code &&
+                                Convert.ToInt32(r["enMission"]) == 0 &&
+                                Convert.ToInt32(r["enPanne"]) == 0)
+                    .Take(nb)
+                    .ToList();
+
+                if (disponibles.Count < nb)
+                    return false;
+
+                enginsAffectes.AddRange(disponibles.Select(r => Convert.ToInt32(r["id"])));
             }
-            else
+
+            return true;
+        }
+
+        private List<int> TrouverPompiersPourEngins(List<int> engins, int idCaserne, out bool annulee)
+        {
+            annulee = false;
+            List<int> result = new List<int>();
+
+            foreach (int id in engins)
             {
-                // Affiche le formulaire de chargement
-                loading frm = new loading();
-                DialogResult dr = frm.ShowDialog();
-                try
+                string code = dtEngins.AsEnumerable().First(r => Convert.ToInt32(r["id"]) == id)["type"].ToString();
+
+                var habilitations = dtEmbarquer.AsEnumerable()
+                    .Where(r => r["codeTypeEngin"].ToString() == code)
+                    .Select(r => Convert.ToInt32(r["idHabilitation"]))
+                    .ToList();
+
+                var pompier = dtPompiers.AsEnumerable().FirstOrDefault(p =>
+                    Convert.ToInt32(p["idCaserne"]) == idCaserne &&
+                    Convert.ToInt32(p["enMission"]) == 0 &&
+                    Convert.ToInt32(p["enConge"]) == 0 &&
+                    habilitations.Contains(Convert.ToInt32(p["idHabilitation"])));
+
+                if (pompier == null)
                 {
-                    SQLiteCommand ajout = new SQLiteCommand(Connexion.Connec);
-                    ajout.CommandText = @"INSERT INTO Mission 
-                        (id, dateHeureDepart, motifAppel, adresse, cp, ville, terminee, idNatureSinistre, idCaserne)
-                        VALUES (@id, @date, @motif, @adresse, @cp, @ville, @terminee, @idSinistre, @idCaserne)";
-
-                    ajout.Parameters.AddWithValue("@id", Convert.ToInt32(lbl_num_mission.Text));
-                    ajout.Parameters.AddWithValue("@date", lbl_date.Text + " " + lbl_heure.Text);
-                    ajout.Parameters.AddWithValue("@motif", txt_raison.Text);
-                    ajout.Parameters.AddWithValue("@adresse", txt_rue.Text);
-                    ajout.Parameters.AddWithValue("@cp", txt_cp.Text);
-                    ajout.Parameters.AddWithValue("@ville", txt_ville.Text);
-                    ajout.Parameters.AddWithValue("@terminee", 0);
-                    ajout.Parameters.AddWithValue("@idSinistre", Convert.ToInt32(cbo_sinistre.SelectedValue));
-                    ajout.Parameters.AddWithValue("@idCaserne", Convert.ToInt32(cbo_caserne.SelectedValue));
-
-                    //execution de la commande sql
-                    ajout.ExecuteNonQuery();
-
-                    //choix des engins
-                    int idSinistre = Convert.ToInt32(cbo_sinistre.SelectedValue);
-                    var enginsRequis = ObtenirEnginsNecessaires(idSinistre);
-                    int idCaserne = Convert.ToInt32(cbo_caserne.SelectedValue);
-
-                    string msg = "Engins requis pour sinistre " + idSinistre + " :\n";
-                    foreach (var engin in enginsRequis)
-                    {
-                        msg += "- " + engin.Key + " x" + engin.Value + "\n";
-                    }
-                    MessageBox.Show(msg);
-
-                    Dictionary<string, int> enginsDemandes = ObtenirEnginsNecessaires(idSinistre);
-                    List<int> enginsAffectes;
-
-                    bool ok = VerifierDisponibiliteEngins(idCaserne, enginsDemandes, out enginsAffectes);
-                    if (!ok)
-                    {
-                        MessageBox.Show(
-                            "🚫 Mission annulée :\nPas assez d'engins disponibles dans la caserne sélectionnée.",
-                            "Mission annulée",
-                            MessageBoxButtons.OK,
-                            MessageBoxIcon.Error
-                        );
-                        return;
-                    }
-
+                    annulee = true;
+                    return new List<int>();
                 }
-                catch (Exception error)
+
+                result.Add(Convert.ToInt32(pompier["id"]));
+            }
+
+            return result;
+        }
+
+        private async void btn_creation_Click_1(object sender, EventArgs e)
+        {
+            if (string.IsNullOrWhiteSpace(txt_raison.Text) || string.IsNullOrWhiteSpace(txt_rue.Text) ||
+                string.IsNullOrWhiteSpace(txt_cp.Text) || string.IsNullOrWhiteSpace(txt_ville.Text) ||
+                cbo_sinistre.SelectedIndex == -1 || cbo_caserne.SelectedIndex == -1)
+            {
+                MessageBox.Show("Veuillez remplir tous les champs.", "Erreur", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return;
+            }
+
+            loading frm = new loading();
+            frm.Show();
+            await Task.Delay(1500);
+            frm.Close();
+
+            int idMission = Convert.ToInt32(lbl_num_mission.Text);
+            string date = lbl_date.Text + " " + lbl_heure.Text;
+            int idSinistre = Convert.ToInt32(cbo_sinistre.SelectedValue);
+            int idCaserne = Convert.ToInt32(cbo_caserne.SelectedValue);
+
+            try
+            {
+                /*
+                using (SQLiteConnection cnx = new SQLiteConnection(Connexion.Connec.ConnectionString))
                 {
-                    MessageBox.Show(error.Message);
+                    cnx.Open();
+
+                    using (SQLiteCommand cmd = new SQLiteCommand(cnx))
+                    {
+                        cmd.CommandText = @"INSERT INTO Mission 
+                            (id, dateHeureDepart, motifAppel, adresse, cp, ville, terminee, idNatureSinistre, idCaserne)
+                            VALUES (@id, @date, @motif, @adresse, @cp, @ville, 0, @sinistre, @caserne)";
+
+                        cmd.Parameters.AddWithValue("@id", idMission);
+                        cmd.Parameters.AddWithValue("@date", date);
+                        cmd.Parameters.AddWithValue("@motif", txt_raison.Text);
+                        cmd.Parameters.AddWithValue("@adresse", txt_rue.Text);
+                        cmd.Parameters.AddWithValue("@cp", txt_cp.Text);
+                        cmd.Parameters.AddWithValue("@ville", txt_ville.Text);
+                        cmd.Parameters.AddWithValue("@sinistre", idSinistre);
+                        cmd.Parameters.AddWithValue("@caserne", idCaserne);
+
+                        cmd.ExecuteNonQuery();
+                    }
+                    cnx.Close();
                 }
+                */
+                var enginsDemandes = ObtenirEnginsNecessaires(idSinistre);
+
+                if (!VerifierDisponibiliteEngins(idCaserne, enginsDemandes, out List<int> enginsAffectes))
+                {
+                    MessageBox.Show("🚫 Mission annulée : pas assez d'engins.");
+                    return;
+                }
+
+                var pompiers = TrouverPompiersPourEngins(enginsAffectes, idCaserne, out bool annulee);
+                if (annulee)
+                {
+                    MessageBox.Show("🚫 Mission annulée : pompiers insuffisants.");
+                    return;
+                }
+
+                string recap = $"✅ Mission {idMission} créée\n\n🚒 Engins :\n";
+                foreach (int id in enginsAffectes)
+                {
+                    DataRow r = dtEngins.AsEnumerable().FirstOrDefault(x => Convert.ToInt32(x["id"]) == id);
+                    if (r != null)
+                        recap += "- " + r["type"] + " (ID " + id + ")\n";
+                }
+
+                recap += "\n👨‍🚒 Pompiers :\n";
+                foreach (int id in pompiers)
+                {
+                    DataRow p = dtPompiers.AsEnumerable().FirstOrDefault(x => Convert.ToInt32(x["id"]) == id);
+                    if (p != null)
+                        recap += "- " + p["prenom"] + " " + p["nom"] + " (ID " + id + ")\n";
+                }
+
+                MessageBox.Show(recap, "Affectation automatique", MessageBoxButtons.OK, MessageBoxIcon.Information);
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("Erreur : " + ex.Message, "Erreur", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
         }
     }
