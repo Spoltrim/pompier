@@ -22,6 +22,12 @@ namespace prjPompiers
         private DataTable dtCaserne;
         private SQLiteDataAdapter adaptateurCaserne;
 
+        private DataTable dtNecessiter;
+        private SQLiteDataAdapter adaptateurNecessiter;
+
+        private DataTable dtEngins;
+        private SQLiteDataAdapter adaptateurEngins;
+
         public creationMission()
         {
             InitializeComponent();
@@ -75,6 +81,57 @@ namespace prjPompiers
             //affichage des cbo
             cbo_sinistre.SelectedIndex = -1;
             cbo_caserne.SelectedIndex = -1;
+
+            //chargement de la table Necessiter
+            adaptateurNecessiter = new SQLiteDataAdapter("SELECT * FROM Necessiter", Connexion.Connec);
+            dtNecessiter = new DataTable();
+            adaptateurNecessiter.Fill(dtNecessiter);
+
+            //charger les engins disponibles par caserne
+            adaptateurEngins = new SQLiteDataAdapter("SELECT * FROM Engin WHERE enMission = 0 AND enPanne = 0", Connexion.Connec);
+            dtEngins = new DataTable();
+            adaptateurEngins.Fill(dtEngins);
+        }
+
+        private bool VerifierDisponibiliteEngins(int idCaserne, Dictionary<string, int> enginsRequis, out List<int> enginsAffectes)
+        {
+            enginsAffectes = new List<int>();
+
+            foreach (var enginDemande in enginsRequis)
+            {
+                string codeType = enginDemande.Key;
+                int quantite = enginDemande.Value;
+
+                // Récupère tous les engins disponibles dans la caserne avec ce code
+                var enginsTrouves = dtEngins.AsEnumerable()
+                    .Where(e => Convert.ToInt32(e["idCaserne"]) == idCaserne
+                             && e["type"].ToString() == codeType)
+                    .Take(quantite)
+                    .ToList();
+
+                // Si pas assez d'engins disponibles, la mission est annulée
+                if (enginsTrouves.Count < quantite)
+                {
+                    MessageBox.Show("Mission annulée : pas assez de " + codeType + " disponibles.", "Engins manquants", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                    return false;
+                }
+
+                // On enregistre les ID des engins retenus
+                foreach (var engin in enginsTrouves)
+                {
+                    enginsAffectes.Add(Convert.ToInt32(engin["id"]));
+                }
+            }
+
+            return true;
+        }
+        private Dictionary<string, int> ObtenirEnginsNecessaires(int idTypeSinistre)
+        {
+            // Renvoie : codeTypeEngin → nombre requis
+            return dtNecessiter.AsEnumerable()
+                .Where(row => Convert.ToInt32(row["idNatureSinistre"]) == idTypeSinistre)
+                .GroupBy(row => row["codeTypeEngin"].ToString())
+                .ToDictionary(g => g.Key, g => g.Sum(r => Convert.ToInt32(r["nombre"])));
         }
 
         private void btnFermer_Click(object sender, EventArgs e)
@@ -133,7 +190,35 @@ namespace prjPompiers
 
                     //execution de la commande sql
                     ajout.ExecuteNonQuery();
-                }                     
+
+                    //choix des engins
+                    int idSinistre = Convert.ToInt32(cbo_sinistre.SelectedValue);
+                    var enginsRequis = ObtenirEnginsNecessaires(idSinistre);
+                    int idCaserne = Convert.ToInt32(cbo_caserne.SelectedValue);
+
+                    string msg = "Engins requis pour sinistre " + idSinistre + " :\n";
+                    foreach (var engin in enginsRequis)
+                    {
+                        msg += "- " + engin.Key + " x" + engin.Value + "\n";
+                    }
+                    MessageBox.Show(msg);
+
+                    Dictionary<string, int> enginsDemandes = ObtenirEnginsNecessaires(idSinistre);
+                    List<int> enginsAffectes;
+
+                    bool ok = VerifierDisponibiliteEngins(idCaserne, enginsDemandes, out enginsAffectes);
+                    if (!ok)
+                    {
+                        MessageBox.Show(
+                            "🚫 Mission annulée :\nPas assez d'engins disponibles dans la caserne sélectionnée.",
+                            "Mission annulée",
+                            MessageBoxButtons.OK,
+                            MessageBoxIcon.Error
+                        );
+                        return;
+                    }
+
+                }
                 catch (Exception error)
                 {
                     MessageBox.Show(error.Message);

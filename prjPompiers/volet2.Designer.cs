@@ -360,7 +360,7 @@
             this.btnFermer.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(130)))), ((int)(((byte)(26)))), ((int)(((byte)(29)))));
             this.btnFermer.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.2F);
             this.btnFermer.ForeColor = System.Drawing.Color.White;
-            this.btnFermer.Location = new System.Drawing.Point(1033, 949);
+            this.btnFermer.Location = new System.Drawing.Point(783, 415);
             this.btnFermer.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.btnFermer.Name = "btnFermer";
             this.btnFermer.Size = new System.Drawing.Size(355, 34);

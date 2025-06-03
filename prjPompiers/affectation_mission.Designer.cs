@@ -51,7 +51,7 @@
             this.lblCaserne.Location = new System.Drawing.Point(473, 19);
             this.lblCaserne.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.lblCaserne.Name = "lblCaserne";
-            this.lblCaserne.Size = new System.Drawing.Size(91, 20);
+            this.lblCaserne.Size = new System.Drawing.Size(113, 25);
             this.lblCaserne.TabIndex = 1;
             this.lblCaserne.Text = "Caserne : ";
             // 
@@ -61,18 +61,18 @@
             this.lblEngins.Location = new System.Drawing.Point(207, 59);
             this.lblEngins.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.lblEngins.Name = "lblEngins";
-            this.lblEngins.Size = new System.Drawing.Size(59, 17);
+            this.lblEngins.Size = new System.Drawing.Size(169, 20);
             this.lblEngins.TabIndex = 2;
-            this.lblEngins.Text = "Engins :";
+            this.lblEngins.Text = "Engins sélectionnés :";
             // 
             // lblPompiers
             // 
             this.lblPompiers.AutoSize = true;
             this.lblPompiers.Location = new System.Drawing.Point(728, 59);
             this.lblPompiers.Name = "lblPompiers";
-            this.lblPompiers.Size = new System.Drawing.Size(75, 17);
+            this.lblPompiers.Size = new System.Drawing.Size(180, 20);
             this.lblPompiers.TabIndex = 0;
-            this.lblPompiers.Text = "Pompiers :";
+            this.lblPompiers.Text = "Pompiers sélectionné :";
             // 
             // flpPompiers
             // 
@@ -83,7 +83,7 @@
             // 
             // affectation_mission
             // 
-            this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 17F);
+            this.AutoScaleDimensions = new System.Drawing.SizeF(10F, 20F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(130)))), ((int)(((byte)(26)))), ((int)(((byte)(29)))));
             this.Controls.Add(this.lblPompiers);
