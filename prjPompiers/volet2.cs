@@ -84,24 +84,26 @@ namespace prjPompiers
             cbo_caserne.SelectedIndex = -1;
             txt_raison.Focus();
         }
-
+        
         private Dictionary<string, int> ObtenirEnginsNecessaires(int idTypeSinistre)
         {
+            //dictionnaire qui stocke le code de l'engin et le nombre nécéssaire de ceux ci
             Dictionary<string, int> engins = new Dictionary<string, int>();
+            //récupération des infos nécéssaires
             foreach (DataRow ligne in dtNecessiter.Rows)
             {
-                int idLu = Convert.ToInt32(ligne["idNatureSinistre"]);
-                if (idLu == idTypeSinistre)
+                int idSinistre = Convert.ToInt32(ligne["idNatureSinistre"]);
+                if (idSinistre == idTypeSinistre)
                 {
-                    string code = ligne["codeTypeEngin"].ToString();
-                    int nombre = Convert.ToInt32(ligne["nombre"]);
-                    if (engins.ContainsKey(code))
+                    string codeEngin = ligne["codeTypeEngin"].ToString();
+                    int nombrenecessaire = Convert.ToInt32(ligne["nombre"]);
+                    if (engins.ContainsKey(codeEngin))
                     {
-                        engins[code] += nombre;
+                        engins[codeEngin] += nombrenecessaire;
                     }
                     else 
                     {
-                        engins.Add(code, nombre);
+                        engins.Add(codeEngin, nombrenecessaire);
                     }
                 }
             }
@@ -205,6 +207,7 @@ namespace prjPompiers
 
         private async void btn_creation_Click_1(object sender, EventArgs e)
         {
+            //pour pouvoir cliquer sur le bouton "simulation de mission" il faut que tout soit rempli
             if (string.IsNullOrWhiteSpace(txt_raison.Text) || string.IsNullOrWhiteSpace(txt_rue.Text) ||
                 string.IsNullOrWhiteSpace(txt_cp.Text) || string.IsNullOrWhiteSpace(txt_ville.Text) ||
                 cbo_sinistre.SelectedIndex == -1 || cbo_caserne.SelectedIndex == -1)
@@ -214,17 +217,22 @@ namespace prjPompiers
             }
             else
             {
+                //affichage du formulaire de chargement
                 loading frm = new loading();
                 frm.Show();
                 await Task.Delay(6000);
                 frm.Close();
+
 
                 int idMission = Convert.ToInt32(lbl_num_mission.Text);
                 string date = lbl_date.Text + " " + lbl_heure.Text;
                 int idSinistre = Convert.ToInt32(cbo_sinistre.SelectedValue);
                 int idCaserne = Convert.ToInt32(cbo_caserne.SelectedValue);
 
+                //création d'un dictionnaire pour savoir quels engins il faut pour quel type de sinistre
                 Dictionary<string, int> enginsDemandes = ObtenirEnginsNecessaires(idSinistre);
+                
+                //affichage du dictionnaire pour test
                 string message = "Contenu du dictionnaire :\n\n";
                 foreach (KeyValuePair<string, int> pair in enginsDemandes)
                 {
@@ -232,6 +240,7 @@ namespace prjPompiers
                 }
                 MessageBox.Show(message, "Dictionnaire", MessageBoxButtons.OK, MessageBoxIcon.Information);
 
+                //
                 List<string> enginsAffectes;
                 bool enginsOk = VerifierDisponibiliteEngins(idCaserne, enginsDemandes, out enginsAffectes);
 
