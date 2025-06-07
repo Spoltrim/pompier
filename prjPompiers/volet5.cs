@@ -23,6 +23,9 @@ namespace prjPompiers
         {
             pbgif.SizeMode = PictureBoxSizeMode.StretchImage;
             pbgif2.SizeMode = PictureBoxSizeMode.StretchImage;
+            this.WindowState = FormWindowState.Maximized;
+            this.Location = Screen.PrimaryScreen.WorkingArea.Location;
+            lblPlusutilise.Visible = false;
 
             //charger la cbo pour choisir la caserne
             string req = "SELECT * FROM Caserne";
@@ -46,6 +49,7 @@ namespace prjPompiers
             cboPartie2.DataSource = new BindingSource(choix, null);
             cboPartie2.DisplayMember = "Value";
             cboPartie2.ValueMember = "Key";
+            cboPartie2.DropDownStyle = ComboBoxStyle.DropDownList;
 
         }
 
@@ -81,6 +85,11 @@ namespace prjPompiers
             
             try
             {
+                lblPlusutilise.Visible = true;
+                lblEngin.Location = new Point(lblPlusutilise.Location.X + lblPlusutilise.Width + 2, lblPlusutilise.Location.Y);
+                lblEngin.Font = new Font(lblEngin.Font.FontFamily, 15);
+
+
                 //afficher l'engin le plus utilisé
                 string reqPlusUtilise = @"SELECT t.nom
                                             FROM Engin e
@@ -120,13 +129,14 @@ namespace prjPompiers
                 object resultUtilisation = cmdNbUtilisations.ExecuteScalar();
                 if (resultUtilisation != null)
                 {
-                    lblNombre.Text = "Nombre d'utilisations : " + resultUtilisation.ToString();
+                    lblNombre.Text = "Nombre d'utilisations :   " + resultUtilisation.ToString();
                 }
                 else
                 {
-                    lblNombre.Text = "Nombre d'utilisations : 0";
+                    lblNombre.Text = "Nombre d'utilisations :   0";
                 }
-
+                lblNombre.Location = new Point(lblPlusutilise.Location.X, lblPlusutilise.Location.Y + lblPlusutilise.Height + 20);
+                lblNombre.Font = new Font(lblNombre.Font.FontFamily, 15);
             }
             catch (Exception error)
             {
@@ -191,17 +201,18 @@ namespace prjPompiers
                     Label lblHabilitations = new Label();
                     lblHabilitations.Name = "lblHabilitations";
                     lblHabilitations.Text = "Choisissez l'habilitation que vous voulez afficher :";
-                    lblHabilitations.Font = new Font("Microsoft Sans Serif", 10.2F);
+                    lblHabilitations.Font = new Font("Microsoft Sans Serif", 15F);
                     lblHabilitations.AutoSize = true; 
-                    lblHabilitations.Location = new Point(296 + cboPartie2.Width + 10, 35);
+                    lblHabilitations.Location = new Point(296 + cboPartie2.Width + 150, 35);
                     grpEnsembleCaserne.Controls.Add(lblHabilitations);
 
                     // création de la combobox
                     ComboBox cboHabilitations = new ComboBox();
                     cboHabilitations.Name = "cboHabilitations";
                     cboHabilitations.DropDownStyle = ComboBoxStyle.DropDownList;
-                    cboHabilitations.Font = new Font("Microsoft Sans Serif", 10.2F);
+                    cboHabilitations.Font = new Font("Microsoft Sans Serif", 15F);
                     cboHabilitations.Location = new Point(lblHabilitations.Right + 10, 35);
+                    cboHabilitations.DropDownStyle = ComboBoxStyle.DropDownList;
                     grpEnsembleCaserne.Controls.Add(cboHabilitations);
 
 

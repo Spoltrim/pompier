@@ -107,39 +107,106 @@ namespace prjPompiers
                     }
                 }
             }
+            //retourner tous les engins nécéssaires
             return engins;
         }
 
         private bool VerifierDisponibiliteEngins(int idCaserne, Dictionary<string, int> enginsRequis, out List<string> enginsAffectes)
         {
             enginsAffectes = new List<string>();
+            HashSet<string> enginsDejaAffectes = new HashSet<string>();
+
             foreach (KeyValuePair<string, int> enginDemande in enginsRequis)
             {
+
                 string codeType = enginDemande.Key;
                 int quantiteVoulue = enginDemande.Value;
-                List<string> enginsTrouves = new List<string>();
+
+                // DEBUG : afficher les engins disponibles pour ce type
+                DataRow type = dtTypeEngin.AsEnumerable().FirstOrDefault(t => t["code"].ToString() == codeType);
+                string nomType = type != null ? type["nom"].ToString() : "Inconnu";
+
+                string debug = "🔍 Engins disponibles pour le type : " + codeType + " (" + nomType + ")\n\n";
                 foreach (DataRow ligne in dtEngins.Rows)
                 {
+                    if (ligne["codeTypeEngin"].ToString() == codeType)
+                    {
+                        string numero = ligne["numero"].ToString();
+                        string caserne = ligne["idCaserne"].ToString();
+                        string mission = ligne["enMission"].ToString();
+                        string panne = ligne["enPanne"].ToString();
+
+                        debug += "- n°" + numero + " | caserne " + caserne + " | mission: " + mission + " | panne: " + panne + "\n";
+                    }
+                }
+                MessageBox.Show(debug, "🔧 DEBUG TYPES ENGINS", MessageBoxButtons.OK, MessageBoxIcon.Information);
+
+
+
+                List<string> enginsTrouves = new List<string>();
+
+                foreach (DataRow ligne in dtEngins.Rows)
+                {
+                    string numeroEngin = ligne["numero"].ToString();
+                    if (enginsDejaAffectes.Contains(numeroEngin))
+                        continue;
+
                     int caserne = Convert.ToInt32(ligne["idCaserne"]);
                     string codeEngin = ligne["codeTypeEngin"].ToString();
                     int enMission = Convert.ToInt32(ligne["enMission"]);
                     int enPanne = Convert.ToInt32(ligne["enPanne"]);
+
                     if (caserne == idCaserne && codeEngin == codeType && enMission == 0 && enPanne == 0)
                     {
-                        string numeroEngin = ligne["numero"].ToString();
                         enginsTrouves.Add(numeroEngin);
+                        enginsDejaAffectes.Add(numeroEngin);
+
                         if (enginsTrouves.Count == quantiteVoulue)
-                        {
                             break;
-                        }
                     }
                 }
+
                 if (enginsTrouves.Count < quantiteVoulue)
-                {
                     return false;
-                }
+
                 enginsAffectes.AddRange(enginsTrouves);
+
+                string debugag = "🔍 Engins affectés dans VerifierDisponibiliteEngins :\n";
+                foreach (string numero in enginsTrouves)
+                {
+                    var engin = dtEngins.AsEnumerable().FirstOrDefault(r => r["numero"].ToString() == numero);
+                    if (engin != null)
+                    {
+                        string code = engin["codeTypeEngin"].ToString();
+                        var nom = dtTypeEngin.AsEnumerable().FirstOrDefault(t => t["code"].ToString() == code)?["nom"].ToString();
+                        debugag += "- " + nom + " (n° " + numero + ")\n";
+                    }
+                }
+                MessageBox.Show(debugag, "DEBUG TYPE ENGINS", MessageBoxButtons.OK, MessageBoxIcon.Information);
             }
+
+            if (enginsAffectes.Count > 0)
+            {
+                string message = "🚒 Engins affectés :\n\n";
+                foreach (string numero in enginsAffectes)
+                {
+                    // On cherche l'engin par son numéro
+                    DataRow engin = dtEngins.AsEnumerable().FirstOrDefault(e => e["numero"].ToString() == numero);
+                    if (engin != null)
+                    {
+                        string codeType = engin["codeTypeEngin"].ToString();
+
+                        // On cherche le nom du type d'engin
+                        DataRow type = dtTypeEngin.AsEnumerable().FirstOrDefault(t => t["code"].ToString() == codeType);
+                        string nomType = type != null ? type["nom"].ToString() : codeType;
+
+                        message += "- " + nomType + " (n° " + numero + ")\n";
+                    }
+                }
+
+                MessageBox.Show(message, "Engins sélectionnés", MessageBoxButtons.OK, MessageBoxIcon.Information);
+            }
+
             return true;
         }
 
@@ -148,6 +215,7 @@ namespace prjPompiers
         {
             annulee = false;
             List<int> pompiersAffectes = new List<int>();
+
             foreach (string numeroEngin in engins)
             {
                 string codeType = "";
@@ -159,52 +227,54 @@ namespace prjPompiers
                         break;
                     }
                 }
+
                 List<int> habilitationsRequises = new List<int>();
                 foreach (DataRow ligne in dtEmbarquer.Rows)
                 {
                     if (ligne["codeTypeEngin"].ToString() == codeType)
-                    {
-                        int idHabilitation = Convert.ToInt32(ligne["idHabilitation"]);
-                        habilitationsRequises.Add(idHabilitation);
-                    }
+                        habilitationsRequises.Add(Convert.ToInt32(ligne["idHabilitation"]));
                 }
+
                 bool trouve = false;
                 foreach (DataRow pompier in dtPompiers.Rows)
                 {
                     int idPompier = Convert.ToInt32(pompier["matricule"]);
+                    if (pompiersAffectes.Contains(idPompier)) continue;
+
                     int enMission = Convert.ToInt32(pompier["enMission"]);
                     int enConge = Convert.ToInt32(pompier["enConge"]);
+
                     List<int> habilitations = new List<int>();
-                    foreach (DataRow Passer in dtPasser.Rows)
+                    foreach (DataRow passer in dtPasser.Rows)
                     {
-                        if (Convert.ToInt32(Passer["matriculePompier"]) == idPompier)
-                        {
-                            habilitations.Add(Convert.ToInt32(Passer["idHabilitation"]));
-                        }
+                        if (Convert.ToInt32(passer["matriculePompier"]) == idPompier)
+                            habilitations.Add(Convert.ToInt32(passer["idHabilitation"]));
                     }
 
                     DataRow[] lignesAffectation = MesDatas.DsGlobal.Tables["Affectation"]
                         .Select("matriculePompier = " + idPompier);
-
                     bool estDansBonneCaserne = lignesAffectation.Any(l => Convert.ToInt32(l["idCaserne"]) == idCaserne);
 
-                    if (enMission == 0 && enConge == 0 && estDansBonneCaserne && habilitationsRequises.Contains(habilitations[0]))
+                    if (enMission == 0 && enConge == 0 && estDansBonneCaserne && habilitationsRequises.Any(h => habilitations.Contains(h)))
                     {
                         pompiersAffectes.Add(idPompier);
                         trouve = true;
                         break;
                     }
                 }
+
                 if (!trouve)
                 {
                     annulee = true;
                     return new List<int>();
                 }
             }
+
             return pompiersAffectes;
         }
 
 
+        //bouton simulation de mission
         private async void btn_creation_Click_1(object sender, EventArgs e)
         {
             //pour pouvoir cliquer sur le bouton "simulation de mission" il faut que tout soit rempli
@@ -243,14 +313,23 @@ namespace prjPompiers
                 //
                 List<string> enginsAffectes;
                 bool enginsOk = VerifierDisponibiliteEngins(idCaserne, enginsDemandes, out enginsAffectes);
+                if (enginsOk)
+                {
+                    string messages = "Engins affectés :\n";
+                    foreach (string numero in enginsAffectes)
+                    {
+                        messages += "- " + numero + "\n";
+                    }
 
-
+                    MessageBox.Show(messages, "Liste des engins", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                }
                 if (!enginsOk)
                 {
                     MessageBox.Show("🚫 Mission annulée : pas assez d'engins.");
                     return;
                 }
 
+                //
                 bool missionAnnulee;
                 List<int> pompiers = TrouverPompiersPourEngins(enginsAffectes, idCaserne, out missionAnnulee);
 
@@ -260,6 +339,8 @@ namespace prjPompiers
                     return;
                 }
 
+
+                //recap pour test
                 string recap = $"✅ Mission {idMission} créée\n\n🚒 Engins :\n";
 
                 foreach (string numero in enginsAffectes)

@@ -120,7 +120,9 @@ namespace prjPompiers
         private void button1_Click(object sender, EventArgs e)
         {
             creationMission formu = new creationMission();
+            //volet5 formu = new volet5();
             DialogResult dr = formu.ShowDialog();
+
         }
 
         private void pctFond_Click(object sender, EventArgs e)
