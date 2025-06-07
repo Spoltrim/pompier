@@ -76,6 +76,12 @@
     <Compile Include="loading.Designer.cs">
       <DependentUpon>loading.cs</DependentUpon>
     </Compile>
+    <Compile Include="affichagevolet5.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="affichagevolet5.Designer.cs">
+      <DependentUpon>affichagevolet5.cs</DependentUpon>
+    </Compile>
     <Compile Include="volet2.cs">
       <SubType>Form</SubType>
     </Compile>
@@ -111,6 +117,9 @@
     </EmbeddedResource>
     <EmbeddedResource Include="loading.resx">
       <DependentUpon>loading.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="affichagevolet5.resx">
+      <DependentUpon>affichagevolet5.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="volet2.resx">
       <DependentUpon>volet2.cs</DependentUpon>

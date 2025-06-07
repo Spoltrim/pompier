@@ -17,6 +17,8 @@ namespace prjPompiers
         private DataTable dtTypeEngin;
         private DataTable dtPasser;
 
+        affectation_mission uc = new affectation_mission();
+
         public creationMission()
         {
             InitializeComponent();
@@ -111,112 +113,25 @@ namespace prjPompiers
             return engins;
         }
 
-        private bool VerifierDisponibiliteEngins(int idCaserne, Dictionary<string, int> enginsRequis, out List<string> enginsAffectes)
+        private DataTable VerifierDisponibiliteEngins(int idCaserne, Dictionary<string, int> enginsRequis)
         {
-            enginsAffectes = new List<string>();
-            HashSet<string> enginsDejaAffectes = new HashSet<string>();
-
+            List<DataRow> enginsSelectionne = new List<DataRow>();
             foreach (KeyValuePair<string, int> enginDemande in enginsRequis)
             {
-
-                string codeType = enginDemande.Key;
-                int quantiteVoulue = enginDemande.Value;
-
-                // DEBUG : afficher les engins disponibles pour ce type
-                DataRow type = dtTypeEngin.AsEnumerable().FirstOrDefault(t => t["code"].ToString() == codeType);
-                string nomType = type != null ? type["nom"].ToString() : "Inconnu";
-
-                string debug = "🔍 Engins disponibles pour le type : " + codeType + " (" + nomType + ")\n\n";
-                foreach (DataRow ligne in dtEngins.Rows)
-                {
-                    if (ligne["codeTypeEngin"].ToString() == codeType)
-                    {
-                        string numero = ligne["numero"].ToString();
-                        string caserne = ligne["idCaserne"].ToString();
-                        string mission = ligne["enMission"].ToString();
-                        string panne = ligne["enPanne"].ToString();
-
-                        debug += "- n°" + numero + " | caserne " + caserne + " | mission: " + mission + " | panne: " + panne + "\n";
-                    }
-                }
-                MessageBox.Show(debug, "🔧 DEBUG TYPES ENGINS", MessageBoxButtons.OK, MessageBoxIcon.Information);
-
-
-
-                List<string> enginsTrouves = new List<string>();
-
-                foreach (DataRow ligne in dtEngins.Rows)
-                {
-                    string numeroEngin = ligne["numero"].ToString();
-                    if (enginsDejaAffectes.Contains(numeroEngin))
-                        continue;
-
-                    int caserne = Convert.ToInt32(ligne["idCaserne"]);
-                    string codeEngin = ligne["codeTypeEngin"].ToString();
-                    int enMission = Convert.ToInt32(ligne["enMission"]);
-                    int enPanne = Convert.ToInt32(ligne["enPanne"]);
-
-                    if (caserne == idCaserne && codeEngin == codeType && enMission == 0 && enPanne == 0)
-                    {
-                        enginsTrouves.Add(numeroEngin);
-                        enginsDejaAffectes.Add(numeroEngin);
-
-                        if (enginsTrouves.Count == quantiteVoulue)
-                            break;
-                    }
-                }
-
-                if (enginsTrouves.Count < quantiteVoulue)
-                    return false;
-
-                enginsAffectes.AddRange(enginsTrouves);
-
-                string debugag = "🔍 Engins affectés dans VerifierDisponibiliteEngins :\n";
-                foreach (string numero in enginsTrouves)
-                {
-                    var engin = dtEngins.AsEnumerable().FirstOrDefault(r => r["numero"].ToString() == numero);
-                    if (engin != null)
-                    {
-                        string code = engin["codeTypeEngin"].ToString();
-                        var nom = dtTypeEngin.AsEnumerable().FirstOrDefault(t => t["code"].ToString() == code)?["nom"].ToString();
-                        debugag += "- " + nom + " (n° " + numero + ")\n";
-                    }
-                }
-                MessageBox.Show(debugag, "DEBUG TYPE ENGINS", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                DataRow[] dt = MesDatas.DsGlobal.Tables["Engin"].Select($"codeTypeEngin = '{enginDemande.Key}' AND idCaserne = {idCaserne} AND enMission = 0 AND enPanne = 0");
+                enginsSelectionne.AddRange(dt.Take(enginDemande.Value));
             }
-
-            if (enginsAffectes.Count > 0)
-            {
-                string message = "🚒 Engins affectés :\n\n";
-                foreach (string numero in enginsAffectes)
-                {
-                    // On cherche l'engin par son numéro
-                    DataRow engin = dtEngins.AsEnumerable().FirstOrDefault(e => e["numero"].ToString() == numero);
-                    if (engin != null)
-                    {
-                        string codeType = engin["codeTypeEngin"].ToString();
-
-                        // On cherche le nom du type d'engin
-                        DataRow type = dtTypeEngin.AsEnumerable().FirstOrDefault(t => t["code"].ToString() == codeType);
-                        string nomType = type != null ? type["nom"].ToString() : codeType;
-
-                        message += "- " + nomType + " (n° " + numero + ")\n";
-                    }
-                }
-
-                MessageBox.Show(message, "Engins sélectionnés", MessageBoxButtons.OK, MessageBoxIcon.Information);
-            }
-
-            return true;
+            DataTable dtEnginsSelectionne = enginsSelectionne.CopyToDataTable();
+            return dtEnginsSelectionne;
         }
 
 
-        private List<int> TrouverPompiersPourEngins(List<string> engins, int idCaserne, out bool annulee)
+        private List<int> TrouverPompiersPourEngins(DataTable enginsSelectionne, int idCaserne, out bool annulee)
         {
             annulee = false;
             List<int> pompiersAffectes = new List<int>();
 
-            foreach (string numeroEngin in engins)
+            /*foreach (string numeroEngin in enginsSelectionne)
             {
                 string codeType = "";
                 foreach (DataRow ligne in dtEngins.Rows)
@@ -269,7 +184,7 @@ namespace prjPompiers
                     return new List<int>();
                 }
             }
-
+            */
             return pompiersAffectes;
         }
 
@@ -310,10 +225,9 @@ namespace prjPompiers
                 }
                 MessageBox.Show(message, "Dictionnaire", MessageBoxButtons.OK, MessageBoxIcon.Information);
 
-                //
-                List<string> enginsAffectes;
-                bool enginsOk = VerifierDisponibiliteEngins(idCaserne, enginsDemandes, out enginsAffectes);
-                if (enginsOk)
+                //                
+                DataTable enginsSelectionne = VerifierDisponibiliteEngins(idCaserne, enginsDemandes);
+                /*if (enginsSelectionne)
                 {
                     string messages = "Engins affectés :\n";
                     foreach (string numero in enginsAffectes)
@@ -328,10 +242,10 @@ namespace prjPompiers
                     MessageBox.Show("🚫 Mission annulée : pas assez d'engins.");
                     return;
                 }
-
+                */
                 //
                 bool missionAnnulee;
-                List<int> pompiers = TrouverPompiersPourEngins(enginsAffectes, idCaserne, out missionAnnulee);
+                List<int> pompiers = TrouverPompiersPourEngins(enginsSelectionne, idCaserne, out missionAnnulee);
 
                 if (missionAnnulee)
                 {
@@ -342,7 +256,7 @@ namespace prjPompiers
 
                 //recap pour test
                 string recap = $"✅ Mission {idMission} créée\n\n🚒 Engins :\n";
-
+                /*
                 foreach (string numero in enginsAffectes)
                 {
                     DataRow engin = dtEngins.AsEnumerable().FirstOrDefault(row => row["numero"].ToString() == numero);
@@ -356,7 +270,7 @@ namespace prjPompiers
                         recap += "- " + nomType + " (Numéro " + numero + ")\n";
 
                     }
-                }
+                }*/
 
                 recap += "\n👨‍🚒 Pompiers :\n";
 
@@ -369,6 +283,8 @@ namespace prjPompiers
                 }
 
                 MessageBox.Show(recap, "Affectation automatique", MessageBoxButtons.OK, MessageBoxIcon.Information);
+
+
             }
         }
 

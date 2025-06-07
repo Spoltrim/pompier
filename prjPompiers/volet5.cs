@@ -14,6 +14,9 @@ namespace prjPompiers
 {
     public partial class volet5 : Form
     {
+        //affichage des usercontrols
+        affichagevolet5 uc = new affichagevolet5();
+        affichagevolet5 uc1 = new affichagevolet5();
         public volet5()
         {
             InitializeComponent();
@@ -26,6 +29,16 @@ namespace prjPompiers
             this.WindowState = FormWindowState.Maximized;
             this.Location = Screen.PrimaryScreen.WorkingArea.Location;
             lblPlusutilise.Visible = false;
+
+            //usercontrols
+            uc.Top = 80;
+            uc.Left = 20;
+            uc1.Top = 80;
+            uc1.Left = 20;
+            uc1.Height = 1000;
+            grpStat1caserne.Controls.Add(uc);
+            grpEnsembleCaserne.Controls.Add(uc1);
+
 
             //charger la cbo pour choisir la caserne
             string req = "SELECT * FROM Caserne";
@@ -61,7 +74,7 @@ namespace prjPompiers
             int caserne = Convert.ToInt32(cbo1caserne.SelectedValue);
             try
             {            
-                string reqdgv = @"SELECT e.numero AS 'Numéro d''engin', t.nom AS 'Nom de l''engin', t.code AS 'Code de l''engin', COUNT(pa.idMission) AS 'Nombre d''utilisations', ROUND(SUM((JULIANDAY(m.dateHeureRetour) - JULIANDAY(m.dateHeureDepart)) * 24), 2) AS 'Cumul d''utilisation (en heures)'
+                string reqdgv = @"SELECT e.numero AS 'N° d''engin', t.nom AS 'Nom de l''engin', t.code AS 'Code d''engin', COUNT(pa.idMission) AS 'Nombre d''utilisations', ROUND(SUM((JULIANDAY(m.dateHeureRetour) - JULIANDAY(m.dateHeureDepart)) * 24), 2) AS 'utilisation (en heures)'
                                           FROM Engin e
                                           LEFT JOIN PartirAvec pa ON pa.numeroEngin = e.numero AND pa.codeTypeEngin = e.codeTypeEngin
                                           LEFT JOIN Mission m ON m.id = pa.idMission
@@ -69,14 +82,13 @@ namespace prjPompiers
                                           WHERE e.idCaserne = " +
                                           caserne +
                                         @" GROUP BY e.numero, t.nom, t.code
-                                          ORDER BY ""Cumul d'utilisation (en heures)"" DESC, COUNT(pa.idMission) DESC, e.numero;";
+                                          ORDER BY ""utilisation (en heures)"" DESC, COUNT(pa.idMission) DESC, e.numero;";
                 SQLiteCommand cmd = new SQLiteCommand(reqdgv, Connexion.Connec);
                 SQLiteDataAdapter da = new SQLiteDataAdapter(cmd);
 
                 DataTable dt = new DataTable();
                 da.Fill(dt);
-                dgv1caserne.DataSource = dt;
-                dgv1caserne.DefaultCellStyle.ForeColor = Color.Black;
+                uc.majdonnee(dt);
             }
             catch (Exception error)
             {
@@ -174,8 +186,7 @@ namespace prjPompiers
 
                     DataTable dt = new DataTable();
                     da.Fill(dt);
-                    dgvAllCaserne.DataSource = dt;
-                    dgvAllCaserne.DefaultCellStyle.ForeColor = Color.Black;
+                    uc1.majdonnee(dt);
                 }
                 else if (choix == 2)
                 {
@@ -191,8 +202,7 @@ namespace prjPompiers
 
                     DataTable dt = new DataTable();
                     da.Fill(dt);
-                    dgvAllCaserne.DataSource = dt;
-                    dgvAllCaserne.DefaultCellStyle.ForeColor = Color.Black;
+                    uc1.majdonnee(dt);
                 }
                 else if (choix == 3)
                 {
@@ -200,10 +210,10 @@ namespace prjPompiers
                     // création du label
                     Label lblHabilitations = new Label();
                     lblHabilitations.Name = "lblHabilitations";
-                    lblHabilitations.Text = "Choisissez l'habilitation que vous voulez afficher :";
+                    lblHabilitations.Text = "Choisissez l'habilitation :";
                     lblHabilitations.Font = new Font("Microsoft Sans Serif", 15F);
                     lblHabilitations.AutoSize = true; 
-                    lblHabilitations.Location = new Point(296 + cboPartie2.Width + 150, 35);
+                    lblHabilitations.Location = new Point(296 + cboPartie2.Width + 80, 35);
                     grpEnsembleCaserne.Controls.Add(lblHabilitations);
 
                     // création de la combobox
@@ -266,7 +276,7 @@ namespace prjPompiers
 
             DataTable dtable = new DataTable();
             dadapt.Fill(dtable);
-
+            uc1.majdonnee(dtable);
             // Vérifie si aucun pompier
             bool aucunPompier = true;
             foreach (DataRow row in dtable.Rows)
@@ -282,9 +292,6 @@ namespace prjPompiers
             {
                 MessageBox.Show("Aucun pompier trouvé pour cette habilitation.");
             }
-
-            dgvAllCaserne.DataSource = dtable;
-            dgvAllCaserne.DefaultCellStyle.ForeColor = Color.Black;
         }
         private void btnfermer_Click(object sender, EventArgs e)
         {
