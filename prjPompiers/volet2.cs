@@ -127,71 +127,81 @@ namespace prjPompiers
         }
 
 
-        private DataTable TrouverPompiersPourEngins(DataTable enginsSelectionne, int idCaserne, out bool annulee)
+        private DataTable TrouverPompiersPourEngins(DataTable enginsSelectionne, int idCaserne)
         {
-            annulee = false;
-
-            // Création manuelle du DataTable résultat
-            DataTable dtPompiersAffectes = new DataTable();
-            dtPompiersAffectes.Columns.Add("matricule", typeof(int));
-            dtPompiersAffectes.Columns.Add("prenom", typeof(string));
-            dtPompiersAffectes.Columns.Add("nom", typeof(string));
-
-            List<int> dejaAffectes = new List<int>();
+            Dictionary<int, int[]> dicHab = new Dictionary<int, int[]>();  // hab : [nombreTotal, nombreChoisi]
 
             foreach (DataRow engin in enginsSelectionne.Rows)
             {
-                string codeType = engin["codeTypeEngin"].ToString();
-
-                // Habilitations requises pour ce type d'engin
-                List<int> habilitationsRequises = new List<int>();
-                foreach (DataRow ligne in dtEmbarquer.Rows)
+                DataRow[] dt = MesDatas.DsGlobal.Tables["Embarquer"].Select($"codeTypeEngin = '{engin["codeTypeEngin"]}'");
+                foreach (DataRow ligne in dt)
                 {
-                    if (ligne["codeTypeEngin"].ToString() == codeType)
-                        habilitationsRequises.Add(Convert.ToInt32(ligne["idHabilitation"]));
-                }
-
-                bool trouve = false;
-
-                foreach (DataRow pompier in dtPompiers.Rows)
-                {
-                    int idPompier = Convert.ToInt32(pompier["matricule"]);
-                    if (dejaAffectes.Contains(idPompier)) continue;
-
-                    int enMission = Convert.ToInt32(pompier["enMission"]);
-                    int enConge = Convert.ToInt32(pompier["enConge"]);
-
-                    // Liste des habilitations du pompier
-                    List<int> habilitations = new List<int>();
-                    foreach (DataRow passer in dtPasser.Rows)
+                    if (dicHab.ContainsKey(Convert.ToInt32(ligne["idHabilitation"])))
                     {
-                        if (Convert.ToInt32(passer["matriculePompier"]) == idPompier)
-                            habilitations.Add(Convert.ToInt32(passer["idHabilitation"]));
+                        dicHab[Convert.ToInt32(ligne["idHabilitation"])][0] += Convert.ToInt32(ligne["nombre"]);
                     }
-
-                    // Vérifier si le pompier est affecté à la bonne caserne
-                    DataRow[] affectations = MesDatas.DsGlobal.Tables["Affectation"]
-                        .Select("matriculePompier = " + idPompier);
-                    bool bonneCaserne = affectations.Any(a => Convert.ToInt32(a["idCaserne"]) == idCaserne);
-
-                    if (enMission == 0 && enConge == 0 && bonneCaserne && habilitationsRequises.Any(h => habilitations.Contains(h)))
+                    else
                     {
-                        // Ajouter les infos du pompier dans notre DataTable résultat
-                        dtPompiersAffectes.Rows.Add(idPompier, pompier["prenom"].ToString(), pompier["nom"].ToString());
-                        dejaAffectes.Add(idPompier);
-                        trouve = true;
-                        break;
+                        dicHab.Add(Convert.ToInt32(ligne["idHabilitation"]), new int[2] { Convert.ToInt32(ligne["nombre"]), 0 });
                     }
-                }
-
-                if (!trouve)
-                {
-                    annulee = true;
-                    return dtPompiersAffectes;
                 }
             }
 
-            return dtPompiersAffectes;
+            List<DataRow> habilitationsPompiers = new List<DataRow>();
+            int nombreTotalPompiers = 0;
+            foreach (int hab in dicHab.Keys)
+            {
+                nombreTotalPompiers += dicHab[hab][0];
+
+                DataRow[] dt = MesDatas.DsGlobal.Tables["Passer"].Select($"idHabilitation = {hab}");
+                habilitationsPompiers.AddRange(dt);
+            }
+            DataTable dtHabiliationsPompiers = habilitationsPompiers.CopyToDataTable();
+
+            List<DataRow> habilitationsPompiersCaserne = new List<DataRow>();
+            foreach (DataRow affectation in MesDatas.DsGlobal.Tables["Affectation"].Select($"dateFin is NULL AND idCaserne = {idCaserne}"))
+            {
+                DataRow[] row = dtHabiliationsPompiers.Select($"matriculePompier = {affectation["matriculePompier"]}");
+                if (row != null)
+                {
+                    habilitationsPompiersCaserne.AddRange(row);
+                }
+            }
+
+            List<DataRow> final = new List<DataRow>();
+            List<int> matriculesPrises = new List<int>();
+            foreach (DataRow ligne in habilitationsPompiersCaserne)
+            {
+                int matricule = Convert.ToInt32(ligne["matriculePompier"]);
+                DataRow[] pompierInfos = MesDatas.DsGlobal.Tables["Pompier"].Select($"matricule = {matricule}");
+                if (pompierInfos.Length == 0) continue;
+                if (Convert.ToBoolean(pompierInfos[0]["enMission"]) || Convert.ToBoolean(pompierInfos[0]["enConge"])) continue;
+
+                if (!matriculesPrises.Contains(matricule))
+                {
+                    if (dicHab[Convert.ToInt32(ligne["idHabilitation"])][1] < dicHab[Convert.ToInt32(ligne["idHabilitation"])][0])
+                    {
+                        dicHab[Convert.ToInt32(ligne["idHabilitation"])][1]++;
+                        matriculesPrises.Add(matricule);
+                        final.Add(ligne);
+                    }
+                }
+            }
+            // Vérifie que chaque habilitation a été remplie
+            foreach (int hab in dicHab.Keys)
+            {
+                if (dicHab[hab][1] < dicHab[hab][0])
+                {
+                    MessageBox.Show($"Pas assez de pompiers disponibles pour l'habilitation {hab}");
+                    return null;
+                }
+            }
+
+
+            DataTable dtFinal = final.CopyToDataTable();
+            dtFinal.Columns.Remove("dateObtention");
+
+            return dtFinal;
         }
 
         //bouton simulation de mission
@@ -273,14 +283,26 @@ namespace prjPompiers
                 }
 
                 //vérification des pompiers
-                bool assezdepompiers=true;
-                DataTable pompiers = TrouverPompiersPourEngins(enginsSelectionne, idCaserne, out assezdepompiers);
+                
+                DataTable pompiers = TrouverPompiersPourEngins(enginsSelectionne, idCaserne);
+                string messagess = "👨‍🚒 Pompiers affectés :\n\n";
 
+                foreach (DataRow row in pompiers.Rows)
+                {
+                    string id = row["matriculePompier"].ToString();
+                    string prenom = row["idHabilitation"].ToString();
+
+                    messagess += "- " + prenom + " (ID " + id + ")\n";
+                }
+
+                MessageBox.Show(messagess, "Liste des pompiers", MessageBoxButtons.OK, MessageBoxIcon.Information);
+
+                /*
                 if (assezdepompiers==false)
                 {
                     MessageBox.Show("Mission annulée : il n'y a pas assez de pompiers dans cette caserne.");
                     return;
-                }                
+                }  */
             }
         }
 
