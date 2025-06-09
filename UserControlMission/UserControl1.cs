@@ -76,6 +76,13 @@ namespace UserControlMissions
             lblResum.Text += ds.Tables["Mission"].Rows[i][3].ToString();
             lblResum.ForeColor = Color.Black;
             lblResum.Font = LargeFont;
+            if (ds.Tables["Mission"].Rows[i][7].ToString() == "1")
+            {
+                this.BackColor = Color.PaleGreen;
+            } else
+            {
+                this.BackColor = Color.PaleVioletRed;
+            }
 
 
 
@@ -98,11 +105,6 @@ namespace UserControlMissions
         public bool enMission()
         {
             return ds.Tables["Mission"].Rows[indexMission][7].ToString() == "1";
-        }
-
-        private void pictureBox1_Click(object sender, EventArgs e)
-        {
-                 
         }
 
         private void groupBox1_Enter(object sender, EventArgs e)
@@ -165,14 +167,11 @@ namespace UserControlMissions
                 {
                     MessageBox.Show(err.Message);
                 }
-
-                // Synchronisation avec la base de données
-
-                //var adapter = new SQLiteDataAdapter("SELECT * FROM Mission", Connexion);
-                //var builder = new SQLiteCommandBuilder(adapter);
-                //adapter.Update(ds, "Mission");
-                //SQLiteCommand cmd = new SQLiteCommand(requete, Connexion);
-                //cmd.ExecuteNonQuery(); // Exécuter la requête
+                var adapter = new SQLiteDataAdapter("SELECT * FROM Mission", Connexion);
+                var builder = new SQLiteCommandBuilder(adapter);
+                adapter.Update(ds, "Mission");
+                SQLiteCommand cmd = new SQLiteCommand(requete, Connexion);
+                cmd.ExecuteNonQuery(); // Exécuter la requête
             }
             else
             {
@@ -207,8 +206,8 @@ namespace UserControlMissions
             gfx.DrawLine(XPens.Black, 40, y, page.Width - 40, y);
             y += 10;
 
-            Write("Type de sinistre : "+ nature, fontGras);
-            Write("Motif : "+ ds.Tables["Mission"].Rows[indexMission][3].ToString(), fontNormal);
+            Write("Type de sinistre : " + nature, fontGras);
+            Write("Motif : " + ds.Tables["Mission"].Rows[indexMission][3].ToString(), fontNormal);
             Write("Adresse : " + ds.Tables["Mission"].Rows[indexMission][4].ToString() + " " + ds.Tables["Mission"].Rows[indexMission][5].ToString() + " " + ds.Tables["Mission"].Rows[indexMission][6].ToString(), fontNormal);
             if (!ds.Tables["Mission"].Rows[indexMission][8].Equals(null))
             {
@@ -216,14 +215,14 @@ namespace UserControlMissions
             }
             else
             {
-                Write("Compte-rendu : Le compte-rendu est vide " , fontNormal);
+                Write("Compte-rendu : Le compte-rendu est vide ", fontNormal);
 
             }
             y += 10;
             gfx.DrawLine(XPens.Black, 40, y, page.Width - 40, y);
             y += 10;
 
-            Write("Caserne : "+ res, fontGras);
+            Write("Caserne : " + res, fontGras);
             Write("Pompiers affectés :", fontGras);
             try
             {
@@ -254,7 +253,7 @@ namespace UserControlMissions
 
             y += 20;
             Write("Engins utilisés :", fontGras);
-            
+
             try
             {
                 string chaine = @"select (Select nom from TypeEngin where code = p.codeTypeEngin), numeroEngin, reparationsEventuelles , codeTypeEngin from PartirAvec p where idMission = " + (indexMission + 1);
@@ -265,11 +264,12 @@ namespace UserControlMissions
                 {
                     if (!rd[2].Equals(null))
                     {
-                        Write("--> " + rd[0].ToString() + " " + (indexMission + 1) + "-" + rd[3].ToString()+ "-" + rd[1].ToString() + " (pas de réparations prévues)", fontNormal);
+                        Write("--> " + rd[0].ToString() + " " + (indexMission + 1) + "-" + rd[3].ToString() + "-" + rd[1].ToString() + " (pas de réparations prévues)", fontNormal);
 
-                    } else
+                    }
+                    else
                     {
-                        Write("--> " + rd[0].ToString() + " " + (indexMission + 1) + "-" + rd[3].ToString() + "-"+ rd[1].ToString() + "(" + rd[2].ToString() +")", fontNormal);
+                        Write("--> " + rd[0].ToString() + " " + (indexMission + 1) + "-" + rd[3].ToString() + "-" + rd[1].ToString() + "(" + rd[2].ToString() + ")", fontNormal);
                     }
 
                 }
@@ -279,10 +279,12 @@ namespace UserControlMissions
             {
                 MessageBox.Show(err.Message);
             }
-            
+
             document.Save("RapportMission.pdf");
             Process.Start("RapportMission.pdf");
         }
+
+        
     }
 }
     

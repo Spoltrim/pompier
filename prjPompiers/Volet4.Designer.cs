@@ -516,7 +516,6 @@
             this.cboPompier.Name = "cboPompier";
             this.cboPompier.Size = new System.Drawing.Size(246, 28);
             this.cboPompier.TabIndex = 4;
-            //this.cboPompier.SelectedIndexChanged += new System.EventHandler(this.cboPompier_SelectedIndexChanged);
             // 
             // lblPompier
             // 
@@ -571,6 +570,7 @@
             this.Controls.Add(this.grbProfil);
             this.Name = "Volet4";
             this.Text = "Volet4";
+            this.Load += new System.EventHandler(this.Volet4_Load);
             this.grbinfos.ResumeLayout(false);
             this.grbinfos.PerformLayout();
             this.grbPompier.ResumeLayout(false);

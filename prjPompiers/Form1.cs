@@ -56,7 +56,7 @@ namespace prjPompiers
             List<string> list = new List<string> {"Tableau de bord", "Nouvelle Mission", "Gestion des engins", "Gestion du personnel", "Statistiques" };
             int x = 18;
             int y = 20;
-            Font LargeFont = new Font("Arial", 12);
+          
             for (int i = 0; i < list.Count; i++)
             {   
                 PictureBox pict = new PictureBox();
@@ -64,7 +64,7 @@ namespace prjPompiers
                 label.Text = list[i].ToString();
                 label.Location = new Point(x+90, y+20);
                 label.ForeColor = Color.Black;
-                label.Font = LargeFont;
+                label.Font = new Font("Arial", 15);
                 label.Size = new Size(200, 50);
                 pict.Image = Image.FromFile("girophare.gif");
                 pict.SizeMode = PictureBoxSizeMode.StretchImage;
@@ -86,7 +86,7 @@ namespace prjPompiers
             flpMission.Controls.Clear();
             int x = 6;
             int y = 100;
-            for (int i = 0; i < ds.Tables["Mission"].Rows.Count; i++)
+            for (int i = ds.Tables["Mission"].Rows.Count-1; i >= 0; i--)
             {
                
                 UserControlMission mission = new UserControlMission(MesDatas.DsGlobal, i, Connexion.Connec);
@@ -163,5 +163,7 @@ namespace prjPompiers
 
 
         }
+
+        
     }
 }

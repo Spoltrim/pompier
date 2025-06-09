@@ -83,19 +83,20 @@
             // flpMission
             // 
             this.flpMission.AutoScroll = true;
-            this.flpMission.Location = new System.Drawing.Point(633, 101);
+            this.flpMission.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(130)))), ((int)(((byte)(26)))), ((int)(((byte)(29)))));
+            this.flpMission.Location = new System.Drawing.Point(577, 104);
             this.flpMission.Name = "flpMission";
-            this.flpMission.Size = new System.Drawing.Size(1279, 1014);
+            this.flpMission.Size = new System.Drawing.Size(1335, 1014);
             this.flpMission.TabIndex = 2;
             // 
             // chkEnCours
             // 
             this.chkEnCours.AutoSize = true;
-            this.chkEnCours.Font = new System.Drawing.Font("Arial Narrow", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.chkEnCours.Font = new System.Drawing.Font("Arial Narrow", 15F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.chkEnCours.ForeColor = System.Drawing.SystemColors.ControlText;
-            this.chkEnCours.Location = new System.Drawing.Point(86, 35);
+            this.chkEnCours.Location = new System.Drawing.Point(33, 31);
             this.chkEnCours.Name = "chkEnCours";
-            this.chkEnCours.Size = new System.Drawing.Size(202, 33);
+            this.chkEnCours.Size = new System.Drawing.Size(244, 39);
             this.chkEnCours.TabIndex = 0;
             this.chkEnCours.Text = "Missions en cours ";
             this.chkEnCours.UseVisualStyleBackColor = true;
@@ -105,20 +106,20 @@
             // 
             this.gpMission.Controls.Add(this.label2);
             this.gpMission.Controls.Add(this.chkEnCours);
-            this.gpMission.Location = new System.Drawing.Point(633, 27);
+            this.gpMission.Location = new System.Drawing.Point(577, 27);
             this.gpMission.Name = "gpMission";
-            this.gpMission.Size = new System.Drawing.Size(1279, 97);
+            this.gpMission.Size = new System.Drawing.Size(1335, 87);
             this.gpMission.TabIndex = 3;
             this.gpMission.TabStop = false;
             // 
             // label2
             // 
             this.label2.AutoSize = true;
-            this.label2.Font = new System.Drawing.Font("Arial Narrow", 26F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.label2.Font = new System.Drawing.Font("Arial Narrow", 20F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.label2.ForeColor = System.Drawing.SystemColors.ControlText;
-            this.label2.Location = new System.Drawing.Point(320, 9);
+            this.label2.Location = new System.Drawing.Point(477, 22);
             this.label2.Name = "label2";
-            this.label2.Size = new System.Drawing.Size(598, 62);
+            this.label2.Size = new System.Drawing.Size(451, 46);
             this.label2.TabIndex = 1;
             this.label2.Text = "Tableau de bord des Missions";
             // 
