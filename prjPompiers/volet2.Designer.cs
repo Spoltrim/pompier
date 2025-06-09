@@ -59,12 +59,14 @@
             this.grp_equipe_choisie = new System.Windows.Forms.GroupBox();
             this.grp_all = new System.Windows.Forms.GroupBox();
             this.btn_ajout_mission = new System.Windows.Forms.Button();
+            this.uc_mission = new prjPompiers.affectation_mission();
             this.grp_sinistre.SuspendLayout();
             this.grp_infos_sinistre.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.pbgif3)).BeginInit();
             this.grpEnTete.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.pbgif2)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.pbgif1)).BeginInit();
+            this.grp_equipe_choisie.SuspendLayout();
             this.SuspendLayout();
             // 
             // grp_sinistre
@@ -170,7 +172,7 @@
             // 
             this.pbgif3.Image = ((System.Drawing.Image)(resources.GetObject("pbgif3.Image")));
             this.pbgif3.Location = new System.Drawing.Point(538, 121);
-            this.pbgif3.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.pbgif3.Margin = new System.Windows.Forms.Padding(2);
             this.pbgif3.Name = "pbgif3";
             this.pbgif3.Size = new System.Drawing.Size(296, 132);
             this.pbgif3.TabIndex = 9;
@@ -326,7 +328,7 @@
             // 
             this.pbgif2.Image = ((System.Drawing.Image)(resources.GetObject("pbgif2.Image")));
             this.pbgif2.Location = new System.Drawing.Point(1328, 14);
-            this.pbgif2.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.pbgif2.Margin = new System.Windows.Forms.Padding(2);
             this.pbgif2.Name = "pbgif2";
             this.pbgif2.Size = new System.Drawing.Size(154, 70);
             this.pbgif2.TabIndex = 14;
@@ -336,7 +338,7 @@
             // 
             this.pbgif1.Image = ((System.Drawing.Image)(resources.GetObject("pbgif1.Image")));
             this.pbgif1.Location = new System.Drawing.Point(9, 14);
-            this.pbgif1.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.pbgif1.Margin = new System.Windows.Forms.Padding(2);
             this.pbgif1.Name = "pbgif1";
             this.pbgif1.Size = new System.Drawing.Size(154, 70);
             this.pbgif1.TabIndex = 13;
@@ -349,7 +351,7 @@
             this.btnFermer.Font = new System.Drawing.Font("Microsoft Sans Serif", 15F);
             this.btnFermer.ForeColor = System.Drawing.Color.White;
             this.btnFermer.Location = new System.Drawing.Point(1178, 365);
-            this.btnFermer.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.btnFermer.Margin = new System.Windows.Forms.Padding(2);
             this.btnFermer.Name = "btnFermer";
             this.btnFermer.Size = new System.Drawing.Size(323, 35);
             this.btnFermer.TabIndex = 15;
@@ -361,11 +363,12 @@
             // 
             this.grp_equipe_choisie.AutoSize = true;
             this.grp_equipe_choisie.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(130)))), ((int)(((byte)(26)))), ((int)(((byte)(29)))));
+            this.grp_equipe_choisie.Controls.Add(this.uc_mission);
             this.grp_equipe_choisie.Font = new System.Drawing.Font("Microsoft Sans Serif", 15F);
             this.grp_equipe_choisie.ForeColor = System.Drawing.Color.White;
             this.grp_equipe_choisie.Location = new System.Drawing.Point(15, 418);
             this.grp_equipe_choisie.Name = "grp_equipe_choisie";
-            this.grp_equipe_choisie.Size = new System.Drawing.Size(1486, 423);
+            this.grp_equipe_choisie.Size = new System.Drawing.Size(1486, 417);
             this.grp_equipe_choisie.TabIndex = 16;
             this.grp_equipe_choisie.TabStop = false;
             this.grp_equipe_choisie.Text = "Mobilisation";
@@ -374,9 +377,9 @@
             // 
             this.grp_all.AutoSize = true;
             this.grp_all.Location = new System.Drawing.Point(-103, -202);
-            this.grp_all.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.grp_all.Margin = new System.Windows.Forms.Padding(2);
             this.grp_all.Name = "grp_all";
-            this.grp_all.Padding = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.grp_all.Padding = new System.Windows.Forms.Padding(2);
             this.grp_all.Size = new System.Drawing.Size(4, 17);
             this.grp_all.TabIndex = 17;
             this.grp_all.TabStop = false;
@@ -387,13 +390,24 @@
             this.btn_ajout_mission.Font = new System.Drawing.Font("Microsoft Sans Serif", 15F);
             this.btn_ajout_mission.ForeColor = System.Drawing.Color.White;
             this.btn_ajout_mission.Location = new System.Drawing.Point(1236, 847);
-            this.btn_ajout_mission.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.btn_ajout_mission.Margin = new System.Windows.Forms.Padding(2);
             this.btn_ajout_mission.Name = "btn_ajout_mission";
             this.btn_ajout_mission.Size = new System.Drawing.Size(266, 34);
             this.btn_ajout_mission.TabIndex = 18;
             this.btn_ajout_mission.Text = "confirmation de la mission";
             this.btn_ajout_mission.UseVisualStyleBackColor = false;
             this.btn_ajout_mission.Click += new System.EventHandler(this.btn_ajout_mission_Click);
+            // 
+            // uc_mission
+            // 
+            this.uc_mission.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(130)))), ((int)(((byte)(26)))), ((int)(((byte)(29)))));
+            this.uc_mission.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.2F);
+            this.uc_mission.ForeColor = System.Drawing.Color.White;
+            this.uc_mission.Location = new System.Drawing.Point(7, 23);
+            this.uc_mission.Margin = new System.Windows.Forms.Padding(4);
+            this.uc_mission.Name = "uc_mission";
+            this.uc_mission.Size = new System.Drawing.Size(1417, 364);
+            this.uc_mission.TabIndex = 0;
             // 
             // creationMission
             // 
@@ -408,7 +422,7 @@
             this.Controls.Add(this.grp_sinistre);
             this.Controls.Add(this.grp_infos_sinistre);
             this.Controls.Add(this.grp_all);
-            this.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.Margin = new System.Windows.Forms.Padding(2);
             this.Name = "creationMission";
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
             this.Text = "création d\'une nouvelle mission";
@@ -422,6 +436,7 @@
             this.grpEnTete.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)(this.pbgif2)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.pbgif1)).EndInit();
+            this.grp_equipe_choisie.ResumeLayout(false);
             this.ResumeLayout(false);
             this.PerformLayout();
 
@@ -459,5 +474,6 @@
         private System.Windows.Forms.GroupBox grp_all;
         private System.Windows.Forms.Button btn_ajout_mission;
         private System.Windows.Forms.PictureBox pbgif3;
+        private affectation_mission uc_mission;
     }
 }

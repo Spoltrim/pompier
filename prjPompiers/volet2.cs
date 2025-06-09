@@ -88,7 +88,7 @@ namespace prjPompiers
             txt_raison.Focus();
         }
         
-        private Dictionary<string, int> ObtenirEnginsNecessaires(int idTypeSinistre)
+        private Dictionary<string, int> ObtenirEnginsRequis(int idTypeSinistre)
         {
             //dictionnaire qui stocke le code de l'engin et le nombre nécéssaire de ceux ci
             Dictionary<string, int> engins = new Dictionary<string, int>();
@@ -114,94 +114,97 @@ namespace prjPompiers
             return engins;
         }
 
-        private DataTable VerifierDisponibiliteEngins(int idCaserne, Dictionary<string, int> enginsRequis)
+        private DataTable ChoisirEngins(int idCaserne, Dictionary<string, int> enginsRequis)
         {
-            List<DataRow> enginsSelectionne = new List<DataRow>();
+            List<DataRow> enginsSelectionne = new List<DataRow>(); //liste pour stocker les engins qu'on va chhoisir
             foreach (KeyValuePair<string, int> enginDemande in enginsRequis)
             {
-                DataRow[] dt = MesDatas.DsGlobal.Tables["Engin"].Select($"codeTypeEngin = '{enginDemande.Key}' AND idCaserne = {idCaserne} AND enMission = 0 AND enPanne = 0");
-                enginsSelectionne.AddRange(dt.Take(enginDemande.Value));
+                //on récupère les infos qu'on a besoin
+                DataRow[] data = MesDatas.DsGlobal.Tables["Engin"].Select($"codeTypeEngin = '{enginDemande.Key}' AND idCaserne = {idCaserne} AND enMission = 0 AND enPanne = 0");
+                enginsSelectionne.AddRange(data.Take(enginDemande.Value));
             }
+            
             DataTable dtEnginsSelectionne = enginsSelectionne.CopyToDataTable();
             return dtEnginsSelectionne;
         }
 
 
-        private DataTable TrouverPompiersPourEngins(DataTable enginsSelectionne, int idCaserne)
+        private DataTable ChoisirPompiers(DataTable enginsSelectionne, int idCaserne)
         {
-            Dictionary<int, int[]> dicHab = new Dictionary<int, int[]>();  // hab : [nombreTotal, nombreChoisi]
+            Dictionary<int, int[]> habilitationsrequises = new Dictionary<int, int[]>();
 
-            foreach (DataRow engin in enginsSelectionne.Rows)
+            foreach (DataRow engins in enginsSelectionne.Rows)
             {
-                DataRow[] dt = MesDatas.DsGlobal.Tables["Embarquer"].Select($"codeTypeEngin = '{engin["codeTypeEngin"]}'");
-                foreach (DataRow ligne in dt)
+                DataRow[] data = MesDatas.DsGlobal.Tables["Embarquer"].Select($"codeTypeEngin = '{engins["codeTypeEngin"]}'");
+                foreach (DataRow ligne in data)
                 {
-                    if (dicHab.ContainsKey(Convert.ToInt32(ligne["idHabilitation"])))
+                    if (habilitationsrequises.ContainsKey(Convert.ToInt32(ligne["idHabilitation"])))
                     {
-                        dicHab[Convert.ToInt32(ligne["idHabilitation"])][0] += Convert.ToInt32(ligne["nombre"]);
+                        habilitationsrequises[Convert.ToInt32(ligne["idHabilitation"])][0] += Convert.ToInt32(ligne["nombre"]);
                     }
                     else
                     {
-                        dicHab.Add(Convert.ToInt32(ligne["idHabilitation"]), new int[2] { Convert.ToInt32(ligne["nombre"]), 0 });
+                        habilitationsrequises.Add(Convert.ToInt32(ligne["idHabilitation"]), new int[2] { Convert.ToInt32(ligne["nombre"]), 0 });
                     }
                 }
             }
-
-            List<DataRow> habilitationsPompiers = new List<DataRow>();
-            int nombreTotalPompiers = 0;
-            foreach (int hab in dicHab.Keys)
+            List<DataRow> habilitationsDesPompiers = new List<DataRow>();
+            int nombrePompiersChoisi = 0;
+            foreach (int habilitation in habilitationsrequises.Keys)
             {
-                nombreTotalPompiers += dicHab[hab][0];
+                nombrePompiersChoisi += habilitationsrequises[habilitation][0];
 
-                DataRow[] dt = MesDatas.DsGlobal.Tables["Passer"].Select($"idHabilitation = {hab}");
-                habilitationsPompiers.AddRange(dt);
+                DataRow[] datarow = MesDatas.DsGlobal.Tables["Passer"].Select($"idHabilitation = {habilitation}");
+                habilitationsDesPompiers.AddRange(datarow);
             }
-            DataTable dtHabiliationsPompiers = habilitationsPompiers.CopyToDataTable();
+            DataTable dtHabiliationsDesPompiers = habilitationsDesPompiers.CopyToDataTable();
 
             List<DataRow> habilitationsPompiersCaserne = new List<DataRow>();
-            foreach (DataRow affectation in MesDatas.DsGlobal.Tables["Affectation"].Select($"dateFin is NULL AND idCaserne = {idCaserne}"))
+            foreach (DataRow affectationcaserne in MesDatas.DsGlobal.Tables["Affectation"].Select($"dateFin is NULL AND idCaserne = {idCaserne}"))
             {
-                DataRow[] row = dtHabiliationsPompiers.Select($"matriculePompier = {affectation["matriculePompier"]}");
-                if (row != null)
+                DataRow[] ligne = dtHabiliationsDesPompiers.Select($"matriculePompier = {affectationcaserne["matriculePompier"]}");
+                if (ligne != null)
                 {
-                    habilitationsPompiersCaserne.AddRange(row);
+                    habilitationsPompiersCaserne.AddRange(ligne);
                 }
             }
-
-            List<DataRow> final = new List<DataRow>();
-            List<int> matriculesPrises = new List<int>();
-            foreach (DataRow ligne in habilitationsPompiersCaserne)
+            List<DataRow> PompiersChoisis = new List<DataRow>(); 
+            List<int> matriculesDejaSelectionne = new List<int>(); //liste des matricules déjà pris pour une mission
+            foreach (DataRow pompier in habilitationsPompiersCaserne)
             {
-                int matricule = Convert.ToInt32(ligne["matriculePompier"]);
-                DataRow[] pompierInfos = MesDatas.DsGlobal.Tables["Pompier"].Select($"matricule = {matricule}");
-                if (pompierInfos.Length == 0) continue;
-                if (Convert.ToBoolean(pompierInfos[0]["enMission"]) || Convert.ToBoolean(pompierInfos[0]["enConge"])) continue;
-
-                if (!matriculesPrises.Contains(matricule))
+                int matricule = Convert.ToInt32(pompier["matriculePompier"]);//recupération du matricule
+                DataRow[] pompierInfos = MesDatas.DsGlobal.Tables["Pompier"].Select($"matricule = {matricule}"); //récupération des infos du pompier
+                if (pompierInfos.Length == 0)
                 {
-                    if (dicHab[Convert.ToInt32(ligne["idHabilitation"])][1] < dicHab[Convert.ToInt32(ligne["idHabilitation"])][0])
+                    continue;
+                }
+                if (Convert.ToBoolean(pompierInfos[0]["enMission"]) || Convert.ToBoolean(pompierInfos[0]["enConge"]))//si en mission ou en panne on passe au prochain
+                {
+                    continue;
+                }
+                if (!matriculesDejaSelectionne.Contains(matricule))
+                {
+                    //verification qu'on a encore besoin de bompier et si c'est bon ajout
+                    if (habilitationsrequises[Convert.ToInt32(pompier["idHabilitation"])][1] < habilitationsrequises[Convert.ToInt32(pompier["idHabilitation"])][0])
                     {
-                        dicHab[Convert.ToInt32(ligne["idHabilitation"])][1]++;
-                        matriculesPrises.Add(matricule);
-                        final.Add(ligne);
+                        habilitationsrequises[Convert.ToInt32(pompier["idHabilitation"])][1]++;
+                        matriculesDejaSelectionne.Add(matricule);
+                        PompiersChoisis.Add(pompier);
                     }
                 }
             }
-            // Vérifie que chaque habilitation a été remplie
-            foreach (int hab in dicHab.Keys)
+            //verification du nombre de pompiers selectionnes
+            foreach (int habilitations in habilitationsrequises.Keys)
             {
-                if (dicHab[hab][1] < dicHab[hab][0])
+                if (habilitationsrequises[habilitations][1] < habilitationsrequises[habilitations][0])
                 {
-                    MessageBox.Show($"Pas assez de pompiers disponibles pour l'habilitation {hab}");
+                    MessageBox.Show($"Pas assez de pompiers disponibles pour l'habilitation {habilitations}");
                     return null;
                 }
             }
-
-
-            DataTable dtFinal = final.CopyToDataTable();
-            dtFinal.Columns.Remove("dateObtention");
-
-            return dtFinal;
+            DataTable dtPompiersChoisis = PompiersChoisis.CopyToDataTable();
+            dtPompiersChoisis.Columns.Remove("dateObtention");
+            return dtPompiersChoisis;
         }
 
         //bouton simulation de mission
@@ -230,32 +233,10 @@ namespace prjPompiers
                 int idCaserne = Convert.ToInt32(cbo_caserne.SelectedValue);
 
                 //création d'un dictionnaire pour savoir quels engins il faut pour quel type de sinistre
-                Dictionary<string, int> enginsDemandes = ObtenirEnginsNecessaires(idSinistre);
-                
-                //affichage du dictionnaire pour test
-                string message = "Contenu du dictionnaire :\n\n";
-                foreach (KeyValuePair<string, int> pair in enginsDemandes)
-                {
-                    message += "- " + pair.Key + " : " + pair.Value + "\n";
-                }
-                MessageBox.Show(message, "Dictionnaire", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                Dictionary<string, int> enginsDemandes = ObtenirEnginsRequis(idSinistre);
 
                 //vérification des engins             
-                DataTable enginsSelectionne = VerifierDisponibiliteEngins(idCaserne, enginsDemandes);
-                //affichage test du datatable
-                string messages = "Contenu du DataTable :\n\n";
-
-                foreach (DataRow lignes in enginsSelectionne.Rows)
-                {
-                    foreach (DataColumn colonnes in enginsSelectionne.Columns)
-                    {
-                        messages += colonnes.ColumnName + " : " + lignes[colonnes].ToString() + "    ";
-                    }
-                    messages += "\n";
-                }
-                
-                MessageBox.Show(messages);
-                //suite
+                DataTable enginsSelectionne = ChoisirEngins(idCaserne, enginsDemandes);
                 bool enginsok = false;
                 foreach (KeyValuePair<string, int> besoin in enginsDemandes)
                 {
@@ -284,25 +265,66 @@ namespace prjPompiers
 
                 //vérification des pompiers
                 
-                DataTable pompiers = TrouverPompiersPourEngins(enginsSelectionne, idCaserne);
-                string messagess = "👨‍🚒 Pompiers affectés :\n\n";
-
-                foreach (DataRow row in pompiers.Rows)
+                DataTable pompiers = ChoisirPompiers(enginsSelectionne, idCaserne);
+          
+                //changer des datatable pour avoir les trucs que j'ai besoin a afficher
+                //engins: codeTypeEngin + Nom + numéro
+                DataTable enginsAffichage = new DataTable();
+                enginsAffichage.Columns.Add("codeTypeEngin");
+                enginsAffichage.Columns.Add("nom");
+                enginsAffichage.Columns.Add("numero");
+                foreach (DataRow engin in enginsSelectionne.Rows)
                 {
-                    string id = row["matriculePompier"].ToString();
-                    string prenom = row["idHabilitation"].ToString();
+                    string code = engin["codeTypeEngin"].ToString(); // le type d'engin (ex: VSAV)
+                    string numero = engin["numero"].ToString(); // le numéro de l'engin
 
-                    messagess += "- " + prenom + " (ID " + id + ")\n";
+                    // On cherche le nom dans la table TypeEngin grâce au code
+                    DataRow[] lignesType = MesDatas.DsGlobal.Tables["TypeEngin"].Select($"code = '{code}'");
+
+                    string nom = "Nom inconnu";
+                    if (lignesType.Length > 0)
+                    {
+                        nom = lignesType[0]["nom"].ToString();
+                    }
+
+                    // On ajoute la ligne complète dans le nouveau DataTable
+                    enginsAffichage.Rows.Add(code, nom, numero);
                 }
 
-                MessageBox.Show(messagess, "Liste des pompiers", MessageBoxButtons.OK, MessageBoxIcon.Information);
-
-                /*
-                if (assezdepompiers==false)
+                //pompier: matricule + nom +habilitation
+                DataTable pompiersAffichage = new DataTable();
+                pompiersAffichage.Columns.Add("matricule");
+                pompiersAffichage.Columns.Add("nom");
+                pompiersAffichage.Columns.Add("prenom");
+                pompiersAffichage.Columns.Add("Habilitation");
+                foreach (DataRow lignepompier in pompiers.Rows)
                 {
-                    MessageBox.Show("Mission annulée : il n'y a pas assez de pompiers dans cette caserne.");
-                    return;
-                }  */
+                    string matricule = lignepompier["matriculePompier"].ToString();
+                    string idHab = lignepompier["idHabilitation"].ToString();
+
+                    // On cherche le nom dans la table TypeEngin grâce au code
+                    DataRow[] lignetablepompier = MesDatas.DsGlobal.Tables["Pompier"].Select($"matricule = '{matricule}'");
+
+                    string nom = "Nom inconnu";
+                    string prenom = "Nom inconnu";
+                    if (lignetablepompier.Length > 0)
+                    {
+                        nom = lignetablepompier[0]["nom"].ToString();
+                        prenom = lignetablepompier[0]["prenom"].ToString();
+                    }
+
+                    DataRow[] lignetableHabilitation = MesDatas.DsGlobal.Tables["Habilitation"].Select($"id = '{idHab}'");
+                    string habilitation = "Nom inconnu";
+                    if (lignetableHabilitation.Length > 0)
+                    {
+                        habilitation = lignetableHabilitation[0]["libelle"].ToString();
+                    }
+
+                    // On ajoute la ligne complète dans le nouveau DataTable
+                    pompiersAffichage.Rows.Add(matricule, nom, prenom, habilitation);
+                }
+
+                uc_mission.majdonnee(enginsAffichage, pompiersAffichage, idCaserne);
             }
         }
 
