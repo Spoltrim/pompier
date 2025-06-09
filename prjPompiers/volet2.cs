@@ -4,6 +4,7 @@ using System.Collections.Specialized;
 using System.Data;
 using System.Data.SQLite;
 using System.Linq;
+using System.Reflection;
 using System.Threading.Tasks;
 using System.Windows.Forms;
 
@@ -17,9 +18,12 @@ namespace prjPompiers
         private DataTable dtEmbarquer;
         private DataTable dtTypeEngin;
         private DataTable dtPasser;
+        private DataTable dtMission;
+        private DataTable dtMobiliser;
+        private DataTable dtPartirAvec;
 
-        affectation_mission uc = new affectation_mission();
-
+        private DataTable enginsSelectionne;
+        private DataTable pompiersSelectionne;
         public creationMission()
         {
             InitializeComponent();
@@ -236,7 +240,7 @@ namespace prjPompiers
                 Dictionary<string, int> enginsDemandes = ObtenirEnginsRequis(idSinistre);
 
                 //vérification des engins             
-                DataTable enginsSelectionne = ChoisirEngins(idCaserne, enginsDemandes);
+                enginsSelectionne = ChoisirEngins(idCaserne, enginsDemandes);
                 bool enginsok = false;
                 foreach (KeyValuePair<string, int> besoin in enginsDemandes)
                 {
@@ -265,9 +269,8 @@ namespace prjPompiers
 
                 //vérification des pompiers
                 
-                DataTable pompiers = ChoisirPompiers(enginsSelectionne, idCaserne);
+                pompiersSelectionne = ChoisirPompiers(enginsSelectionne, idCaserne);
           
-                //changer des datatable pour avoir les trucs que j'ai besoin a afficher
                 //engins: codeTypeEngin + Nom + numéro
                 DataTable enginsAffichage = new DataTable();
                 enginsAffichage.Columns.Add("codeTypeEngin");
@@ -297,7 +300,7 @@ namespace prjPompiers
                 pompiersAffichage.Columns.Add("nom");
                 pompiersAffichage.Columns.Add("prenom");
                 pompiersAffichage.Columns.Add("Habilitation");
-                foreach (DataRow lignepompier in pompiers.Rows)
+                foreach (DataRow lignepompier in pompiersSelectionne.Rows)
                 {
                     string matricule = lignepompier["matriculePompier"].ToString();
                     string idHab = lignepompier["idHabilitation"].ToString();
@@ -330,31 +333,74 @@ namespace prjPompiers
 
         private void btn_ajout_mission_Click(object sender, EventArgs e)
         {
-            /*
-                using (SQLiteConnection cnx = new SQLiteConnection(Connexion.Connec.ConnectionString))
+            //récupération de certaines données
+            int idMission = Convert.ToInt32(lbl_num_mission.Text);
+            string date = lbl_date.Text + " " + lbl_heure.Text;
+            int idSinistre = Convert.ToInt32(cbo_sinistre.SelectedValue);
+            int idCaserne = Convert.ToInt32(cbo_caserne.SelectedValue);
+
+            //table Mission
+            dtMission = MesDatas.DsGlobal.Tables["Mission"];
+
+            DataRow nouvelleMission = dtMission.NewRow();
+            nouvelleMission["id"] = idMission;
+            nouvelleMission["dateHeureDepart"] = date;
+            nouvelleMission["motifAppel"] = txt_raison.Text;
+            nouvelleMission["adresse"] = txt_rue.Text;
+            nouvelleMission["cp"] = txt_cp.Text;
+            nouvelleMission["ville"] = txt_ville.Text;
+            nouvelleMission["terminee"] = 0;
+            nouvelleMission["idNatureSinistre"] = idSinistre;
+            nouvelleMission["idCaserne"] = idCaserne;
+            dtMission.Rows.Add(nouvelleMission);
+
+            //table engin
+            dtEngins = MesDatas.DsGlobal.Tables["Engin"];
+            foreach (DataRow engin in enginsSelectionne.Rows)
+            {
+                DataRow[] correspondances = dtEngins.Select($"numero = {engin["numero"]} AND codeTypeEngin = '{engin["codeTypeEngin"]}' AND idCaserne = {idCaserne}");
+                if (correspondances.Length > 0)
                 {
-                    cnx.Open();
-
-                    using (SQLiteCommand cmd = new SQLiteCommand(cnx))
-                    {
-                        cmd.CommandText = @"INSERT INTO Mission 
-                            (id, dateHeureDepart, motifAppel, adresse, cp, ville, terminee, idNatureSinistre, idCaserne)
-                            VALUES (@id, @date, @motif, @adresse, @cp, @ville, 0, @sinistre, @caserne)";
-
-                        cmd.Parameters.AddWithValue("@id", idMission);
-                        cmd.Parameters.AddWithValue("@date", date);
-                        cmd.Parameters.AddWithValue("@motif", txt_raison.Text);
-                        cmd.Parameters.AddWithValue("@adresse", txt_rue.Text);
-                        cmd.Parameters.AddWithValue("@cp", txt_cp.Text);
-                        cmd.Parameters.AddWithValue("@ville", txt_ville.Text);
-                        cmd.Parameters.AddWithValue("@sinistre", idSinistre);
-                        cmd.Parameters.AddWithValue("@caserne", idCaserne);
-
-                        cmd.ExecuteNonQuery();
-                    }
-                    cnx.Close();
+                    correspondances[0]["enMission"] = 1;
                 }
-            */
+            }
+
+            //table pompier
+            dtPompiers = MesDatas.DsGlobal.Tables["Pompier"];
+            foreach (DataRow lignepompier in pompiersSelectionne.Rows)
+            {
+                string matricule = lignepompier["matriculePompier"].ToString();
+                DataRow[] correspondances = dtPompiers.Select($"matricule = '{matricule}'");
+                if (correspondances.Length > 0)
+                {
+                    correspondances[0]["enMission"] = 1;
+                }
+            }
+
+            //table PartirAvec
+            dtPartirAvec = MesDatas.DsGlobal.Tables["PartirAvec"];
+            foreach (DataRow engin in enginsSelectionne.Rows)
+            {
+                DataRow newPartir = dtPartirAvec.NewRow();
+                newPartir["idCaserne"] = idCaserne;
+                newPartir["codeTypeEngin"] = engin["codeTypeEngin"];
+                newPartir["numeroEngin"] = engin["numero"];
+                newPartir["idMission"] = idMission;
+                newPartir["reparationsEventuelles"] = DBNull.Value;
+                dtPartirAvec.Rows.Add(newPartir);
+            }
+
+            //table mobiliser
+            dtMobiliser = MesDatas.DsGlobal.Tables["Mobiliser"];
+            foreach (DataRow pompier in pompiersSelectionne.Rows)
+            {
+                DataRow newMobiliser = dtMobiliser.NewRow();
+                newMobiliser["matriculePompier"] = pompier["matriculePompier"];
+                newMobiliser["idMission"] = idMission;
+                newMobiliser["idHabilitation"] = pompier["idHabilitation"];
+                dtMobiliser.Rows.Add(newMobiliser);
+            }
         }
+
     }
 }

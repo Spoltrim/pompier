@@ -57,9 +57,9 @@
             this.pbgif1 = new System.Windows.Forms.PictureBox();
             this.btnFermer = new System.Windows.Forms.Button();
             this.grp_equipe_choisie = new System.Windows.Forms.GroupBox();
+            this.uc_mission = new prjPompiers.affectation_mission();
             this.grp_all = new System.Windows.Forms.GroupBox();
             this.btn_ajout_mission = new System.Windows.Forms.Button();
-            this.uc_mission = new prjPompiers.affectation_mission();
             this.grp_sinistre.SuspendLayout();
             this.grp_infos_sinistre.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.pbgif3)).BeginInit();
@@ -373,6 +373,17 @@
             this.grp_equipe_choisie.TabStop = false;
             this.grp_equipe_choisie.Text = "Mobilisation";
             // 
+            // uc_mission
+            // 
+            this.uc_mission.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(130)))), ((int)(((byte)(26)))), ((int)(((byte)(29)))));
+            this.uc_mission.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.2F);
+            this.uc_mission.ForeColor = System.Drawing.Color.White;
+            this.uc_mission.Location = new System.Drawing.Point(7, 23);
+            this.uc_mission.Margin = new System.Windows.Forms.Padding(4);
+            this.uc_mission.Name = "uc_mission";
+            this.uc_mission.Size = new System.Drawing.Size(1417, 364);
+            this.uc_mission.TabIndex = 0;
+            // 
             // grp_all
             // 
             this.grp_all.AutoSize = true;
@@ -398,23 +409,12 @@
             this.btn_ajout_mission.UseVisualStyleBackColor = false;
             this.btn_ajout_mission.Click += new System.EventHandler(this.btn_ajout_mission_Click);
             // 
-            // uc_mission
-            // 
-            this.uc_mission.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(130)))), ((int)(((byte)(26)))), ((int)(((byte)(29)))));
-            this.uc_mission.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.2F);
-            this.uc_mission.ForeColor = System.Drawing.Color.White;
-            this.uc_mission.Location = new System.Drawing.Point(7, 23);
-            this.uc_mission.Margin = new System.Windows.Forms.Padding(4);
-            this.uc_mission.Name = "uc_mission";
-            this.uc_mission.Size = new System.Drawing.Size(1417, 364);
-            this.uc_mission.TabIndex = 0;
-            // 
             // creationMission
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.AutoScroll = true;
-            this.ClientSize = new System.Drawing.Size(1443, 901);
+            this.ClientSize = new System.Drawing.Size(1474, 918);
             this.Controls.Add(this.btn_ajout_mission);
             this.Controls.Add(this.grp_equipe_choisie);
             this.Controls.Add(this.btnFermer);

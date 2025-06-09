@@ -16,7 +16,7 @@ namespace prjPompiers
 
         public static void ChargerToutesLesTables(SQLiteConnection connec)
         {
-            dsGlobal.Tables.Clear(); // on vide tout au cas où
+            dsGlobal.Tables.Clear();
 
             List<string> tables = new List<string>
             {
@@ -37,7 +37,6 @@ namespace prjPompiers
                 "TypeEngin"
             };
 
-            // Crée un DataTable nommé comme la table SQL
             foreach (string table in tables)
             {
                 string sql = $"SELECT * FROM {table}";
