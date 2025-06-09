@@ -28,7 +28,7 @@
         /// </summary>
         private void InitializeComponent()
         {
-            System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(volet5));
+            System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(Volets5));
             this.grpTitre = new System.Windows.Forms.GroupBox();
             this.pbgif2 = new System.Windows.Forms.PictureBox();
             this.pbgif = new System.Windows.Forms.PictureBox();
