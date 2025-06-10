@@ -1,30 +1,46 @@
 {
   "Version": 1,
-  "WorkspaceRootPath": "C:\\Users\\darkl\\Documents\\Cours\\pompiers\\prjPompiers\\",
+  "WorkspaceRootPath": "C:\\Users\\sarahw\\Documents\\cours\\A21\\pompiers\\prjPompiers\\",
   "Documents": [
     {
-      "AbsoluteMoniker": "D:0:0:{D16BFCFA-370B-4385-BE14-67CD64E06CBD}|prjPompiers.csproj|C:\\Users\\darkl\\Documents\\Cours\\pompiers\\prjPompiers\\volet4.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form",
+      "AbsoluteMoniker": "D:0:0:{D16BFCFA-370B-4385-BE14-67CD64E06CBD}|prjPompiers.csproj|c:\\users\\sarahw\\documents\\cours\\a21\\pompiers\\prjpompiers\\volet4.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form",
       "RelativeMoniker": "D:0:0:{D16BFCFA-370B-4385-BE14-67CD64E06CBD}|prjPompiers.csproj|solutionrelative:volet4.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{D16BFCFA-370B-4385-BE14-67CD64E06CBD}|prjPompiers.csproj|c:\\users\\darkl\\documents\\cours\\pompiers\\prjpompiers\\volets3.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form",
-      "RelativeMoniker": "D:0:0:{D16BFCFA-370B-4385-BE14-67CD64E06CBD}|prjPompiers.csproj|solutionrelative:volets3.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form"
+      "AbsoluteMoniker": "D:0:0:{D16BFCFA-370B-4385-BE14-67CD64E06CBD}|prjPompiers.csproj|C:\\Users\\sarahw\\Documents\\cours\\A21\\pompiers\\prjPompiers\\nouveaupompier.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form",
+      "RelativeMoniker": "D:0:0:{D16BFCFA-370B-4385-BE14-67CD64E06CBD}|prjPompiers.csproj|solutionrelative:nouveaupompier.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{D16BFCFA-370B-4385-BE14-67CD64E06CBD}|prjPompiers.csproj|C:\\Users\\darkl\\Documents\\Cours\\pompiers\\prjPompiers\\form1.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form",
-      "RelativeMoniker": "D:0:0:{D16BFCFA-370B-4385-BE14-67CD64E06CBD}|prjPompiers.csproj|solutionrelative:form1.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form"
+      "AbsoluteMoniker": "D:0:0:{D16BFCFA-370B-4385-BE14-67CD64E06CBD}|prjPompiers.csproj|C:\\Users\\sarahw\\Documents\\cours\\A21\\pompiers\\prjPompiers\\volet4.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{D16BFCFA-370B-4385-BE14-67CD64E06CBD}|prjPompiers.csproj|solutionrelative:volet4.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{D16BFCFA-370B-4385-BE14-67CD64E06CBD}|prjPompiers.csproj|c:\\users\\darkl\\documents\\cours\\pompiers\\prjpompiers\\form1.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "AbsoluteMoniker": "D:0:0:{D16BFCFA-370B-4385-BE14-67CD64E06CBD}|prjPompiers.csproj|C:\\Users\\sarahw\\Documents\\cours\\A21\\pompiers\\prjPompiers\\nouveaupompier.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{D16BFCFA-370B-4385-BE14-67CD64E06CBD}|prjPompiers.csproj|solutionrelative:nouveaupompier.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{D16BFCFA-370B-4385-BE14-67CD64E06CBD}|prjPompiers.csproj|C:\\Users\\sarahw\\Documents\\cours\\A21\\pompiers\\prjPompiers\\form1.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{D16BFCFA-370B-4385-BE14-67CD64E06CBD}|prjPompiers.csproj|solutionrelative:form1.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{D16BFCFA-370B-4385-BE14-67CD64E06CBD}|prjPompiers.csproj|C:\\Users\\darkl\\Documents\\Cours\\pompiers\\prjPompiers\\form1.designer.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{D16BFCFA-370B-4385-BE14-67CD64E06CBD}|prjPompiers.csproj|solutionrelative:form1.designer.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+      "AbsoluteMoniker": "D:0:0:{D16BFCFA-370B-4385-BE14-67CD64E06CBD}|prjPompiers.csproj|C:\\Users\\sarahw\\Documents\\cours\\A21\\pompiers\\prjPompiers\\Connexion.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{D16BFCFA-370B-4385-BE14-67CD64E06CBD}|prjPompiers.csproj|solutionrelative:Connexion.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{D16BFCFA-370B-4385-BE14-67CD64E06CBD}|prjPompiers.csproj|C:\\Users\\darkl\\Documents\\Cours\\pompiers\\prjPompiers\\connexion.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{D16BFCFA-370B-4385-BE14-67CD64E06CBD}|prjPompiers.csproj|solutionrelative:connexion.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+      "AbsoluteMoniker": "D:0:0:{D16BFCFA-370B-4385-BE14-67CD64E06CBD}|prjPompiers.csproj|C:\\Users\\sarahw\\Documents\\cours\\A21\\pompiers\\prjPompiers\\login.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form",
+      "RelativeMoniker": "D:0:0:{D16BFCFA-370B-4385-BE14-67CD64E06CBD}|prjPompiers.csproj|solutionrelative:login.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{D16BFCFA-370B-4385-BE14-67CD64E06CBD}|prjPompiers.csproj|C:\\Users\\sarahw\\Documents\\cours\\A21\\pompiers\\prjPompiers\\login.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{D16BFCFA-370B-4385-BE14-67CD64E06CBD}|prjPompiers.csproj|solutionrelative:login.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{D16BFCFA-370B-4385-BE14-67CD64E06CBD}|prjPompiers.csproj|C:\\Users\\sarahw\\Documents\\cours\\A21\\pompiers\\prjPompiers\\nouveaupompier.designer.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{D16BFCFA-370B-4385-BE14-67CD64E06CBD}|prjPompiers.csproj|solutionrelative:nouveaupompier.designer.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{D16BFCFA-370B-4385-BE14-67CD64E06CBD}|prjPompiers.csproj|C:\\Users\\sarahw\\Documents\\cours\\A21\\pompiers\\prjPompiers\\form1.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form",
+      "RelativeMoniker": "D:0:0:{D16BFCFA-370B-4385-BE14-67CD64E06CBD}|prjPompiers.csproj|solutionrelative:form1.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form"
     }
   ],
   "DocumentGroupContainers": [
@@ -38,77 +54,121 @@
           "Children": [
             {
               "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "nouveaupompier.cs",
+              "DocumentMoniker": "C:\\Users\\sarahw\\Documents\\cours\\A21\\pompiers\\prjPompiers\\nouveaupompier.cs",
+              "RelativeDocumentMoniker": "nouveaupompier.cs",
+              "ToolTip": "C:\\Users\\sarahw\\Documents\\cours\\A21\\pompiers\\prjPompiers\\nouveaupompier.cs",
+              "RelativeToolTip": "nouveaupompier.cs",
+              "ViewState": "AgIAAKgAAAAAAAAAAAAEwLAAAAAOAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-05-21T09:12:12.239Z"
+            },
+            {
+              "$type": "Document",
               "DocumentIndex": 1,
-              "Title": "Volets3.cs [Design]",
-              "DocumentMoniker": "C:\\Users\\darkl\\Documents\\Cours\\pompiers\\prjPompiers\\Volets3.cs",
-              "RelativeDocumentMoniker": "Volets3.cs",
-              "ToolTip": "C:\\Users\\darkl\\Documents\\Cours\\pompiers\\prjPompiers\\Volets3.cs [Design]*",
-              "RelativeToolTip": "Volets3.cs [Design]*",
+              "Title": "nouveaupompier.cs [Design]",
+              "DocumentMoniker": "C:\\Users\\sarahw\\Documents\\cours\\A21\\pompiers\\prjPompiers\\nouveaupompier.cs",
+              "RelativeDocumentMoniker": "nouveaupompier.cs",
+              "ToolTip": "C:\\Users\\sarahw\\Documents\\cours\\A21\\pompiers\\prjPompiers\\nouveaupompier.cs [Design]",
+              "RelativeToolTip": "nouveaupompier.cs [Design]",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-05-14T09:00:03.34Z",
-              "EditorCaption": " [Design]"
+              "WhenOpened": "2025-05-21T09:08:13.548Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 5,
-              "Title": "Connexion.cs",
-              "DocumentMoniker": "C:\\Users\\darkl\\Documents\\Cours\\pompiers\\prjPompiers\\Connexion.cs",
-              "RelativeDocumentMoniker": "Connexion.cs",
-              "ToolTip": "C:\\Users\\darkl\\Documents\\Cours\\pompiers\\prjPompiers\\Connexion.cs",
-              "RelativeToolTip": "Connexion.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAwAAAAVAAAAAAAAAA==",
+              "DocumentIndex": 2,
+              "Title": "Volet4.cs",
+              "DocumentMoniker": "C:\\Users\\sarahw\\Documents\\cours\\A21\\pompiers\\prjPompiers\\Volet4.cs",
+              "RelativeDocumentMoniker": "Volet4.cs",
+              "ToolTip": "C:\\Users\\sarahw\\Documents\\cours\\A21\\pompiers\\prjPompiers\\Volet4.cs*",
+              "RelativeToolTip": "Volet4.cs*",
+              "ViewState": "AgIAAEYBAAAAAAAAAAAAAFIBAAANAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-05-12T14:45:25.629Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 4,
-              "Title": "Form1.Designer.cs",
-              "DocumentMoniker": "C:\\Users\\darkl\\Documents\\Cours\\pompiers\\prjPompiers\\Form1.Designer.cs",
-              "RelativeDocumentMoniker": "Form1.Designer.cs",
-              "ToolTip": "C:\\Users\\darkl\\Documents\\Cours\\pompiers\\prjPompiers\\Form1.Designer.cs",
-              "RelativeToolTip": "Form1.Designer.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAABYAAAAIAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-05-07T20:32:20.555Z",
+              "WhenOpened": "2025-05-14T09:39:21.66Z",
               "EditorCaption": ""
             },
             {
               "$type": "Document",
               "DocumentIndex": 0,
               "Title": "Volet4.cs [Design]",
-              "DocumentMoniker": "C:\\Users\\darkl\\Documents\\Cours\\pompiers\\prjPompiers\\Volet4.cs",
+              "DocumentMoniker": "C:\\Users\\sarahw\\Documents\\cours\\A21\\pompiers\\prjPompiers\\Volet4.cs",
               "RelativeDocumentMoniker": "Volet4.cs",
-              "ToolTip": "C:\\Users\\darkl\\Documents\\Cours\\pompiers\\prjPompiers\\Volet4.cs [Design]",
-              "RelativeToolTip": "Volet4.cs [Design]",
+              "ToolTip": "C:\\Users\\sarahw\\Documents\\cours\\A21\\pompiers\\prjPompiers\\Volet4.cs [Design]*",
+              "RelativeToolTip": "Volet4.cs [Design]*",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2025-05-07T20:10:28.251Z",
               "EditorCaption": " [Design]"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 3,
-              "Title": "Form1.cs",
-              "DocumentMoniker": "C:\\Users\\darkl\\Documents\\Cours\\pompiers\\prjPompiers\\Form1.cs",
-              "RelativeDocumentMoniker": "Form1.cs",
-              "ToolTip": "C:\\Users\\darkl\\Documents\\Cours\\pompiers\\prjPompiers\\Form1.cs",
-              "RelativeToolTip": "Form1.cs",
-              "ViewState": "AgIAACsAAAAAAAAAAAAiwEMAAAAkAAAAAAAAAA==",
+              "DocumentIndex": 5,
+              "Title": "Connexion.cs",
+              "DocumentMoniker": "C:\\Users\\sarahw\\Documents\\cours\\A21\\pompiers\\prjPompiers\\Connexion.cs",
+              "RelativeDocumentMoniker": "Connexion.cs",
+              "ToolTip": "C:\\Users\\sarahw\\Documents\\cours\\A21\\pompiers\\prjPompiers\\Connexion.cs",
+              "RelativeToolTip": "Connexion.cs",
+              "ViewState": "AgIAAAMAAAAAAAAAAAAAAAwAAAAVAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-05-06T14:31:00.74Z",
-              "EditorCaption": ""
+              "WhenOpened": "2025-05-12T14:45:25.629Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 2,
-              "Title": "Form1.cs [Design]",
-              "DocumentMoniker": "C:\\Users\\darkl\\Documents\\Cours\\pompiers\\prjPompiers\\Form1.cs",
+              "DocumentIndex": 4,
+              "Title": "Form1.cs",
+              "DocumentMoniker": "C:\\Users\\sarahw\\Documents\\cours\\A21\\pompiers\\prjPompiers\\Form1.cs",
               "RelativeDocumentMoniker": "Form1.cs",
-              "ToolTip": "C:\\Users\\darkl\\Documents\\Cours\\pompiers\\prjPompiers\\Form1.cs [Design]",
+              "ToolTip": "C:\\Users\\sarahw\\Documents\\cours\\A21\\pompiers\\prjPompiers\\Form1.cs",
+              "RelativeToolTip": "Form1.cs",
+              "ViewState": "AgIAAFsAAAAAAAAAAAAkwFQAAAAwAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-05-06T14:31:00.74Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 6,
+              "Title": "Login.cs [Design]",
+              "DocumentMoniker": "C:\\Users\\sarahw\\Documents\\cours\\A21\\pompiers\\prjPompiers\\Login.cs",
+              "RelativeDocumentMoniker": "Login.cs",
+              "ToolTip": "C:\\Users\\sarahw\\Documents\\cours\\A21\\pompiers\\prjPompiers\\Login.cs [Design]",
+              "RelativeToolTip": "Login.cs [Design]",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-05-25T20:39:54.914Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 7,
+              "Title": "Login.cs",
+              "DocumentMoniker": "C:\\Users\\sarahw\\Documents\\cours\\A21\\pompiers\\prjPompiers\\Login.cs",
+              "RelativeDocumentMoniker": "Login.cs",
+              "ToolTip": "C:\\Users\\sarahw\\Documents\\cours\\A21\\pompiers\\prjPompiers\\Login.cs",
+              "RelativeToolTip": "Login.cs",
+              "ViewState": "AgIAACsAAAAAAAAAAAAuwDoAAAA0AAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-05-25T20:53:08.438Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 8,
+              "Title": "nouveaupompier.Designer.cs",
+              "DocumentMoniker": "C:\\Users\\sarahw\\Documents\\cours\\A21\\pompiers\\prjPompiers\\nouveaupompier.Designer.cs",
+              "RelativeDocumentMoniker": "nouveaupompier.Designer.cs",
+              "ToolTip": "C:\\Users\\sarahw\\Documents\\cours\\A21\\pompiers\\prjPompiers\\nouveaupompier.Designer.cs",
+              "RelativeToolTip": "nouveaupompier.Designer.cs",
+              "ViewState": "AgIAAN0AAAAAAAAAAAAiwO4AAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-05-22T07:56:29.27Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 9,
+              "Title": "Form1.cs [Design]",
+              "DocumentMoniker": "C:\\Users\\sarahw\\Documents\\cours\\A21\\pompiers\\prjPompiers\\Form1.cs",
+              "RelativeDocumentMoniker": "Form1.cs",
+              "ToolTip": "C:\\Users\\sarahw\\Documents\\cours\\A21\\pompiers\\prjPompiers\\Form1.cs [Design]",
               "RelativeToolTip": "Form1.cs [Design]",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-05-06T14:30:00.171Z",
-              "EditorCaption": " [Design]"
+              "WhenOpened": "2025-05-06T14:30:00.171Z"
             }
           ]
         }

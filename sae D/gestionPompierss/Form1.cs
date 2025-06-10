@@ -8,6 +8,7 @@ using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
 using System.Data.SQLite;
+using testsolution;
 
 namespace gestionPompierss
 {
@@ -23,9 +24,9 @@ namespace gestionPompierss
            // Console.WriteLine(Connexion.Connec.State.ToString());
             pbGIF.Image = Image.FromFile("C:\\Users\\sarahw\\Documents\\cours\\A21\\pompiers\\sae D\\gif_pompier.gif");
             pbGIF.SizeMode = PictureBoxSizeMode.StretchImage;
-            pbretour.Image = Image.FromFile("C:\\Users\\sarahw\\Documents\\cours\\A21\\pompiers\\sae D\\btnretour.jpg");
+            //pbretour.Image = Image.FromFile("C:\\Users\\sarahw\\Documents\\cours\\A21\\pompiers\\sae D\\btnretour.jpg");
             pbretour.SizeMode = PictureBoxSizeMode.StretchImage;
-            pbajout.Image = Image.FromFile("C:\\Users\\sarahw\\Documents\\cours\\A21\\pompiers\\sae D\\imageajout.jpg");
+           // pbajout.Image = Image.FromFile("C:\\Users\\sarahw\\Documents\\cours\\A21\\pompiers\\sae D\\imageajout.jpg");
             pbajout.SizeMode = PictureBoxSizeMode.StretchImage;
         }
 
@@ -35,6 +36,10 @@ namespace gestionPompierss
             grbinfos.Visible = true;
         }
 
-        
+        private void btnchange_Click(object sender, EventArgs e)
+        {
+            test form = new test ();
+            DialogResult result = form.ShowDialog();
+        }
     }
 }

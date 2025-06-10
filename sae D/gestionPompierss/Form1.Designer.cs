@@ -30,6 +30,7 @@
         {
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(frmGestion));
             this.grbProfil = new System.Windows.Forms.GroupBox();
+            this.pictureBox1 = new System.Windows.Forms.PictureBox();
             this.lblExit = new System.Windows.Forms.Label();
             this.pbretour = new System.Windows.Forms.PictureBox();
             this.lblnewpomp = new System.Windows.Forms.Label();
@@ -60,25 +61,24 @@
             this.lblNom = new System.Windows.Forms.Label();
             this.lblMatricule = new System.Windows.Forms.Label();
             this.grbinfos = new System.Windows.Forms.GroupBox();
+            this.btnjour = new System.Windows.Forms.Button();
+            this.cbconger = new System.Windows.Forms.CheckBox();
+            this.lsthabilp = new System.Windows.Forms.ListBox();
+            this.lblhabilp = new System.Windows.Forms.Label();
             this.lsthabil = new System.Windows.Forms.ListBox();
             this.lblhabil = new System.Windows.Forms.Label();
             this.cbocas = new System.Windows.Forms.ComboBox();
             this.lblcas = new System.Windows.Forms.Label();
             this.lblinfosc = new System.Windows.Forms.Label();
             this.btninfos = new System.Windows.Forms.Button();
-            this.lblhabilp = new System.Windows.Forms.Label();
-            this.lsthabilp = new System.Windows.Forms.ListBox();
-            this.cbconger = new System.Windows.Forms.CheckBox();
-            this.btnjour = new System.Windows.Forms.Button();
-            this.pictureBox1 = new System.Windows.Forms.PictureBox();
             this.grbProfil.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.pictureBox1)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.pbretour)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.pbajout)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.pbGIF)).BeginInit();
             this.grbPompier.SuspendLayout();
             this.grbCarrier.SuspendLayout();
             this.grbinfos.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.pictureBox1)).BeginInit();
             this.SuspendLayout();
             // 
             // grbProfil
@@ -100,6 +100,14 @@
             this.grbProfil.Size = new System.Drawing.Size(390, 928);
             this.grbProfil.TabIndex = 0;
             this.grbProfil.TabStop = false;
+            // 
+            // pictureBox1
+            // 
+            this.pictureBox1.Location = new System.Drawing.Point(97, 621);
+            this.pictureBox1.Name = "pictureBox1";
+            this.pictureBox1.Size = new System.Drawing.Size(180, 148);
+            this.pictureBox1.TabIndex = 9;
+            this.pictureBox1.TabStop = false;
             // 
             // lblExit
             // 
@@ -286,6 +294,7 @@
             this.btnchange.TabIndex = 4;
             this.btnchange.Text = "Changer";
             this.btnchange.UseVisualStyleBackColor = true;
+            this.btnchange.Click += new System.EventHandler(this.btnchange_Click);
             // 
             // lblnbtel
             // 
@@ -434,6 +443,44 @@
             this.grbinfos.TabStop = false;
             this.grbinfos.Visible = false;
             // 
+            // btnjour
+            // 
+            this.btnjour.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(130)))), ((int)(((byte)(26)))), ((int)(((byte)(29)))));
+            this.btnjour.Location = new System.Drawing.Point(542, 426);
+            this.btnjour.Name = "btnjour";
+            this.btnjour.Size = new System.Drawing.Size(144, 33);
+            this.btnjour.TabIndex = 8;
+            this.btnjour.Text = "Mettre à jour";
+            this.btnjour.UseVisualStyleBackColor = true;
+            // 
+            // cbconger
+            // 
+            this.cbconger.AutoSize = true;
+            this.cbconger.Location = new System.Drawing.Point(55, 431);
+            this.cbconger.Name = "cbconger";
+            this.cbconger.Size = new System.Drawing.Size(101, 24);
+            this.cbconger.TabIndex = 7;
+            this.cbconger.Text = "En congé";
+            this.cbconger.UseVisualStyleBackColor = true;
+            // 
+            // lsthabilp
+            // 
+            this.lsthabilp.FormattingEnabled = true;
+            this.lsthabilp.ItemHeight = 20;
+            this.lsthabilp.Location = new System.Drawing.Point(53, 290);
+            this.lsthabilp.Name = "lsthabilp";
+            this.lsthabilp.Size = new System.Drawing.Size(657, 104);
+            this.lsthabilp.TabIndex = 6;
+            // 
+            // lblhabilp
+            // 
+            this.lblhabilp.AutoSize = true;
+            this.lblhabilp.Location = new System.Drawing.Point(48, 257);
+            this.lblhabilp.Name = "lblhabilp";
+            this.lblhabilp.Size = new System.Drawing.Size(170, 20);
+            this.lblhabilp.TabIndex = 5;
+            this.lblhabilp.Text = "Habilitations passées";
+            // 
             // lsthabil
             // 
             this.lsthabil.FormattingEnabled = true;
@@ -490,52 +537,6 @@
             this.btninfos.UseVisualStyleBackColor = true;
             this.btninfos.Click += new System.EventHandler(this.btninfos_Click);
             // 
-            // lblhabilp
-            // 
-            this.lblhabilp.AutoSize = true;
-            this.lblhabilp.Location = new System.Drawing.Point(48, 257);
-            this.lblhabilp.Name = "lblhabilp";
-            this.lblhabilp.Size = new System.Drawing.Size(170, 20);
-            this.lblhabilp.TabIndex = 5;
-            this.lblhabilp.Text = "Habilitations passées";
-            // 
-            // lsthabilp
-            // 
-            this.lsthabilp.FormattingEnabled = true;
-            this.lsthabilp.ItemHeight = 20;
-            this.lsthabilp.Location = new System.Drawing.Point(53, 290);
-            this.lsthabilp.Name = "lsthabilp";
-            this.lsthabilp.Size = new System.Drawing.Size(657, 104);
-            this.lsthabilp.TabIndex = 6;
-            // 
-            // cbconger
-            // 
-            this.cbconger.AutoSize = true;
-            this.cbconger.Location = new System.Drawing.Point(55, 431);
-            this.cbconger.Name = "cbconger";
-            this.cbconger.Size = new System.Drawing.Size(101, 24);
-            this.cbconger.TabIndex = 7;
-            this.cbconger.Text = "En congé";
-            this.cbconger.UseVisualStyleBackColor = true;
-            // 
-            // btnjour
-            // 
-            this.btnjour.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(130)))), ((int)(((byte)(26)))), ((int)(((byte)(29)))));
-            this.btnjour.Location = new System.Drawing.Point(542, 426);
-            this.btnjour.Name = "btnjour";
-            this.btnjour.Size = new System.Drawing.Size(144, 33);
-            this.btnjour.TabIndex = 8;
-            this.btnjour.Text = "Mettre à jour";
-            this.btnjour.UseVisualStyleBackColor = true;
-            // 
-            // pictureBox1
-            // 
-            this.pictureBox1.Location = new System.Drawing.Point(97, 621);
-            this.pictureBox1.Name = "pictureBox1";
-            this.pictureBox1.Size = new System.Drawing.Size(180, 148);
-            this.pictureBox1.TabIndex = 9;
-            this.pictureBox1.TabStop = false;
-            // 
             // frmGestion
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
@@ -550,6 +551,7 @@
             this.Load += new System.EventHandler(this.frmGestion_Load);
             this.grbProfil.ResumeLayout(false);
             this.grbProfil.PerformLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.pictureBox1)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.pbretour)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.pbajout)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.pbGIF)).EndInit();
@@ -559,7 +561,6 @@
             this.grbCarrier.PerformLayout();
             this.grbinfos.ResumeLayout(false);
             this.grbinfos.PerformLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.pictureBox1)).EndInit();
             this.ResumeLayout(false);
 
         }

@@ -17,7 +17,6 @@ namespace prjPompiers
     public partial class Form1 : Form
     {
         private DataSet ds = MesDatas.DsGlobal;
-        UserControlMission mission;
         public Form1()
         {
             InitializeComponent();
