@@ -358,10 +358,10 @@ namespace prjPompiers
             dtEngins = MesDatas.DsGlobal.Tables["Engin"];
             foreach (DataRow engin in enginsSelectionne.Rows)
             {
-                DataRow[] correspondances = dtEngins.Select($"numero = {engin["numero"]} AND codeTypeEngin = '{engin["codeTypeEngin"]}' AND idCaserne = {idCaserne}");
-                if (correspondances.Length > 0)
+                DataRow[] ligne = dtEngins.Select($"numero = {engin["numero"]} AND codeTypeEngin = '{engin["codeTypeEngin"]}' AND idCaserne = {idCaserne}");
+                if (ligne.Length > 0)
                 {
-                    correspondances[0]["enMission"] = 1;
+                    ligne[0]["enMission"] = 1;
                 }
             }
 
@@ -370,10 +370,10 @@ namespace prjPompiers
             foreach (DataRow lignepompier in pompiersSelectionne.Rows)
             {
                 string matricule = lignepompier["matriculePompier"].ToString();
-                DataRow[] correspondances = dtPompiers.Select($"matricule = '{matricule}'");
-                if (correspondances.Length > 0)
+                DataRow[] ligne = dtPompiers.Select($"matricule = '{matricule}'");
+                if (ligne.Length > 0)
                 {
-                    correspondances[0]["enMission"] = 1;
+                    ligne[0]["enMission"] = 1;
                 }
             }
 
