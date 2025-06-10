@@ -23,7 +23,8 @@ namespace prjPompiers
        
         private void nouveaupompier_Load(object sender, EventArgs e)
         {
-           pictureBoxphoto.SizeMode = PictureBoxSizeMode.StretchImage;
+            this.WindowState = FormWindowState.Maximized;
+            pictureBoxphoto.SizeMode = PictureBoxSizeMode.StretchImage;
             try
             {
 

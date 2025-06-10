@@ -24,7 +24,8 @@ namespace prjPompiers
 
         private void Volet4_Load(object sender, EventArgs e)
         {
-            MessageBox.Show(Connexion.Connec.State.ToString());
+            this.WindowState = FormWindowState.Maximized;
+            pbretour.SizeMode = PictureBoxSizeMode.StretchImage;
             rdbVolontaire.ForeColor = Color.White;
             rdbPro.ForeColor = Color.White;
 
@@ -66,7 +67,6 @@ namespace prjPompiers
                 while (reader.Read())
                 {
                     string nommCaserne = reader[1].ToString();
-                    MessageBox.Show(nommCaserne);
                     cbocas.Items.Add(nommCaserne);
                 }
             }
@@ -142,7 +142,6 @@ namespace prjPompiers
             {
 
                 string reqp = "SELECT matricule,nom,prenom,sexe,dateEmbauche,type,bip,portable,codeGrade FROM Pompier WHERE nom||' '||prenom ='" + cboPompier.SelectedItem.ToString() + "'";
-                MessageBox.Show(reqp);
 
                 SQLiteCommand cmdId = new SQLiteCommand(reqp, Connexion.Connec);
                 SQLiteDataReader readerp = cmdId.ExecuteReader();

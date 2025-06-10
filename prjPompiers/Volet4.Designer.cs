@@ -390,6 +390,7 @@
             // pbretour
             // 
             this.pbretour.Image = ((System.Drawing.Image)(resources.GetObject("pbretour.Image")));
+            this.pbretour.InitialImage = ((System.Drawing.Image)(resources.GetObject("pbretour.InitialImage")));
             this.pbretour.Location = new System.Drawing.Point(33, 887);
             this.pbretour.Name = "pbretour";
             this.pbretour.Size = new System.Drawing.Size(73, 64);
@@ -476,7 +477,7 @@
             this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.AutoScroll = true;
-            this.ClientSize = new System.Drawing.Size(1441, 893);
+            this.ClientSize = new System.Drawing.Size(1441, 1013);
             this.Controls.Add(this.btninfos);
             this.Controls.Add(this.grbinfos);
             this.Controls.Add(this.grbPompier);

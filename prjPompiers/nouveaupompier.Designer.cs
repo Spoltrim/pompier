@@ -98,7 +98,6 @@
             this.grbInfos.TabIndex = 0;
             this.grbInfos.TabStop = false;
             this.grbInfos.Text = "Infos Pompier";
-//            this.grbInfos.Enter += new System.EventHandler(this.grbInfos_Enter);
             // 
             // clbHabil
             // 
@@ -176,6 +175,7 @@
             // btnanul
             // 
             this.btnanul.Font = new System.Drawing.Font("Microsoft Sans Serif", 15F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.btnanul.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(130)))), ((int)(((byte)(26)))), ((int)(((byte)(29)))));
             this.btnanul.Location = new System.Drawing.Point(643, 798);
             this.btnanul.Name = "btnanul";
             this.btnanul.Size = new System.Drawing.Size(127, 49);
@@ -197,6 +197,7 @@
             // btnvalider
             // 
             this.btnvalider.Font = new System.Drawing.Font("Microsoft Sans Serif", 15F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.btnvalider.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(130)))), ((int)(((byte)(26)))), ((int)(((byte)(29)))));
             this.btnvalider.Location = new System.Drawing.Point(477, 795);
             this.btnvalider.Name = "btnvalider";
             this.btnvalider.Size = new System.Drawing.Size(138, 55);
