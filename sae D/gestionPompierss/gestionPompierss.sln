@@ -1,0 +1,25 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.13.35931.197 d17.13
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "gestionPompierss", "gestionPompierss.csproj", "{CAE57D2A-FA9F-445A-8521-CFED6DA767EF}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{CAE57D2A-FA9F-445A-8521-CFED6DA767EF}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{CAE57D2A-FA9F-445A-8521-CFED6DA767EF}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{CAE57D2A-FA9F-445A-8521-CFED6DA767EF}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{CAE57D2A-FA9F-445A-8521-CFED6DA767EF}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {DEC90E87-082E-4176-810B-522F6FF16DE4}
+	EndGlobalSection
+EndGlobal

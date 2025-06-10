@@ -1,0 +1,104 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "C:\\Users\\sarahw\\Documents\\cours\\A21\\pompiers\\sae D\\gestionPompierss\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{CAE57D2A-FA9F-445A-8521-CFED6DA767EF}|gestionPompierss.csproj|C:\\Users\\sarahw\\Documents\\cours\\A21\\pompiers\\sae D\\gestionPompierss\\form1.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{CAE57D2A-FA9F-445A-8521-CFED6DA767EF}|gestionPompierss.csproj|solutionrelative:form1.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{CAE57D2A-FA9F-445A-8521-CFED6DA767EF}|gestionPompierss.csproj|c:\\users\\sarahw\\documents\\cours\\a21\\pompiers\\sae d\\gestionpompierss\\form1.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form",
+      "RelativeMoniker": "D:0:0:{CAE57D2A-FA9F-445A-8521-CFED6DA767EF}|gestionPompierss.csproj|solutionrelative:form1.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{CAE57D2A-FA9F-445A-8521-CFED6DA767EF}|gestionPompierss.csproj|c:\\users\\sarahw\\documents\\cours\\a21\\pompiers\\sae d\\gestionpompierss\\test.designer.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{CAE57D2A-FA9F-445A-8521-CFED6DA767EF}|gestionPompierss.csproj|solutionrelative:test.designer.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{CAE57D2A-FA9F-445A-8521-CFED6DA767EF}|gestionPompierss.csproj|c:\\users\\sarahw\\documents\\cours\\a21\\pompiers\\sae d\\gestionpompierss\\test.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{CAE57D2A-FA9F-445A-8521-CFED6DA767EF}|gestionPompierss.csproj|solutionrelative:test.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{CAE57D2A-FA9F-445A-8521-CFED6DA767EF}|gestionPompierss.csproj|c:\\users\\sarahw\\documents\\cours\\a21\\pompiers\\sae d\\gestionpompierss\\test.resx||{81828910-B8B3-4D2B-99A3-067027C180C1}",
+      "RelativeMoniker": "D:0:0:{CAE57D2A-FA9F-445A-8521-CFED6DA767EF}|gestionPompierss.csproj|solutionrelative:test.resx||{81828910-B8B3-4D2B-99A3-067027C180C1}"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 0,
+          "Children": [
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "Form1.cs",
+              "DocumentMoniker": "C:\\Users\\sarahw\\Documents\\cours\\A21\\pompiers\\sae D\\gestionPompierss\\Form1.cs",
+              "RelativeDocumentMoniker": "Form1.cs",
+              "ToolTip": "C:\\Users\\sarahw\\Documents\\cours\\A21\\pompiers\\sae D\\gestionPompierss\\Form1.cs*",
+              "RelativeToolTip": "Form1.cs*",
+              "ViewState": "AgIAABUAAAAAAAAAAAAuwBwAAAANAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-05-07T18:13:25.112Z",
+              "IsPinned": true,
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "test.cs",
+              "DocumentMoniker": "C:\\Users\\sarahw\\Documents\\cours\\A21\\pompiers\\sae D\\gestionPompierss\\test.cs",
+              "RelativeDocumentMoniker": "test.cs",
+              "ToolTip": "C:\\Users\\sarahw\\Documents\\cours\\A21\\pompiers\\sae D\\gestionPompierss\\test.cs",
+              "RelativeToolTip": "test.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-06-03T17:48:41.746Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "test.Designer.cs",
+              "DocumentMoniker": "C:\\Users\\sarahw\\Documents\\cours\\A21\\pompiers\\sae D\\gestionPompierss\\test.Designer.cs",
+              "RelativeDocumentMoniker": "test.Designer.cs",
+              "ToolTip": "C:\\Users\\sarahw\\Documents\\cours\\A21\\pompiers\\sae D\\gestionPompierss\\test.Designer.cs",
+              "RelativeToolTip": "test.Designer.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-06-03T17:48:37.375Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "test.resx",
+              "DocumentMoniker": "C:\\Users\\sarahw\\Documents\\cours\\A21\\pompiers\\sae D\\gestionPompierss\\test.resx",
+              "RelativeDocumentMoniker": "test.resx",
+              "ToolTip": "C:\\Users\\sarahw\\Documents\\cours\\A21\\pompiers\\sae D\\gestionPompierss\\test.resx",
+              "RelativeToolTip": "test.resx",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001005|",
+              "WhenOpened": "2025-06-03T17:48:33.571Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "Form1.cs [Design]",
+              "DocumentMoniker": "C:\\Users\\sarahw\\Documents\\cours\\A21\\pompiers\\sae D\\gestionPompierss\\Form1.cs",
+              "RelativeDocumentMoniker": "Form1.cs",
+              "ToolTip": "C:\\Users\\sarahw\\Documents\\cours\\A21\\pompiers\\sae D\\gestionPompierss\\Form1.cs [Design]*",
+              "RelativeToolTip": "Form1.cs [Design]*",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-05-07T18:01:51.046Z",
+              "EditorCaption": " [Design]"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
