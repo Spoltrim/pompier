@@ -33,8 +33,8 @@
             this.lblPompiers = new System.Windows.Forms.Label();
             this.panelEngin = new System.Windows.Forms.Panel();
             this.grpPompier = new System.Windows.Forms.GroupBox();
-            this.grpEngin = new System.Windows.Forms.GroupBox();
             this.panelPompier = new System.Windows.Forms.Panel();
+            this.grpEngin = new System.Windows.Forms.GroupBox();
             this.grpPompier.SuspendLayout();
             this.grpEngin.SuspendLayout();
             this.SuspendLayout();
@@ -46,7 +46,7 @@
             this.lblCaserne.Location = new System.Drawing.Point(650, 14);
             this.lblCaserne.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.lblCaserne.Name = "lblCaserne";
-            this.lblCaserne.Size = new System.Drawing.Size(132, 29);
+            this.lblCaserne.Size = new System.Drawing.Size(159, 33);
             this.lblCaserne.TabIndex = 1;
             this.lblCaserne.Text = "Caserne : ";
             // 
@@ -57,7 +57,7 @@
             this.lblEngins.Location = new System.Drawing.Point(204, 37);
             this.lblEngins.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.lblEngins.Name = "lblEngins";
-            this.lblEngins.Size = new System.Drawing.Size(223, 25);
+            this.lblEngins.Size = new System.Drawing.Size(290, 29);
             this.lblEngins.TabIndex = 2;
             this.lblEngins.Text = "🚒 Engins sélectionnés :";
             // 
@@ -67,7 +67,7 @@
             this.lblPompiers.Font = new System.Drawing.Font("Microsoft Sans Serif", 15F);
             this.lblPompiers.Location = new System.Drawing.Point(978, 37);
             this.lblPompiers.Name = "lblPompiers";
-            this.lblPompiers.Size = new System.Drawing.Size(235, 25);
+            this.lblPompiers.Size = new System.Drawing.Size(307, 29);
             this.lblPompiers.TabIndex = 0;
             this.lblPompiers.Text = "👨‍🚒 Pompiers sélectionné :";
             // 
@@ -89,6 +89,14 @@
             this.grpPompier.TabIndex = 4;
             this.grpPompier.TabStop = false;
             // 
+            // panelPompier
+            // 
+            this.panelPompier.AutoScroll = true;
+            this.panelPompier.Location = new System.Drawing.Point(6, 15);
+            this.panelPompier.Name = "panelPompier";
+            this.panelPompier.Size = new System.Drawing.Size(673, 275);
+            this.panelPompier.TabIndex = 0;
+            // 
             // grpEngin
             // 
             this.grpEngin.Controls.Add(this.panelEngin);
@@ -99,17 +107,9 @@
             this.grpEngin.TabIndex = 3;
             this.grpEngin.TabStop = false;
             // 
-            // panelPompier
-            // 
-            this.panelPompier.AutoScroll = true;
-            this.panelPompier.Location = new System.Drawing.Point(6, 15);
-            this.panelPompier.Name = "panelPompier";
-            this.panelPompier.Size = new System.Drawing.Size(673, 275);
-            this.panelPompier.TabIndex = 0;
-            // 
             // affectation_mission
             // 
-            this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 17F);
+            this.AutoScaleDimensions = new System.Drawing.SizeF(10F, 20F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(130)))), ((int)(((byte)(26)))), ((int)(((byte)(29)))));
             this.Controls.Add(this.grpPompier);

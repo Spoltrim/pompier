@@ -58,12 +58,30 @@
     </Reference>
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="affectation_mission.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="affectation_mission.Designer.cs">
+      <DependentUpon>affectation_mission.cs</DependentUpon>
+    </Compile>
+    <Compile Include="affichagevolet5.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="affichagevolet5.Designer.cs">
+      <DependentUpon>affichagevolet5.cs</DependentUpon>
+    </Compile>
     <Compile Include="Connexion.cs" />
     <Compile Include="Form1.cs">
       <SubType>Form</SubType>
     </Compile>
     <Compile Include="Form1.Designer.cs">
       <DependentUpon>Form1.cs</DependentUpon>
+    </Compile>
+    <Compile Include="loading.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="loading.Designer.cs">
+      <DependentUpon>loading.cs</DependentUpon>
     </Compile>
     <Compile Include="Login.cs">
       <SubType>Form</SubType>
@@ -104,8 +122,17 @@
     <Compile Include="Volets5.Designer.cs">
       <DependentUpon>Volets5.cs</DependentUpon>
     </Compile>
+    <EmbeddedResource Include="affectation_mission.resx">
+      <DependentUpon>affectation_mission.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="affichagevolet5.resx">
+      <DependentUpon>affichagevolet5.cs</DependentUpon>
+    </EmbeddedResource>
     <EmbeddedResource Include="Form1.resx">
       <DependentUpon>Form1.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="loading.resx">
+      <DependentUpon>loading.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="Login.resx">
       <DependentUpon>Login.cs</DependentUpon>
@@ -124,6 +151,9 @@
     </Compile>
     <EmbeddedResource Include="Volet4.resx">
       <DependentUpon>Volet4.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Volets2.resx">
+      <DependentUpon>Volets2.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="Volets3.resx">
       <DependentUpon>Volets3.cs</DependentUpon>

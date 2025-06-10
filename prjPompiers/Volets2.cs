@@ -1,10 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
-using System.Collections.Specialized;
 using System.Data;
-using System.Data.SQLite;
 using System.Linq;
-using System.Reflection;
 using System.Threading.Tasks;
 using System.Windows.Forms;
 
@@ -12,6 +9,8 @@ namespace prjPompiers
 {
     public partial class creationMission : Form
     {
+        affectation_mission uc = new affectation_mission();
+
         private DataTable dtEngins;
         private DataTable dtPompiers;
         private DataTable dtNecessiter;
@@ -91,7 +90,7 @@ namespace prjPompiers
             cbo_caserne.SelectedIndex = -1;
             txt_raison.Focus();
         }
-        
+
         private Dictionary<string, int> ObtenirEnginsRequis(int idTypeSinistre)
         {
             //dictionnaire qui stocke le code de l'engin et le nombre nécéssaire de ceux ci
@@ -108,7 +107,7 @@ namespace prjPompiers
                     {
                         engins[codeEngin] += nombrenecessaire;
                     }
-                    else 
+                    else
                     {
                         engins.Add(codeEngin, nombrenecessaire);
                     }
@@ -127,7 +126,7 @@ namespace prjPompiers
                 DataRow[] data = MesDatas.DsGlobal.Tables["Engin"].Select($"codeTypeEngin = '{enginDemande.Key}' AND idCaserne = {idCaserne} AND enMission = 0 AND enPanne = 0");
                 enginsSelectionne.AddRange(data.Take(enginDemande.Value));
             }
-            
+
             DataTable dtEnginsSelectionne = enginsSelectionne.CopyToDataTable();
             return dtEnginsSelectionne;
         }
@@ -172,7 +171,7 @@ namespace prjPompiers
                     habilitationsPompiersCaserne.AddRange(ligne);
                 }
             }
-            List<DataRow> PompiersChoisis = new List<DataRow>(); 
+            List<DataRow> PompiersChoisis = new List<DataRow>();
             List<int> matriculesDejaSelectionne = new List<int>(); //liste des matricules déjà pris pour une mission
             foreach (DataRow pompier in habilitationsPompiersCaserne)
             {
@@ -252,7 +251,7 @@ namespace prjPompiers
                         string codeEngin = ligne["codeTypeEngin"].ToString();
                         if (codeEngin == code)
                         {
-                            nbTrouves ++;
+                            nbTrouves++;
                         }
                     }
                     if (nbTrouves < nbRequis)
@@ -261,16 +260,16 @@ namespace prjPompiers
                         break;
                     }
                 }
-                if (enginsok==true)
+                if (enginsok == true)
                 {
                     MessageBox.Show("Mission annulée : il n'y a pas assez de véhicules dans cette caserne.");
                     return;
                 }
 
                 //vérification des pompiers
-                
+
                 pompiersSelectionne = ChoisirPompiers(enginsSelectionne, idCaserne);
-          
+
                 //engins: codeTypeEngin + Nom + numéro
                 DataTable enginsAffichage = new DataTable();
                 enginsAffichage.Columns.Add("codeTypeEngin");
@@ -326,8 +325,8 @@ namespace prjPompiers
                     // On ajoute la ligne complète dans le nouveau DataTable
                     pompiersAffichage.Rows.Add(matricule, nom, prenom, habilitation);
                 }
-
-                uc_mission.majdonnee(enginsAffichage, pompiersAffichage, idCaserne);
+                grp_equipe_choisie.Controls.Add(uc);
+                uc.majdonnee(enginsAffichage, pompiersAffichage, idCaserne);
             }
         }
 

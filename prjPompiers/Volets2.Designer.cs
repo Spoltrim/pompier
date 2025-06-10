@@ -57,7 +57,7 @@
             this.pbgif1 = new System.Windows.Forms.PictureBox();
             this.btnFermer = new System.Windows.Forms.Button();
             this.grp_equipe_choisie = new System.Windows.Forms.GroupBox();
-            this.uc_mission = new prjPompiers.affectation_mission();
+            //this.uc_mission = new prjPompiers.affectation_mission();
             this.grp_all = new System.Windows.Forms.GroupBox();
             this.btn_ajout_mission = new System.Windows.Forms.Button();
             this.grp_sinistre.SuspendLayout();
@@ -363,7 +363,7 @@
             // 
             this.grp_equipe_choisie.AutoSize = true;
             this.grp_equipe_choisie.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(130)))), ((int)(((byte)(26)))), ((int)(((byte)(29)))));
-            this.grp_equipe_choisie.Controls.Add(this.uc_mission);
+           // this.grp_equipe_choisie.Controls.Add(this.uc_mission);
             this.grp_equipe_choisie.Font = new System.Drawing.Font("Microsoft Sans Serif", 15F);
             this.grp_equipe_choisie.ForeColor = System.Drawing.Color.White;
             this.grp_equipe_choisie.Location = new System.Drawing.Point(15, 418);
@@ -375,15 +375,15 @@
             // 
             // uc_mission
             // 
-            this.uc_mission.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(130)))), ((int)(((byte)(26)))), ((int)(((byte)(29)))));
+            /*this.uc_mission.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(130)))), ((int)(((byte)(26)))), ((int)(((byte)(29)))));
             this.uc_mission.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.2F);
             this.uc_mission.ForeColor = System.Drawing.Color.White;
             this.uc_mission.Location = new System.Drawing.Point(7, 23);
             this.uc_mission.Margin = new System.Windows.Forms.Padding(4);
             this.uc_mission.Name = "uc_mission";
             this.uc_mission.Size = new System.Drawing.Size(1417, 364);
-            this.uc_mission.TabIndex = 0;
-            // 
+           this.uc_mission.TabIndex = 0;
+            */
             // grp_all
             // 
             this.grp_all.AutoSize = true;
@@ -474,6 +474,6 @@
         private System.Windows.Forms.GroupBox grp_all;
         private System.Windows.Forms.Button btn_ajout_mission;
         private System.Windows.Forms.PictureBox pbgif3;
-        private affectation_mission uc_mission;
+        //private affectation_mission uc_mission;
     }
 }
