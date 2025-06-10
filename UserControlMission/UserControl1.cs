@@ -113,7 +113,7 @@ namespace UserControlMissions
         }
 
         private void pctRes_Click(object sender, EventArgs e)
-        {          
+        {
             if (ds.Tables["Mission"].Select($"id = {(indexMission + 1)} AND terminee = 0").Length > 0)
             {
                 // Demander un compte rendu et un s'il y a des réparations à faire avant de faire l'update
@@ -158,7 +158,7 @@ namespace UserControlMissions
                     SQLiteDataReader rd = cmdd.ExecuteReader();
                     while (rd.Read())
                     {
-                        string update = @"Update Pompier Set EnMission = 0 where matricule = " + int.Parse(rd[0].ToString()) ;
+                        string update = @"Update Pompier Set EnMission = 0 where matricule = " + int.Parse(rd[0].ToString());
                         SQLiteCommand commande = new SQLiteCommand(update, Connexion);
                         commande.ExecuteNonQuery();
                     }
@@ -172,6 +172,29 @@ namespace UserControlMissions
                 adapter.Update(ds, "Mission");
                 SQLiteCommand cmd = new SQLiteCommand(requete, Connexion);
                 cmd.ExecuteNonQuery(); // Exécuter la requête
+
+
+                // Synchronisation avec la base de données
+
+                //Les engins
+                var enginAdapter = new SQLiteDataAdapter("SELECT * FROM Engin", Connexion);
+                var enginBuilder = new SQLiteCommandBuilder(enginAdapter);
+                enginAdapter.Update(ds, "Engin");
+
+                // Les pompiers
+                var pompierAdapter = new SQLiteDataAdapter("SELECT * FROM Pompier", Connexion);
+                var pompierBuilder = new SQLiteCommandBuilder(pompierAdapter);
+                pompierAdapter.Update(ds, "Pompier");
+
+                // Mobiliser
+                var mobiliserAdapter = new SQLiteDataAdapter("SELECT * FROM Mobiliser", Connexion);
+                var mobiliserBuilder = new SQLiteCommandBuilder(mobiliserAdapter);
+                mobiliserAdapter.Update(ds, "Mobiliser");
+
+                //PartirAvec
+                var partirAvecAdapter = new SQLiteDataAdapter("SELECT * FROM PartirAvec", Connexion);
+                var partirAvecBuilder = new SQLiteCommandBuilder(partirAvecAdapter);
+                partirAvecAdapter.Update(ds, "PartirAvec");
             }
             else
             {
