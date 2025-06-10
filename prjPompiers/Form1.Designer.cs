@@ -49,6 +49,7 @@
             this.pctFond.Size = new System.Drawing.Size(1952, 1244);
             this.pctFond.TabIndex = 0;
             this.pctFond.TabStop = false;
+            this.pctFond.Click += new System.EventHandler(this.pctFond_Click);
             // 
             // pctLeave
             // 

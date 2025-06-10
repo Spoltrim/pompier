@@ -77,3 +77,8 @@ C:\Users\noahd\Documents\S2\SAE_A21\pompiers\prjPompiers\obj\Debug\prjPompiers.c
 C:\Users\noahd\Documents\S2\SAE_A21\pompiers\prjPompiers\obj\Debug\prjPompi.DDEE856D.Up2Date
 C:\Users\noahd\Documents\S2\SAE_A21\pompiers\prjPompiers\obj\Debug\prjPompiers.exe
 C:\Users\noahd\Documents\S2\SAE_A21\pompiers\prjPompiers\obj\Debug\prjPompiers.pdb
+C:\Users\noahd\Documents\S2\SAE_A21\pompiers\prjPompiers\obj\Debug\prjPompiers.creationMission.resources
+C:\Users\noahd\Documents\S2\SAE_A21\pompiers\prjPompiers\obj\Debug\prjPompiers.affectation_mission.resources
+C:\Users\noahd\Documents\S2\SAE_A21\pompiers\prjPompiers\obj\Debug\prjPompiers.loading.resources
+C:\Users\noahd\Documents\S2\SAE_A21\pompiers\prjPompiers\obj\Debug\prjPompiers.affichage.resources
+C:\Users\noahd\Documents\S2\SAE_A21\pompiers\prjPompiers\obj\Debug\prjPompiers.affichagevolet5.resources
