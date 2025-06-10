@@ -353,7 +353,7 @@
             this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.AutoScroll = true;
-            this.ClientSize = new System.Drawing.Size(1441, 893);
+            this.ClientSize = new System.Drawing.Size(1441, 1077);
             this.Controls.Add(this.grbInfos);
             this.Name = "nouveaupompier";
             this.Text = "nouveaupompier";

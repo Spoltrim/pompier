@@ -76,7 +76,7 @@
             // 
             this.btninfos.Font = new System.Drawing.Font("Microsoft Sans Serif", 13.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.btninfos.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(130)))), ((int)(((byte)(26)))), ((int)(((byte)(29)))));
-            this.btninfos.Location = new System.Drawing.Point(1093, 359);
+            this.btninfos.Location = new System.Drawing.Point(1594, 359);
             this.btninfos.Name = "btninfos";
             this.btninfos.Size = new System.Drawing.Size(300, 41);
             this.btninfos.TabIndex = 7;
@@ -103,7 +103,7 @@
             this.grbinfos.ForeColor = System.Drawing.SystemColors.Control;
             this.grbinfos.Location = new System.Drawing.Point(430, 406);
             this.grbinfos.Name = "grbinfos";
-            this.grbinfos.Size = new System.Drawing.Size(985, 577);
+            this.grbinfos.Size = new System.Drawing.Size(1482, 673);
             this.grbinfos.TabIndex = 6;
             this.grbinfos.TabStop = false;
             this.grbinfos.Text = "Gérer les informations";
@@ -113,7 +113,7 @@
             // 
             this.btnclose.Font = new System.Drawing.Font("Microsoft Sans Serif", 13.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.btnclose.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(130)))), ((int)(((byte)(26)))), ((int)(((byte)(29)))));
-            this.btnclose.Location = new System.Drawing.Point(781, 520);
+            this.btnclose.Location = new System.Drawing.Point(1279, 570);
             this.btnclose.Name = "btnclose";
             this.btnclose.Size = new System.Drawing.Size(160, 35);
             this.btnclose.TabIndex = 10;
@@ -123,18 +123,19 @@
             // 
             // cbograde
             // 
+            this.cbograde.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
             this.cbograde.Font = new System.Drawing.Font("Microsoft Sans Serif", 13.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.cbograde.FormattingEnabled = true;
-            this.cbograde.Location = new System.Drawing.Point(777, 68);
+            this.cbograde.Location = new System.Drawing.Point(1190, 63);
             this.cbograde.Name = "cbograde";
-            this.cbograde.Size = new System.Drawing.Size(160, 34);
+            this.cbograde.Size = new System.Drawing.Size(190, 34);
             this.cbograde.TabIndex = 9;
             // 
             // btnjour
             // 
             this.btnjour.Font = new System.Drawing.Font("Microsoft Sans Serif", 13.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.btnjour.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(130)))), ((int)(((byte)(26)))), ((int)(((byte)(29)))));
-            this.btnjour.Location = new System.Drawing.Point(777, 459);
+            this.btnjour.Location = new System.Drawing.Point(1275, 495);
             this.btnjour.Name = "btnjour";
             this.btnjour.Size = new System.Drawing.Size(164, 42);
             this.btnjour.TabIndex = 8;
@@ -146,7 +147,7 @@
             // 
             this.cbconger.AutoSize = true;
             this.cbconger.Font = new System.Drawing.Font("Microsoft Sans Serif", 15F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.cbconger.Location = new System.Drawing.Point(799, 332);
+            this.cbconger.Location = new System.Drawing.Point(1142, 403);
             this.cbconger.Name = "cbconger";
             this.cbconger.Size = new System.Drawing.Size(142, 33);
             this.cbconger.TabIndex = 7;
@@ -160,7 +161,7 @@
             this.lstaff.ItemHeight = 26;
             this.lstaff.Location = new System.Drawing.Point(78, 354);
             this.lstaff.Name = "lstaff";
-            this.lstaff.Size = new System.Drawing.Size(657, 186);
+            this.lstaff.Size = new System.Drawing.Size(1016, 290);
             this.lstaff.TabIndex = 6;
             // 
             // lblhabilp
@@ -180,7 +181,7 @@
             this.lsthabil.ItemHeight = 26;
             this.lsthabil.Location = new System.Drawing.Point(72, 166);
             this.lsthabil.Name = "lsthabil";
-            this.lsthabil.Size = new System.Drawing.Size(869, 134);
+            this.lsthabil.Size = new System.Drawing.Size(1271, 134);
             this.lsthabil.TabIndex = 4;
             this.lsthabil.SelectedIndexChanged += new System.EventHandler(this.lsthabil_SelectedIndexChanged);
             // 
@@ -198,7 +199,7 @@
             // 
             this.lblGrade.AutoSize = true;
             this.lblGrade.Font = new System.Drawing.Font("Microsoft Sans Serif", 15F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.lblGrade.Location = new System.Drawing.Point(658, 73);
+            this.lblGrade.Location = new System.Drawing.Point(1037, 63);
             this.lblGrade.Name = "lblGrade";
             this.lblGrade.Size = new System.Drawing.Size(96, 29);
             this.lblGrade.TabIndex = 0;
@@ -206,9 +207,10 @@
             // 
             // cbocas
             // 
+            this.cbocas.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
             this.cbocas.Font = new System.Drawing.Font("Microsoft Sans Serif", 13.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.cbocas.FormattingEnabled = true;
-            this.cbocas.Location = new System.Drawing.Point(386, 68);
+            this.cbocas.Location = new System.Drawing.Point(440, 63);
             this.cbocas.Name = "cbocas";
             this.cbocas.Size = new System.Drawing.Size(222, 34);
             this.cbocas.TabIndex = 2;
@@ -219,7 +221,7 @@
             // 
             this.lblcas.AutoSize = true;
             this.lblcas.Font = new System.Drawing.Font("Microsoft Sans Serif", 15F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.lblcas.Location = new System.Drawing.Point(68, 68);
+            this.lblcas.Location = new System.Drawing.Point(68, 63);
             this.lblcas.Name = "lblcas";
             this.lblcas.Size = new System.Drawing.Size(312, 29);
             this.lblcas.TabIndex = 1;
@@ -240,14 +242,14 @@
             this.grbPompier.Controls.Add(this.lblMatricule);
             this.grbPompier.Location = new System.Drawing.Point(430, 10);
             this.grbPompier.Name = "grbPompier";
-            this.grbPompier.Size = new System.Drawing.Size(985, 343);
+            this.grbPompier.Size = new System.Drawing.Size(1482, 343);
             this.grbPompier.TabIndex = 5;
             this.grbPompier.TabStop = false;
             this.grbPompier.Visible = false;
             // 
             // pbGrade
             // 
-            this.pbGrade.Location = new System.Drawing.Point(663, 49);
+            this.pbGrade.Location = new System.Drawing.Point(1006, 46);
             this.pbGrade.Name = "pbGrade";
             this.pbGrade.Size = new System.Drawing.Size(278, 221);
             this.pbGrade.TabIndex = 9;
@@ -259,7 +261,7 @@
             this.lblbip.AutoSize = true;
             this.lblbip.Font = new System.Drawing.Font("Microsoft Sans Serif", 15F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.lblbip.ForeColor = System.Drawing.SystemColors.Control;
-            this.lblbip.Location = new System.Drawing.Point(332, 288);
+            this.lblbip.Location = new System.Drawing.Point(598, 264);
             this.lblbip.Name = "lblbip";
             this.lblbip.Size = new System.Drawing.Size(64, 29);
             this.lblbip.TabIndex = 5;
@@ -270,7 +272,7 @@
             this.lblTelep.AutoSize = true;
             this.lblTelep.Font = new System.Drawing.Font("Microsoft Sans Serif", 15F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.lblTelep.ForeColor = System.Drawing.SystemColors.Control;
-            this.lblTelep.Location = new System.Drawing.Point(26, 288);
+            this.lblTelep.Location = new System.Drawing.Point(598, 202);
             this.lblTelep.Name = "lblTelep";
             this.lblTelep.Size = new System.Drawing.Size(146, 29);
             this.lblTelep.TabIndex = 1;
@@ -281,7 +283,7 @@
             this.lblemboche.AutoSize = true;
             this.lblemboche.Font = new System.Drawing.Font("Microsoft Sans Serif", 15F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.lblemboche.ForeColor = System.Drawing.SystemColors.Control;
-            this.lblemboche.Location = new System.Drawing.Point(25, 238);
+            this.lblemboche.Location = new System.Drawing.Point(25, 278);
             this.lblemboche.Name = "lblemboche";
             this.lblemboche.Size = new System.Drawing.Size(225, 29);
             this.lblemboche.TabIndex = 7;
@@ -292,7 +294,7 @@
             this.rdbPro.AutoSize = true;
             this.rdbPro.Font = new System.Drawing.Font("Microsoft Sans Serif", 15F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.rdbPro.ForeColor = System.Drawing.SystemColors.Control;
-            this.rdbPro.Location = new System.Drawing.Point(320, 186);
+            this.rdbPro.Location = new System.Drawing.Point(603, 129);
             this.rdbPro.Name = "rdbPro";
             this.rdbPro.Size = new System.Drawing.Size(188, 33);
             this.rdbPro.TabIndex = 6;
@@ -305,7 +307,7 @@
             this.rdbVolontaire.AutoSize = true;
             this.rdbVolontaire.Font = new System.Drawing.Font("Microsoft Sans Serif", 15F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.rdbVolontaire.ForeColor = System.Drawing.SystemColors.Control;
-            this.rdbVolontaire.Location = new System.Drawing.Point(47, 186);
+            this.rdbVolontaire.Location = new System.Drawing.Point(603, 62);
             this.rdbVolontaire.Name = "rdbVolontaire";
             this.rdbVolontaire.Size = new System.Drawing.Size(148, 33);
             this.rdbVolontaire.TabIndex = 5;
@@ -318,7 +320,7 @@
             this.lblsexe.AutoSize = true;
             this.lblsexe.Font = new System.Drawing.Font("Microsoft Sans Serif", 15F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.lblsexe.ForeColor = System.Drawing.SystemColors.Control;
-            this.lblsexe.Location = new System.Drawing.Point(25, 142);
+            this.lblsexe.Location = new System.Drawing.Point(25, 202);
             this.lblsexe.Name = "lblsexe";
             this.lblsexe.Size = new System.Drawing.Size(84, 29);
             this.lblsexe.TabIndex = 4;
@@ -329,7 +331,7 @@
             this.lblPrn.AutoSize = true;
             this.lblPrn.Font = new System.Drawing.Font("Microsoft Sans Serif", 15F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.lblPrn.ForeColor = System.Drawing.SystemColors.Control;
-            this.lblPrn.Location = new System.Drawing.Point(25, 104);
+            this.lblPrn.Location = new System.Drawing.Point(25, 133);
             this.lblPrn.Name = "lblPrn";
             this.lblPrn.Size = new System.Drawing.Size(116, 29);
             this.lblPrn.TabIndex = 3;
@@ -372,7 +374,7 @@
             this.grbProfil.ForeColor = System.Drawing.Color.White;
             this.grbProfil.Location = new System.Drawing.Point(11, 10);
             this.grbProfil.Name = "grbProfil";
-            this.grbProfil.Size = new System.Drawing.Size(390, 973);
+            this.grbProfil.Size = new System.Drawing.Size(390, 1069);
             this.grbProfil.TabIndex = 4;
             this.grbProfil.TabStop = false;
             // 
@@ -381,7 +383,7 @@
             this.lblExit.AutoSize = true;
             this.lblExit.Font = new System.Drawing.Font("Microsoft Sans Serif", 15F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.lblExit.ForeColor = System.Drawing.SystemColors.Control;
-            this.lblExit.Location = new System.Drawing.Point(134, 887);
+            this.lblExit.Location = new System.Drawing.Point(134, 972);
             this.lblExit.Name = "lblExit";
             this.lblExit.Size = new System.Drawing.Size(213, 58);
             this.lblExit.TabIndex = 8;
@@ -391,7 +393,7 @@
             // 
             this.pbretour.Image = ((System.Drawing.Image)(resources.GetObject("pbretour.Image")));
             this.pbretour.InitialImage = ((System.Drawing.Image)(resources.GetObject("pbretour.InitialImage")));
-            this.pbretour.Location = new System.Drawing.Point(33, 887);
+            this.pbretour.Location = new System.Drawing.Point(33, 966);
             this.pbretour.Name = "pbretour";
             this.pbretour.Size = new System.Drawing.Size(73, 64);
             this.pbretour.TabIndex = 7;
@@ -477,7 +479,7 @@
             this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.AutoScroll = true;
-            this.ClientSize = new System.Drawing.Size(1441, 1013);
+            this.ClientSize = new System.Drawing.Size(1924, 1091);
             this.Controls.Add(this.btninfos);
             this.Controls.Add(this.grbinfos);
             this.Controls.Add(this.grbPompier);
