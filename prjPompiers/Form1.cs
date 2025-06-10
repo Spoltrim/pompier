@@ -109,7 +109,7 @@ namespace prjPompiers
                     AjouteMission();
                      break;
                  case "Nouvelle Mission":
-                     new Volets2().Show();
+                     new creationMission().Show();
                      break;
                  case "Gestion des engins":
                      new Volets3(MesDatas.DsGlobal,Connexion.Connec).Show();
@@ -118,7 +118,7 @@ namespace prjPompiers
                      new Volet4().Show();
                      break;
                  case "Statistiques":
-                     new Volets5().Show();
+                     new volet5().Show();
                      break;
                  // Ajoute autant de cas que nécessaire
                  default:
